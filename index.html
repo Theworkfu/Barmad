@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Barman Vous Déteste — Qu'est-ce qu'on boit avec tes fonds de placards ?</title>
-    <!-- Chargement de Tailwind CSS -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Barman Vous Déteste — Frigo & Placard</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chargement de Google Fonts (Playfair Display pour le côté chic, Inter pour la lisibilité) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -22,1309 +20,1434 @@
                     colors: {
                         bar: {
                             950: '#09090b',
-                            900: '#121216',
-                            800: '#1c1c22',
-                            700: '#272730',
+                            900: '#121217',
+                            850: '#18181f',
+                            800: '#22222c',
                             amber: '#f59e0b',
-                            gold: '#d97706',
                         }
                     }
                 }
             }
-        }
+        };
     </script>
+    <style>
+        /* Barre de défilement discrète pour la liste d'ingrédients */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(24, 24, 31, 0.5);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(113, 113, 122, 0.45);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.6);
+        }
+    </style>
 </head>
-<body class="bg-bar-950 text-zinc-200 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-zinc-950">
+<body class="bg-bar-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-zinc-950">
 
-    <!-- En-tête de l'application -->
-    <header class="border-b border-zinc-800/80 bg-bar-900/90 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- En-tête principal -->
+    <header class="sticky top-0 z-30 bg-bar-900/95 backdrop-blur border-b border-zinc-800/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3 text-center sm:text-left">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-zinc-950 shadow-lg shadow-amber-500/20 shrink-0">
-                    <!-- Icône Verre à Cocktail SVG -->
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-zinc-950 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/>
+                        <path d="M8 22h8" />
+                        <path d="M12 11v11" />
+                        <path d="m19 3-7 8-7-8Z" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
-                        Le Barman <span class="text-amber-500 italic">Vous Déteste</span>
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">
+                        Le Barman <span class="text-amber-400 italic">Vous Déteste</span> — Frigo &amp; Placard
                     </h1>
-                    <p class="text-xs text-zinc-400">Dis-moi ce qui traîne dans ton frigo, je te dirai comment te consoler.</p>
+                    <p class="text-xs text-zinc-400">24 grands classiques passés au crible de tes réserves.</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
-                <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer" 
-                   class="text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg bg-zinc-800/90 hover:bg-zinc-700 text-amber-400 border border-zinc-700/80 transition flex items-center gap-2">
-                    <span>Site officiel</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-            </div>
+            <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-bar-800 hover:bg-zinc-700 text-amber-400 border border-zinc-700/80 transition flex items-center gap-1.5 shrink-0">
+                <span>lebarmanvousdeteste.fr</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+            </a>
         </div>
     </header>
 
-    <!-- Bandeau sarcastique dynamique -->
-    <div class="bg-gradient-to-r from-amber-950/40 via-bar-900 to-amber-950/40 border-b border-amber-500/10 py-2.5 px-4 text-center">
-        <p id="barman-mood" class="text-xs sm:text-sm text-amber-200/90 italic font-medium">
-            « Alors, on joue aux apprentis mixologues avec une bouteille de rhum tiède et un fond de jus d'orange ? Coche tes trucs à gauche. »
+    <!-- Bandeau d'humeur sarcastique du barman -->
+    <div class="bg-gradient-to-r from-amber-950/35 via-bar-900 to-amber-950/35 border-b border-amber-500/15 py-2.5 px-4 text-center">
+        <p id="barman-banner" class="text-xs sm:text-sm text-amber-200/90 italic">
+            « Coche tes ingrédients à gauche. Oui, même cette bouteille de liqueur douteuse au fond du placard. »
         </p>
     </div>
 
-    <!-- Contenu Principal -->
+    <!-- Disposition principale en 2 colonnes -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-            <!-- COLONNE GAUCHE : Sélecteur d'ingrédients (5 colonnes sur desktop) -->
+            <!-- COLONNE GAUCHE : Ingrédients à la maison -->
             <aside class="lg:col-span-5 bg-bar-900 border border-zinc-800 rounded-2xl p-5 shadow-xl lg:sticky lg:top-24">
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                     <div>
-                        <h2 class="font-serif text-lg font-bold text-zinc-100 flex items-center gap-2">
-                            <span>Ton Placard & Frigo</span>
-                            <span id="selected-count-badge" class="text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">0</span>
-                        </h2>
-                        <p class="text-xs text-zinc-400 mt-0.5">Coche ce que tu as sous la main (les glaçons sont inclus d'office).</p>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-serif text-lg font-bold text-white">Tes Ingrédients</h2>
+                            <span id="selected-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                0 coché
+                            </span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">Sélectionne ce que tu as chez toi (sauvegarde auto).</p>
                     </div>
-                    <button id="clear-all-btn" type="button" 
-                            class="text-xs font-medium text-zinc-400 hover:text-red-400 bg-zinc-800/80 hover:bg-red-950/40 border border-zinc-700/80 hover:border-red-800/50 px-3 py-1.5 rounded-lg transition cursor-pointer">
-                        Tout effacer
+                    <button id="reset-btn" type="button"
+                            class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-bar-800 hover:bg-rose-950/60 text-zinc-300 hover:text-rose-300 border border-zinc-700/80 hover:border-rose-800/60 transition cursor-pointer">
+                        Réinitialiser
                     </button>
                 </div>
 
-                <!-- Barre de recherche & ajout personnalisé -->
-                <div class="space-y-2.5 mb-5">
-                    <div class="relative">
-                        <input type="text" id="ingredient-search" placeholder="Filtrer un ingrédient (ex: gin, menthe, citron...)" 
-                               class="w-full bg-bar-950 border border-zinc-700/80 focus:border-amber-500 rounded-xl pl-9 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-500 absolute left-3 top-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <!-- Recherche d'ingrédient -->
+                <div class="relative mb-3">
+                    <input id="ingredient-search" type="text" placeholder="Rechercher un ingrédient (ex. : gin, citron vert, tonic...)"
+                           class="w-full bg-bar-950 border border-zinc-700/80 focus:border-amber-500 rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-500 absolute left-3 top-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </div>
+
+                <!-- Ajout d'un ingrédient personnalisé -->
+                <form id="custom-ingredient-form" class="flex gap-2 mb-4">
+                    <input id="custom-ingredient-input" type="text" placeholder="Ajouter un ingrédient maison..."
+                           class="flex-1 bg-bar-950 border border-zinc-800 focus:border-amber-500/80 rounded-xl px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                    <button type="submit"
+                            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs transition cursor-pointer shrink-0">
+                        + Ajouter
+                    </button>
+                </form>
+
+                <!-- Boutons de présélection rapide -->
+                <div class="mb-4 pb-4 border-b border-zinc-800/80">
+                    <span class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-500 mb-2">
+                        Présélections rapides
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-preset="rum"
+                                class="preset-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-bar-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700/70 hover:border-amber-500/40 transition cursor-pointer">
+                            🌴 Soirée Rhum
+                        </button>
+                        <button type="button" data-preset="apero"
+                                class="preset-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-bar-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700/70 hover:border-amber-500/40 transition cursor-pointer">
+                            🥂 Apéro Gin/Spritz
+                        </button>
+                        <button type="button" data-preset="basics"
+                                class="preset-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-bar-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700/70 hover:border-amber-500/40 transition cursor-pointer">
+                            🧊 Basiques Frigo
+                        </button>
                     </div>
-
-                    <!-- Ajout d'un ingrédient personnalisé -->
-                    <form id="custom-ingredient-form" class="flex gap-2">
-                        <input type="text" id="custom-ingredient-input" placeholder="Ajouter un ingrédient perso..." 
-                               class="flex-1 bg-bar-950 border border-zinc-800 focus:border-amber-500/70 rounded-xl px-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none transition">
-                        <button type="submit" 
-                                class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 text-xs font-semibold border border-zinc-700 transition cursor-pointer shrink-0">
-                            + Ajouter
-                        </button>
-                    </form>
                 </div>
 
-                <!-- Présélections rapides (Kits de survie) -->
-                <div class="mb-5 pb-4 border-b border-zinc-800/80">
-                    <span class="block text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">Kits rapides :</span>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" data-preset="apero" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-zinc-800/70 hover:bg-amber-500/20 hover:text-amber-300 border border-zinc-700/60 transition cursor-pointer">
-                            🥂 Kit Apéro Chic
-                        </button>
-                        <button type="button" data-preset="tropical" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-zinc-800/70 hover:bg-amber-500/20 hover:text-amber-300 border border-zinc-700/60 transition cursor-pointer">
-                            🌴 Kit Plage & Rhum
-                        </button>
-                        <button type="button" data-preset="etudiant" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-zinc-800/70 hover:bg-amber-500/20 hover:text-amber-300 border border-zinc-700/60 transition cursor-pointer">
-                            🎓 Placard Étudiant
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Liste des ingrédients par catégories -->
-                <div id="ingredients-container" class="space-y-5 max-h-[58vh] overflow-y-auto pr-1">
-                    <!-- Généré dynamiquement par JS -->
-                </div>
+                <!-- Liste groupée des ingrédients -->
+                <div id="ingredients-list" class="space-y-4 max-h-[54vh] overflow-y-auto pr-1 custom-scroll"></div>
             </aside>
 
-            <!-- COLONNE DROITE : Résultats des cocktails (7 colonnes sur desktop) -->
-            <section class="lg:col-span-7 space-y-8">
-                
-                <!-- Barre de filtre rapide des résultats -->
-                <div class="bg-bar-900 border border-zinc-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-4">
-                        <div class="text-center px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                            <span id="count-ready" class="block text-xl font-bold text-emerald-400">0</span>
-                            <span class="text-[11px] text-emerald-300/80 uppercase tracking-wider font-medium">100% Prêts</span>
-                        </div>
-                        <div class="text-center px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                            <span id="count-almost" class="block text-xl font-bold text-amber-400">0</span>
-                            <span class="text-[11px] text-amber-300/80 uppercase tracking-wider font-medium">Presque (1-2 manq.)</span>
-                        </div>
+            <!-- COLONNE DROITE : Cocktails correspondants -->
+            <section class="lg:col-span-7 space-y-5">
+
+                <!-- Barre de contrôle : Onglets de filtre + Recherche par nom -->
+                <div class="bg-bar-900 border border-zinc-800 rounded-2xl p-4 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filtrer les cocktails">
+                        <button type="button" data-tab="all"
+                                class="filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition cursor-pointer">
+                            Tout voir (<span id="count-all">24</span>)
+                        </button>
+                        <button type="button" data-tab="ready"
+                                class="filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-bar-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/70 transition cursor-pointer">
+                            100% Faisable (<span id="count-ready">0</span>)
+                        </button>
+                        <button type="button" data-tab="missing1"
+                                class="filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-bar-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/70 transition cursor-pointer">
+                            Il manque 1 ingrédient (<span id="count-missing1">0</span>)
+                        </button>
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <input type="text" id="cocktail-search" placeholder="Chercher un cocktail..." 
-                               class="w-full sm:w-52 bg-bar-950 border border-zinc-700/80 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none">
+                    <div class="relative w-full md:w-56">
+                        <input id="cocktail-search" type="text" placeholder="Chercher un cocktail..."
+                               class="w-full bg-bar-950 border border-zinc-700/80 focus:border-amber-500 rounded-xl pl-8 pr-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
                     </div>
                 </div>
 
-                <!-- SECTION 1 : Cocktails 100% Réalisables -->
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-zinc-100 flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500"></span>
-                            <span>Faisables tout de suite (100%)</span>
-                        </h2>
-                    </div>
-                    <div id="ready-cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Cartes générées par JS -->
-                    </div>
-                </div>
+                <!-- Grille des cocktails -->
+                <div id="cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <!-- SECTION 2 : Cocktails Presque Réalisables (1 ou 2 ingrédients manquants) -->
-                <div class="pt-4 border-t border-zinc-800/80">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-zinc-100 flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500"></span>
-                            <span>Presque faisables (bouge-toi à l'épicerie)</span>
-                        </h2>
-                        <span class="text-xs text-zinc-400">Il ne manque que 1 ou 2 ingrédients</span>
-                    </div>
-                    <div id="almost-cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Cartes générées par JS -->
-                    </div>
+                <!-- État vide -->
+                <div id="empty-state" class="hidden bg-bar-900 border border-zinc-800 rounded-2xl p-8 text-center">
+                    <p class="font-serif text-lg font-bold text-white mb-1">Aucun cocktail ne correspond à ce filtre</p>
+                    <p class="text-xs text-zinc-400">Essaie un autre onglet, efface la recherche ou coche quelques ingrédients supplémentaires.</p>
                 </div>
-
             </section>
         </div>
     </main>
 
-    <!-- Modale de Détails de la Recette -->
-    <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-bar-900 border border-zinc-700 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative animate-fade-in">
-            <button id="close-modal-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition cursor-pointer">
+    <!-- Modale détaillée de préparation -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="bg-bar-900 border border-zinc-700 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl custom-scroll">
+            <button id="close-modal-btn" type="button" aria-label="Fermer la fenêtre"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-bar-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-sm font-bold transition cursor-pointer">
                 ✕
             </button>
-            <div id="modal-content">
-                <!-- Contenu injecté dynamiquement -->
-            </div>
+            <div id="modal-body"></div>
         </div>
     </div>
 
-    <!-- Notification Toast (Remplace alert()) -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-zinc-800 border border-amber-500/40 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-2.5">
+    <!-- Notification discrète -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none transform translate-y-16 opacity-0 transition-all duration-300">
+        <div class="bg-bar-800 border border-amber-500/40 text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2">
             <span class="text-amber-400">🍸</span>
-            <span id="toast-message">Action effectuée</span>
+            <span id="toast-text"></span>
         </div>
     </div>
 
     <!-- Pied de page -->
-    <footer class="border-t border-zinc-800/80 bg-bar-900/60 py-6 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <p>Inspiré avec humour par <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline">lebarmanvousdeteste.fr</a> — L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
-            <p id="db-stats">36 recettes de cocktails référencées</p>
+    <footer class="border-t border-zinc-800/80 bg-bar-900/70 py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+            <p>Le Barman Vous Déteste — Frigo &amp; Placard • L'abus d'alcool est dangereux pour la santé.</p>
+            <p>24 recettes classiques • Données locales &amp; recherche <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">lebarmanvousdeteste.fr</a></p>
         </div>
     </footer>
 
-    <!-- LOGIQUE JAVASCRIPT COMPLÈTE -->
     <script>
-        /**
-         * BASE DE DONNÉES DES INGRÉDIENTS PAR CATÉGORIES
-         * Chaque ingrédient a un id unique, un nom affichable et une catégorie.
-         */
-        const INITIAL_INGREDIENTS = [
-            // Alcools de base & Liqueurs
-            { id: 'rhum_blanc', name: 'Rhum blanc', category: 'Alcools & Liqueurs' },
-            { id: 'rhum_ambre', name: 'Rhum ambré / vieux', category: 'Alcools & Liqueurs' },
-            { id: 'vodka', name: 'Vodka', category: 'Alcools & Liqueurs' },
-            { id: 'gin', name: 'Gin', category: 'Alcools & Liqueurs' },
-            { id: 'tequila', name: 'Tequila', category: 'Alcools & Liqueurs' },
-            { id: 'whisky', name: 'Whisky / Bourbon', category: 'Alcools & Liqueurs' },
-            { id: 'triple_sec', name: 'Triple Sec (Cointreau)', category: 'Alcools & Liqueurs' },
-            { id: 'vermouth_rouge', name: 'Vermouth rouge', category: 'Alcools & Liqueurs' },
-            { id: 'vermouth_dry', name: 'Vermouth dry (Noilly Prat)', category: 'Alcools & Liqueurs' },
-            { id: 'amaretto', name: 'Amaretto', category: 'Alcools & Liqueurs' },
-            { id: 'aperol', name: 'Aperol', category: 'Alcools & Liqueurs' },
-            { id: 'campari', name: 'Campari', category: 'Alcools & Liqueurs' },
-            { id: 'cachaca', name: 'Cachaça', category: 'Alcools & Liqueurs' },
-            { id: 'liqueur_cafe', name: 'Liqueur de café (Kahlúa)', category: 'Alcools & Liqueurs' },
-            { id: 'baileys', name: 'Crème de whisky (Baileys)', category: 'Alcools & Liqueurs' },
-            { id: 'saint_germain', name: 'Liqueur Saint-Germain', category: 'Alcools & Liqueurs' },
-            { id: 'creme_peche', name: 'Crème / Liqueur de pêche', category: 'Alcools & Liqueurs' },
-            { id: 'prosecco', name: 'Prosecco / Champagne', category: 'Alcools & Liqueurs' },
+        (function () {
+            'use strict';
 
-            // Diluants, Jus & Sodas
-            { id: 'citron_vert', name: 'Citron vert (jus)', category: 'Diluants, Jus & Sodas' },
-            { id: 'citron_jaune', name: 'Citron jaune (jus)', category: 'Diluants, Jus & Sodas' },
-            { id: 'jus_orange', name: 'Jus d\'orange', category: 'Diluants, Jus & Sodas' },
-            { id: 'jus_ananas', name: 'Jus d\'ananas', category: 'Diluants, Jus & Sodas' },
-            { id: 'jus_cranberry', name: 'Jus de cranberry', category: 'Diluants, Jus & Sodas' },
-            { id: 'jus_tomate', name: 'Jus de tomate', category: 'Diluants, Jus & Sodas' },
-            { id: 'jus_pamplemousse', name: 'Jus de pamplemousse', category: 'Diluants, Jus & Sodas' },
-            { id: 'puree_peche', name: 'Purée / Nectar de pêche', category: 'Diluants, Jus & Sodas' },
-            { id: 'tonic', name: 'Tonic (Schweppes)', category: 'Diluants, Jus & Sodas' },
-            { id: 'eau_gazeuse', name: 'Eau gazeuse / Perrier', category: 'Diluants, Jus & Sodas' },
-            { id: 'cola', name: 'Cola', category: 'Diluants, Jus & Sodas' },
-            { id: 'ginger_beer', name: 'Ginger Beer', category: 'Diluants, Jus & Sodas' },
+            // Clés de persistance localStorage
+            const STORAGE_SELECTED_KEY = 'lbvd_selected_ingredients_v1';
+            const STORAGE_CUSTOM_KEY = 'lbvd_custom_ingredients_v1';
 
-            // Sirops, Épices & Autres
-            { id: 'sirop_sucre', name: 'Sirop de sucre de canne', category: 'Sirops, Herbes & Extras' },
-            { id: 'grenadine', name: 'Sirop de grenadine', category: 'Sirops, Herbes & Extras' },
-            { id: 'menthe', name: 'Menthe fraîche', category: 'Sirops, Herbes & Extras' },
-            { id: 'sucre_roux', name: 'Sucre roux / Cassonade', category: 'Sirops, Herbes & Extras' },
-            { id: 'angostura', name: 'Angostura Bitters', category: 'Sirops, Herbes & Extras' },
-            { id: 'lait_coco', name: 'Lait / Crème de coco', category: 'Sirops, Herbes & Extras' },
-            { id: 'cafe', name: 'Café expresso', category: 'Sirops, Herbes & Extras' },
-            { id: 'creme_liquide', name: 'Crème liquide / Lait', category: 'Sirops, Herbes & Extras' },
-            { id: 'blanc_oeuf', name: 'Blanc d\'œuf', category: 'Sirops, Herbes & Extras' },
-            { id: 'epices_bloody', name: 'Tabasco, Worcestershire & Sel', category: 'Sirops, Herbes & Extras' },
-            { id: 'glacons', name: 'Glaçons', category: 'Sirops, Herbes & Extras' }
-        ];
+            // Catalogue des ingrédients standards organisés par catégorie
+            const BASE_INGREDIENTS = [
+                // Spiritueux
+                { id: 'rhum_blanc', name: 'Rhum blanc', category: 'Spiritueux' },
+                { id: 'rhum_ambre', name: 'Rhum ambré', category: 'Spiritueux' },
+                { id: 'gin', name: 'Gin', category: 'Spiritueux' },
+                { id: 'vodka', name: 'Vodka', category: 'Spiritueux' },
+                { id: 'tequila', name: 'Tequila', category: 'Spiritueux' },
+                { id: 'whisky', name: 'Whisky / Bourbon', category: 'Spiritueux' },
+                { id: 'cachaca', name: 'Cachaça', category: 'Spiritueux' },
 
-        /**
-         * BASE DE DONNÉES RICHE DE 36 COCKTAILS CLASSIQUES ET POPULAIRES
-         * Inclut proportions exactes, étapes, verre et commentaire sarcastique.
-         */
-        const COCKTAILS_DB = [
-            {
-                name: "Mojito",
-                glass: "Verre Tumbler (Highball)",
-                ingredients: [
-                    { id: 'rhum_blanc', amount: '5 cl de rhum blanc' },
-                    { id: 'citron_vert', amount: '1/2 citron vert en quartiers' },
-                    { id: 'menthe', amount: '8 à 10 feuilles de menthe fraîche' },
-                    { id: 'sucre_roux', amount: '2 c. à café de sucre roux' },
-                    { id: 'eau_gazeuse', amount: 'Top d\'eau gazeuse' },
-                    { id: 'glacons', amount: 'Glace pilée ou glaçons' }
-                ],
-                steps: [
-                    "Dépose le sucre roux, les quartiers de citron vert et la menthe au fond du verre.",
-                    "Écrase délicatement avec un pilon (ne broie pas la menthe comme un sauvage, libère juste les huiles).",
-                    "Ajoute le rhum blanc et remplis le verre de glace.",
-                    "Complète avec l'eau gazeuse et mélange doucement de bas en haut."
-                ],
-                snark: "Le classique absolu de ceux qui commandent au bar sans jamais regarder la carte. Tu veux aussi une paille en plastique ?"
-            },
-            {
-                name: "Ti'Punch",
-                glass: "Verre Old Fashioned (Rocks)",
-                ingredients: [
-                    { id: 'rhum_blanc', amount: '5 cl de rhum blanc agricole' },
-                    { id: 'citron_vert', amount: '1 rondelle de citron vert' },
-                    { id: 'sirop_sucre', amount: '1 cl de sirop de sucre de canne' }
-                ],
-                steps: [
-                    "Verse le sirop de sucre de canne au fond du verre.",
-                    "Presse la rondelle de citron vert directement dedans et laisse-la tomber au fond.",
-                    "Ajoute le rhum blanc et mélange avec une petite cuillère (le bois lélé si tu te la racontes).",
-                    "Se boit traditionnellement sans glace, mais fais comme tu veux."
-                ],
-                snark: "Simple, brutal, efficace. Pas de fioritures, pas de jus de fruits pour cacher la misère : chacun prépare sa propre mort."
-            },
-            {
-                name: "Caïpirinha",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'cachaca', amount: '5 cl de Cachaça' },
-                    { id: 'citron_vert', amount: '1 citron vert entier coupé en morceaux' },
-                    { id: 'sucre_roux', amount: '2 c. à café de sucre roux' },
-                    { id: 'glacons', amount: 'Glace pilée' }
-                ],
-                steps: [
-                    "Coupe le citron vert en 8 morceaux en retirant la partie blanche centrale (amère).",
-                    "Écrase les morceaux avec le sucre roux au pilon dans le verre.",
-                    "Remplis de glace pilée et verse la Cachaça.",
-                    "Mélange énergiquement à la cuillère."
-                ],
-                snark: "Le cousin brésilien du Mojito, sans la menthe qui reste coincée entre tes dents toute la soirée."
-            },
-            {
-                name: "Daiquiri",
-                glass: "Verre à Martini / Coupette",
-                ingredients: [
-                    { id: 'rhum_blanc', amount: '5 cl de rhum blanc' },
-                    { id: 'citron_vert', amount: '2.5 cl de jus de citron vert frais' },
-                    { id: 'sirop_sucre', amount: '1.5 cl de sirop de sucre de canne' },
-                    { id: 'glacons', amount: 'Glaçons (pour le shaker)' }
-                ],
-                steps: [
-                    "Verse tous les ingrédients dans un shaker rempli de glaçons.",
-                    "Shake très vigoureusement pendant 12 secondes jusqu'à ce que le shaker givre.",
-                    "Filtre finement dans un verre à cocktail bien frais, sans glaçons."
-                ],
-                snark: "Non, un vrai Daiquiri n'est pas un granité rose fluo à la fraise servi dans un verre géant à Cancun. Respecte Hemingway."
-            },
-            {
-                name: "Margarita",
-                glass: "Verre à Margarita / Coupette",
-                ingredients: [
-                    { id: 'tequila', amount: '5 cl de Tequila 100% agave' },
-                    { id: 'triple_sec', amount: '2 cl de Triple Sec (Cointreau)' },
-                    { id: 'citron_vert', amount: '2 cl de jus de citron vert frais' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Givre le bord du verre avec un quartier de citron vert et trempe-le dans du sel fin.",
-                    "Verse la tequila, le triple sec et le jus de citron vert dans un shaker avec des glaçons.",
-                    "Shake fort pendant 10 secondes.",
-                    "Filtre dans le verre givré."
-                ],
-                snark: "Trois ingrédients, zéro excuse pour la rater. Si tu la fais avec du jus de citron en bouteille plastique, je te renie."
-            },
-            {
-                name: "Gin Tonic",
-                glass: "Verre Ballon (Copa) ou Highball",
-                ingredients: [
-                    { id: 'gin', amount: '5 cl de Gin' },
-                    { id: 'tonic', amount: '12 à 15 cl de Tonic bien frais' },
-                    { id: 'citron_vert', amount: '1 quartier de citron vert (ou jaune)' },
-                    { id: 'glacons', amount: 'Beaucoup de glaçons' }
-                ],
-                steps: [
-                    "Remplis ton verre à ras bord de gros glaçons.",
-                    "Verse le gin sur la glace.",
-                    "Ajoute doucement le tonic frais pour préserver les bulles.",
-                    "Exprime un zeste ou glisse un quartier de citron."
-                ],
-                snark: "Tu as juste versé deux liquides l'un sur l'autre et tu appelles ça de la mixologie ? Au moins, c'est rafraîchissant."
-            },
-            {
-                name: "Moscow Mule",
-                glass: "Tasse en cuivre ou Tumbler",
-                ingredients: [
-                    { id: 'vodka', amount: '4.5 cl de Vodka' },
-                    { id: 'ginger_beer', amount: '12 cl de Ginger Beer' },
-                    { id: 'citron_vert', amount: '1.5 cl de jus de citron vert' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis la tasse (ou le verre) de glaçons.",
-                    "Verse la vodka et le jus de citron vert fraîchement pressé.",
-                    "Complète avec la Ginger Beer bien fraîche.",
-                    "Mélange délicatement et décore d'une rondelle de citron vert."
-                ],
-                snark: "Très tendance, très instagrammable dans sa tasse en cuivre, et parfait pour masquer le goût de ta vodka bas de gamme."
-            },
-            {
-                name: "Negroni",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'gin', amount: '3 cl de Gin' },
-                    { id: 'vermouth_rouge', amount: '3 cl de Vermouth rouge' },
-                    { id: 'campari', amount: '3 cl de Campari' },
-                    { id: 'glacons', amount: 'Gros glaçons' }
-                ],
-                steps: [
-                    "Mets de gros glaçons dans un verre bas.",
-                    "Verse directement les trois alcools à parts égales (1:1:1).",
-                    "Remue à la cuillère pendant 15 secondes pour rafraîchir et diluer légèrement.",
-                    "Ajoute un zeste d'orange si tu as ça sous la main."
-                ],
-                snark: "Amère comme l'âme d'un barman un samedi soir à 2h du matin. Si tu n'aimes pas, c'est que ton palais est encore à l'école maternelle."
-            },
-            {
-                name: "Aperol Spritz",
-                glass: "Grand verre à vin",
-                ingredients: [
-                    { id: 'prosecco', amount: '9 cl de Prosecco' },
-                    { id: 'aperol', amount: '6 cl d\'Aperol' },
-                    { id: 'eau_gazeuse', amount: '3 cl d\'eau gazeuse' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre à vin de glaçons.",
-                    "Verse le Prosecco en premier (pour éviter que l'Aperol ne stagne au fond).",
-                    "Ajoute l'Aperol puis le trait d'eau gazeuse.",
-                    "Ajoute une demi-rondelle d'orange."
-                ],
-                snark: "Le carburant officiel des terrasses au soleil et des afterworks où tout le monde parle de son week-end à Lisbonne."
-            },
-            {
-                name: "Old Fashioned",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'whisky', amount: '5 cl de Bourbon ou Rye Whisky' },
-                    { id: 'sirop_sucre', amount: '1 cl de sirop de sucre (ou 1 morceau de sucre)' },
-                    { id: 'angostura', amount: '2 à 3 traits d\'Angostura Bitters' },
-                    { id: 'glacons', amount: '1 très gros glaçon' }
-                ],
-                steps: [
-                    "Dans le verre, mélange le sucre avec les traits d'Angostura Bitters.",
-                    "Ajoute un gros glaçon et verse la moitié du whisky.",
-                    "Remue 15 secondes, ajoute le reste du whisky et remue encore.",
-                    "Exprime un zeste d'orange au-dessus du verre."
-                ],
-                snark: "Don Draper approuve. Toi, essaie juste de ne pas le noyer sous une montagne de petits glaçons fondus."
-            },
-            {
-                name: "Cosmopolitan",
-                glass: "Verre à Martini",
-                ingredients: [
-                    { id: 'vodka', amount: '4 cl de Vodka' },
-                    { id: 'triple_sec', amount: '1.5 cl de Triple Sec' },
-                    { id: 'jus_cranberry', amount: '3 cl de jus de cranberry' },
-                    { id: 'citron_vert', amount: '1.5 cl de jus de citron vert' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Verse tous les ingrédients dans un shaker avec des glaçons.",
-                    "Shake énergiquement pendant 10 à 12 secondes.",
-                    "Filtre dans un verre à Martini refroidi."
-                ],
-                snark: "Tu te prends pour Carrie Bradshaw dans ton salon en jogging ? Assume jusqu'au bout."
-            },
-            {
-                name: "Piña Colada",
-                glass: "Verre Hurricane ou Grand Tumbler",
-                ingredients: [
-                    { id: 'rhum_blanc', amount: '4 cl de rhum blanc' },
-                    { id: 'rhum_ambre', amount: '2 cl de rhum ambré (optionnel, remplaçable par blanc)' },
-                    { id: 'jus_ananas', amount: '12 cl de jus d\'ananas' },
-                    { id: 'lait_coco', amount: '4 cl de lait ou crème de coco' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Mets tous les ingrédients dans un blender avec une poignée de glaçons (ou shake très fort).",
-                    "Mixe jusqu'à obtenir une texture onctueuse et mousseuse.",
-                    "Sers dans un grand verre avec un morceau d'ananas."
-                ],
-                snark: "C'est riche, c'est sucré, ça fait 600 calories le verre, mais au moins tu as l'impression d'être en vacances."
-            },
-            {
-                name: "Sex on the Beach",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'vodka', amount: '4 cl de Vodka' },
-                    { id: 'creme_peche', amount: '2 cl de liqueur de pêche' },
-                    { id: 'jus_orange', amount: '4 cl de jus d\'orange' },
-                    { id: 'jus_cranberry', amount: '4 cl de jus de cranberry' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre de glaçons.",
-                    "Verse la vodka, la liqueur de pêche et le jus d'orange.",
-                    "Termine doucement par le jus de cranberry pour créer un joli dégradé."
-                ],
-                snark: "Un nom racoleur pour un cocktail qui a exactement le goût d'un bonbon Arlequin liquide. Un classique des années 90."
-            },
-            {
-                name: "Bloody Mary",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'vodka', amount: '4.5 cl de Vodka' },
-                    { id: 'jus_tomate', amount: '9 cl de jus de tomate' },
-                    { id: 'citron_jaune', amount: '1.5 cl de jus de citron jaune' },
-                    { id: 'epices_bloody', amount: 'Tabasco, sauce Worcestershire, sel, poivre' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Dans un verre avec glaçons (ou au verre à mélange sans secouer fort pour ne pas faire mousser la tomate).",
-                    "Ajoute le jus de citron, les épices, la vodka et le jus de tomate.",
-                    "Mélange doucement à la cuillère. Ajoute une branche de céleri si tu es un psychopathe organisé."
-                ],
-                snark: "Le seul cocktail qui te donne l'illusion de manger ta portion de légumes tout en soignant ta gueule de bois de la veille."
-            },
-            {
-                name: "Espresso Martini",
-                glass: "Verre à Martini / Coupette",
-                ingredients: [
-                    { id: 'vodka', amount: '4 cl de Vodka' },
-                    { id: 'liqueur_cafe', amount: '2 cl de liqueur de café' },
-                    { id: 'cafe', amount: '3 cl de café expresso refroidi' },
-                    { id: 'sirop_sucre', amount: '1 cl de sirop de sucre' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Fais couler un expresso et laisse-le refroidir quelques minutes (sinon il va fondre toute ta glace).",
-                    "Verse tous les ingrédients dans le shaker avec beaucoup de glaçons.",
-                    "Shake comme si ta vie en dépendait pendant 15 secondes pour créer une belle mousse.",
-                    "Filtre dans une coupette."
-                ],
-                snark: "Pour ceux qui veulent être bourrés et réveillés en même temps. Résultat garanti : tu vas envoyer des messages regrettables à 3h du matin."
-            },
-            {
-                name: "White Russian",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'vodka', amount: '4 cl de Vodka' },
-                    { id: 'liqueur_cafe', amount: '2 cl de liqueur de café' },
-                    { id: 'creme_liquide', amount: '3 cl de crème liquide (ou lait)' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un verre bas de glaçons.",
-                    "Verse la vodka et la liqueur de café, puis mélange.",
-                    "Fais flotter doucement la crème liquide sur le dessus à l'aide du dos d'une cuillère."
-                ],
-                snark: "The Dude abides. Mais souviens-toi que tu n'es pas Jeff Bridges et que ton tapis ne lie pas toute la pièce."
-            },
-            {
-                name: "Black Russian",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'vodka', amount: '5 cl de Vodka' },
-                    { id: 'liqueur_cafe', amount: '2 cl de liqueur de café' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Mets des glaçons dans un verre Old Fashioned.",
-                    "Verse la vodka puis la liqueur de café.",
-                    "Remue doucement pendant 10 secondes."
-                ],
-                snark: "Comme le White Russian, mais tu as oublié d'acheter de la crème fraîche. Efficace et sans chichis."
-            },
-            {
-                name: "Cuba Libre",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'rhum_ambre', amount: '5 cl de rhum ambré (ou blanc)' },
-                    { id: 'cola', amount: '12 cl de Cola' },
-                    { id: 'citron_vert', amount: '1/2 citron vert pressé' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Presse le demi-citron vert dans un grand verre rempli de glaçons.",
-                    "Verse le rhum.",
-                    "Complète avec le cola frais et remue légèrement."
-                ],
-                snark: "Un rhum-coca avec un quartier de citron vert pour se donner bonne conscience et prétendre que c'est un vrai cocktail."
-            },
-            {
-                name: "Tequila Sunrise",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'tequila', amount: '4.5 cl de Tequila' },
-                    { id: 'jus_orange', amount: '9 cl de jus d\'orange' },
-                    { id: 'grenadine', amount: '1.5 cl de sirop de grenadine' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre de glaçons.",
-                    "Verse la tequila et le jus d'orange, puis mélange.",
-                    "Verse doucement la grenadine : plus lourde, elle va descendre au fond et créer le lever de soleil."
-                ],
-                snark: "Tellement sucré que tes dents vont demander l'asile politique dès la deuxième gorgée."
-            },
-            {
-                name: "Screwdriver (Vodka Orange)",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'vodka', amount: '5 cl de Vodka' },
-                    { id: 'jus_orange', amount: '12 cl de jus d\'orange' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Mets des glaçons dans un grand verre.",
-                    "Verse la vodka puis le jus d'orange.",
-                    "Mélange à la cuillère."
-                ],
-                snark: "Sérieusement ? Tu avais vraiment besoin d'une application pour mélanger de la vodka et du jus d'orange ? Au moins prends du jus pressé."
-            },
-            {
-                name: "Whiskey Sour",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'whisky', amount: '5 cl de Bourbon' },
-                    { id: 'citron_jaune', amount: '2.5 cl de jus de citron jaune frais' },
-                    { id: 'sirop_sucre', amount: '1.5 cl de sirop de sucre de canne' },
-                    { id: 'blanc_oeuf', amount: '1 blanc d\'œuf (optionnel pour la mousse)' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Verse tous les ingrédients dans le shaker sans glace (dry shake) pendant 10s si tu mets le blanc d'œuf.",
-                    "Ajoute les glaçons et shake fort pendant 12 secondes.",
-                    "Filtre dans un verre bas rempli de glaçons frais."
-                ],
-                snark: "L'équilibre parfait entre l'acidité, le sucre et le caractère. Si tu zappes le blanc d'œuf, je fermerai les yeux, mais c'est dommage."
-            },
-            {
-                name: "Amaretto Sour",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'amaretto', amount: '5 cl d\'Amaretto' },
-                    { id: 'citron_jaune', amount: '3 cl de jus de citron jaune frais' },
-                    { id: 'sirop_sucre', amount: '0.5 cl de sirop de sucre' },
-                    { id: 'blanc_oeuf', amount: '1 blanc d\'œuf (recommandé)' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Shake tous les ingrédients à sec (sans glace) pour monter le blanc d'œuf.",
-                    "Ajoute les glaçons, shake énergiquement pendant 12 secondes.",
-                    "Filtre sur des glaçons frais."
-                ],
-                snark: "Le goût de la frangipane et de la colle Cléopâtre de ton enfance, mais en version adulte et alcoolisée."
-            },
-            {
-                name: "Spritz Saint-Germain (Hugo)",
-                glass: "Grand verre à vin",
-                ingredients: [
-                    { id: 'prosecco', amount: '9 cl de Prosecco' },
-                    { id: 'saint_germain', amount: '4 cl de liqueur Saint-Germain (fleur de sureau)' },
-                    { id: 'eau_gazeuse', amount: '3 cl d\'eau gazeuse' },
-                    { id: 'menthe', amount: 'Quelques feuilles de menthe fraîche' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre à vin de glaçons et ajoute la menthe fraîche.",
-                    "Verse la liqueur Saint-Germain puis le Prosecco.",
-                    "Complète avec l'eau gazeuse et remue très délicatement."
-                ],
-                snark: "Le Spritz des gens qui trouvent que l'Aperol fait trop « plèbe » et qui veulent sentir la fleur de sureau printanière."
-            },
-            {
-                name: "Dark 'n' Stormy",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'rhum_ambre', amount: '5 cl de rhum ambré / vieux' },
-                    { id: 'ginger_beer', amount: '12 cl de Ginger Beer' },
-                    { id: 'citron_vert', amount: '1.5 cl de jus de citron vert' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre de glaçons.",
-                    "Verse la Ginger Beer et le jus de citron vert.",
-                    "Fais flotter délicatement le rhum ambré sur le dessus pour créer un nuage d'orage."
-                ],
-                snark: "Le Moscow Mule des marins qui ont du goût et qui préfèrent le rhum épicé à la vodka sans saveur."
-            },
-            {
-                name: "Mai Tai",
-                glass: "Verre Old Fashioned",
-                ingredients: [
-                    { id: 'rhum_ambre', amount: '3 cl de rhum ambré' },
-                    { id: 'rhum_blanc', amount: '3 cl de rhum blanc' },
-                    { id: 'triple_sec', amount: '1.5 cl de Triple Sec' },
-                    { id: 'citron_vert', amount: '2.5 cl de jus de citron vert' },
-                    { id: 'sirop_sucre', amount: '1.5 cl de sirop (orgeat idéalement, ou sucre)' },
-                    { id: 'glacons', amount: 'Glace pilée' }
-                ],
-                steps: [
-                    "Verse les rhums, le triple sec, le citron vert et le sirop dans un shaker avec des glaçons.",
-                    "Shake fort pendant 10 secondes.",
-                    "Verse dans un verre rempli de glace pilée et décore de menthe."
-                ],
-                snark: "Un grand classique Tiki qui cogne fort derrière ses airs de cocktail de vacances. Attention au deuxième."
-            },
-            {
-                name: "Paloma",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'tequila', amount: '5 cl de Tequila' },
-                    { id: 'jus_pamplemousse', amount: '10 cl de jus de pamplemousse rose' },
-                    { id: 'citron_vert', amount: '1.5 cl de jus de citron vert' },
-                    { id: 'eau_gazeuse', amount: '5 cl d\'eau gazeuse' },
-                    { id: 'sirop_sucre', amount: '1 cl de sirop de sucre (si jus non sucré)' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Givre le bord du verre avec du sel si tu aimes ça.",
-                    "Remplis de glaçons, verse la tequila, le citron vert, le sirop et le pamplemousse.",
-                    "Complète avec l'eau gazeuse et mélange doucement."
-                ],
-                snark: "Au Mexique, tout le monde boit ça plutôt que la Margarita. Plus frais, moins traître, infiniment plus classe."
-            },
-            {
-                name: "French 75",
-                glass: "Flûte à Champagne",
-                ingredients: [
-                    { id: 'gin', amount: '3 cl de Gin' },
-                    { id: 'citron_jaune', amount: '1.5 cl de jus de citron jaune' },
-                    { id: 'sirop_sucre', amount: '1 cl de sirop de sucre de canne' },
-                    { id: 'prosecco', amount: '9 cl de Champagne ou Prosecco bien frais' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Shake le gin, le jus de citron et le sirop de sucre avec des glaçons.",
-                    "Filtre dans une flûte à champagne.",
-                    "Complète délicatement avec le Champagne ou Prosecco bien frais."
-                ],
-                snark: "Nommé d'après un canon de 75mm de la Première Guerre mondiale parce que ça te frappe exactement avec la même délicatesse."
-            },
-            {
-                name: "Mimosa",
-                glass: "Flûte à Champagne",
-                ingredients: [
-                    { id: 'prosecco', amount: '7.5 cl de Champagne ou Prosecco' },
-                    { id: 'jus_orange', amount: '7.5 cl de jus d\'orange frais' }
-                ],
-                steps: [
-                    "Verse le jus d'orange bien frais dans une flûte.",
-                    "Complète doucement avec le Champagne ou Prosecco frais.",
-                    "Ne mets surtout pas de glaçons."
-                ],
-                snark: "L'excuse officielle pour commencer à boire dès 11h du matin le dimanche sous couvert de faire un « brunch »."
-            },
-            {
-                name: "Bellini",
-                glass: "Flûte à Champagne",
-                ingredients: [
-                    { id: 'prosecco', amount: '10 cl de Prosecco bien frais' },
-                    { id: 'puree_peche', amount: '5 cl de purée ou nectar de pêche blanche' }
-                ],
-                steps: [
-                    "Verse la purée de pêche très fraîche au fond de la flûte.",
-                    "Ajoute le Prosecco doucement en mélangeant très délicatement à la cuillère."
-                ],
-                snark: "Né au Harry's Bar à Venise. Toi tu vas probablement le faire avec du nectar de pêche en brique, mais on ne dira rien."
-            },
-            {
-                name: "Manhattan",
-                glass: "Verre à Martini / Coupette",
-                ingredients: [
-                    { id: 'whisky', amount: '5 cl de Rye Whisky ou Bourbon' },
-                    { id: 'vermouth_rouge', amount: '2 cl de Vermouth rouge' },
-                    { id: 'angostura', amount: '2 traits d\'Angostura Bitters' },
-                    { id: 'glacons', amount: 'Glaçons (pour mélanger)' }
-                ],
-                steps: [
-                    "Mets tous les ingrédients dans un verre à mélange rempli de glaçons.",
-                    "Remue à la cuillère pendant 20 secondes jusqu'à ce que ce soit glacé.",
-                    "Filtre dans un verre à cocktail refroidi."
-                ],
-                snark: "Un monument de l'histoire du cocktail. 100% alcool, 0% jus de fruit. Ne le shake jamais ou je te confisque ton matériel."
-            },
-            {
-                name: "Dry Martini",
-                glass: "Verre à Martini",
-                ingredients: [
-                    { id: 'gin', amount: '6 cl de Gin (ou Vodka)' },
-                    { id: 'vermouth_dry', amount: '1 cl de Vermouth dry' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un verre à mélange de glaçons.",
-                    "Verse le gin et le vermouth dry, puis remue pendant 20 secondes.",
-                    "Filtre dans un verre à Martini glacé et exprime un zeste de citron (ou ajoute une olive)."
-                ],
-                snark: "À la cuillère, pas au shaker ! James Bond n'y connaissait rien en mixologie, il voulait juste diluer son gin."
-            },
-            {
-                name: "Gin Fizz",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'gin', amount: '4.5 cl de Gin' },
-                    { id: 'citron_jaune', amount: '3 cl de jus de citron jaune frais' },
-                    { id: 'sirop_sucre', amount: '1.5 cl de sirop de sucre de canne' },
-                    { id: 'eau_gazeuse', amount: '8 cl d\'eau gazeuse' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Shake le gin, le jus de citron et le sirop de sucre avec des glaçons.",
-                    "Filtre dans un verre Highball (sans glaçons traditionnellement, ou avec).",
-                    "Complète avec l'eau gazeuse bien fraîche."
-                ],
-                snark: "Une limonade pour adultes qui ont besoin d'oublier leur journée de travail."
-            },
-            {
-                name: "Tom Collins",
-                glass: "Verre Highball (Collins)",
-                ingredients: [
-                    { id: 'gin', amount: '5 cl de Gin' },
-                    { id: 'citron_jaune', amount: '2.5 cl de jus de citron jaune' },
-                    { id: 'sirop_sucre', amount: '1.5 cl de sirop de sucre de canne' },
-                    { id: 'eau_gazeuse', amount: '10 cl d\'eau gazeuse' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre de glaçons.",
-                    "Verse le gin, le jus de citron jaune et le sirop de sucre.",
-                    "Mélange, complète avec l'eau gazeuse et décore d'une rondelle de citron."
-                ],
-                snark: "C'est littéralement un Gin Fizz servi sur glaçons. Ne fais pas semblant de voir la différence."
-            },
-            {
-                name: "B-52 (Shooter)",
-                glass: "Verre à Shot",
-                ingredients: [
-                    { id: 'liqueur_cafe', amount: '2 cl de liqueur de café (Kahlúa)' },
-                    { id: 'baileys', amount: '2 cl de Baileys' },
-                    { id: 'triple_sec', amount: '2 cl de Triple Sec (Grand Marnier / Cointreau)' }
-                ],
-                steps: [
-                    "Verse la liqueur de café au fond du verre à shot.",
-                    "Verse très doucement le Baileys sur le dos d'une petite cuillère pour créer une deuxième couche.",
-                    "Fais de même avec le Triple Sec pour la troisième couche."
-                ],
-                snark: "Le shot préféré de ceux qui veulent finir la soirée avant minuit. Ne t'amuse pas à l'enflammer dans ton salon, tu vas cramer tes rideaux."
-            },
-            {
-                name: "Irish Coffee",
-                glass: "Verre à Irish Coffee (résistant à la chaleur)",
-                ingredients: [
-                    { id: 'whisky', amount: '4 cl de Whisky irlandais' },
-                    { id: 'cafe', amount: '9 cl de café chaud fraîchement coulé' },
-                    { id: 'sucre_roux', amount: '1.5 c. à café de sucre roux' },
-                    { id: 'creme_liquide', amount: '3 cl de crème liquide entière légèrement montée' }
-                ],
-                steps: [
-                    "Réchauffe le verre avec de l'eau chaude puis vide-le.",
-                    "Mets le sucre roux, le whisky et le café chaud, puis remue pour dissoudre le sucre.",
-                    "Fouette légèrement la crème liquide pour l'épaissir sans faire de chantilly ferme.",
-                    "Fais flotter la crème sur le dessus à l'aide du dos d'une cuillère."
-                ],
-                snark: "Si tu mets de la chantilly en bombe industrielle par-dessus, le fantôme d'un barman irlandais viendra hanter ta cuisine."
-            },
-            {
-                name: "Garibaldi",
-                glass: "Verre Highball",
-                ingredients: [
-                    { id: 'campari', amount: '4.5 cl de Campari' },
-                    { id: 'jus_orange', amount: '12 cl de jus d\'orange fraîchement pressé' },
-                    { id: 'glacons', amount: 'Glaçons' }
-                ],
-                steps: [
-                    "Remplis un grand verre de glaçons et verse le Campari.",
-                    "Passe ton jus d'orange frais au blender ou au shaker pour le rendre mousseux ('fluffy').",
-                    "Verse le jus d'orange mousseux sur le Campari."
-                ],
-                snark: "Deux ingrédients seulement, mais toute la magie réside dans le fait d'aérer le jus d'orange. Ne sois pas fainéant."
-            }
-        ];
+                // Liqueurs, vermouths & amers
+                { id: 'campari', name: 'Campari', category: 'Liqueurs & Amers' },
+                { id: 'aperol', name: 'Aperol', category: 'Liqueurs & Amers' },
+                { id: 'vermouth_rouge', name: 'Vermouth rouge', category: 'Liqueurs & Amers' },
+                { id: 'triple_sec', name: 'Triple sec / Cointreau', category: 'Liqueurs & Amers' },
+                { id: 'liqueur_cafe', name: 'Liqueur de café', category: 'Liqueurs & Amers' },
+                { id: 'creme_coco', name: 'Crème de coco', category: 'Liqueurs & Amers' },
+                { id: 'angostura', name: 'Angostura bitters', category: 'Liqueurs & Amers' },
 
-        // Phrases sarcastiques selon le nombre d'ingrédients sélectionnés
-        const SARCASTIC_QUOTES = {
-            empty: "« Ton placard est aussi vide que mes espoirs en l'humanité. Coche au moins deux bouteilles à gauche ! »",
-            low: "« Avec aussi peu de munitions, ne t'attends pas à des miracles. On va faire dans la survie alcoolisée. »",
-            medium: "« Pas mal, il y a de quoi sauver la soirée sans devoir appeler un Uber en urgence. »",
-            high: "« Carrément ? Tu tiens un bar clandestin dans ton salon ou tu viens de braquer un caviste ? »"
-        };
+                // Vins & bulles
+                { id: 'prosecco', name: 'Prosecco / Champagne', category: 'Vins & Bulles' },
+                { id: 'tonic', name: 'Eau tonique', category: 'Vins & Bulles' },
+                { id: 'ginger_beer', name: 'Ginger beer', category: 'Vins & Bulles' },
+                { id: 'eau_gazeuse', name: 'Eau gazeuse', category: 'Vins & Bulles' },
+                { id: 'cola', name: 'Cola', category: 'Vins & Bulles' },
 
-        // État de l'application
-        let allIngredients = [...INITIAL_INGREDIENTS];
-        // On pré-coche les glaçons par défaut pour faciliter la vie de l'utilisateur
-        let selectedIngredientIds = new Set(['glacons']);
-        let currentModalCocktail = null;
+                // Jus, fruits & frais
+                { id: 'citron_vert', name: 'Citron vert', category: 'Fruits, Jus & Frais' },
+                { id: 'citron_jaune', name: 'Citron jaune', category: 'Fruits, Jus & Frais' },
+                { id: 'jus_orange', name: 'Jus d’orange', category: 'Fruits, Jus & Frais' },
+                { id: 'jus_cranberry', name: 'Jus de cranberry', category: 'Fruits, Jus & Frais' },
+                { id: 'jus_ananas', name: 'Jus d’ananas', category: 'Fruits, Jus & Frais' },
+                { id: 'jus_pamplemousse', name: 'Jus de pamplemousse', category: 'Fruits, Jus & Frais' },
+                { id: 'jus_tomate', name: 'Jus de tomate', category: 'Fruits, Jus & Frais' },
+                { id: 'menthe', name: 'Menthe fraîche', category: 'Fruits, Jus & Frais' },
 
-        // Références DOM
-        const ingredientsContainer = document.getElementById('ingredients-container');
-        const ingredientSearchInput = document.getElementById('ingredient-search');
-        const cocktailSearchInput = document.getElementById('cocktail-search');
-        const customIngredientForm = document.getElementById('custom-ingredient-form');
-        const customIngredientInput = document.getElementById('custom-ingredient-input');
-        const clearAllBtn = document.getElementById('clear-all-btn');
-        const selectedCountBadge = document.getElementById('selected-count-badge');
-        const barmanMoodEl = document.getElementById('barman-mood');
-        const readyGrid = document.getElementById('ready-cocktails-grid');
-        const almostGrid = document.getElementById('almost-cocktails-grid');
-        const countReadyEl = document.getElementById('count-ready');
-        const countAlmostEl = document.getElementById('count-almost');
-        const recipeModal = document.getElementById('recipe-modal');
-        const modalContent = document.getElementById('modal-content');
-        const closeModalBtn = document.getElementById('close-modal-btn');
+                // Sucres, café & garde-manger
+                { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', category: 'Garde-manger & Divers' },
+                { id: 'cafe_espresso', name: 'Café espresso', category: 'Garde-manger & Divers' },
+                { id: 'creme_liquide', name: 'Crème liquide', category: 'Garde-manger & Divers' },
+                { id: 'sauce_epicee', name: 'Tabasco & Worcester', category: 'Garde-manger & Divers' },
+                { id: 'glacons', name: 'Glaçons', category: 'Garde-manger & Divers' }
+            ];
 
-        /**
-         * Affiche une notification temporaire en bas à droite
-         */
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        /**
-         * Génère l'URL de recherche directe vers lebarmanvousdeteste.fr
-         */
-        function getBarmanSiteUrl(cocktailName) {
-            const query = encodeURIComponent(cocktailName);
-            return `https://lebarmanvousdeteste.fr/?s=${query}`;
-        }
-
-        /**
-         * Affiche la liste des ingrédients groupés par catégorie
-         */
-        function renderIngredientsList() {
-            const filterText = ingredientSearchInput.value.trim().toLowerCase();
-            ingredientsContainer.innerHTML = '';
-
-            // Regrouper par catégorie
-            const categories = {};
-            allIngredients.forEach(ing => {
-                if (filterText && !ing.name.toLowerCase().includes(filterText)) {
-                    return;
+            // Base de 24 cocktails classiques et populaires
+            const COCKTAILS = [
+                {
+                    id: 'mojito',
+                    name: 'Mojito',
+                    category: 'Rafraîchissant',
+                    glass: 'Verre Highball',
+                    colorTop: '#86efac',
+                    colorBottom: '#16a34a',
+                    glassStyle: 'highball',
+                    garnish: 'mint',
+                    ice: true,
+                    snark: 'Écrase la menthe avec douceur, pas comme un bûcheron qui règle ses comptes.',
+                    ingredients: [
+                        { id: 'rhum_blanc', name: 'Rhum blanc', quantity: '5', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1/2', unit: 'pièce' },
+                        { id: 'menthe', name: 'Menthe fraîche', quantity: '8', unit: 'feuilles' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '2', unit: 'cl' },
+                        { id: 'eau_gazeuse', name: 'Eau gazeuse', quantity: '8', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'poignée' }
+                    ],
+                    steps: [
+                        'Dépose les feuilles de menthe, le citron vert coupé en quartiers et le sucre dans le verre.',
+                        'Presse délicatement sans déchiqueter la menthe.',
+                        'Ajoute les glaçons et verse le rhum blanc.',
+                        'Complète avec l’eau gazeuse et remue doucement de bas en haut.'
+                    ]
+                },
+                {
+                    id: 'negroni',
+                    name: 'Negroni',
+                    category: 'Amer & Élégant',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#ef4444',
+                    colorBottom: '#7f1d1d',
+                    glassStyle: 'rocks',
+                    garnish: 'orange',
+                    ice: true,
+                    snark: 'Trois parts égales, zéro excuse : si tu n’aimes pas l’amer, retourne au sirop.',
+                    ingredients: [
+                        { id: 'gin', name: 'Gin', quantity: '3', unit: 'cl' },
+                        { id: 'campari', name: 'Campari', quantity: '3', unit: 'cl' },
+                        { id: 'vermouth_rouge', name: 'Vermouth rouge', quantity: '3', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'gros bloc' }
+                    ],
+                    steps: [
+                        'Verse le gin, le Campari et le vermouth rouge dans un verre rempli de glaçons.',
+                        'Remue à la cuillère pendant 20 secondes pour refroidir et diluer juste ce qu’il faut.',
+                        'Ajoute un zeste d’orange exprimé au-dessus du verre.'
+                    ]
+                },
+                {
+                    id: 'margarita',
+                    name: 'Margarita',
+                    category: 'Acidulé',
+                    glass: 'Verre à Margarita / Coupette',
+                    colorTop: '#fef08a',
+                    colorBottom: '#a3e635',
+                    glassStyle: 'coupette',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Du citron vert frais, pas du jus en bouteille jaune qui pleure au fond du frigo.',
+                    ingredients: [
+                        { id: 'tequila', name: 'Tequila', quantity: '5', unit: 'cl' },
+                        { id: 'triple_sec', name: 'Triple sec / Cointreau', quantity: '2.5', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '2.5', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'shaker' }
+                    ],
+                    steps: [
+                        'Frappe la tequila, le triple sec et le jus de citron vert frais avec des glaçons au shaker.',
+                        'Filtre dans un verre frais (avec ou sans bord salé selon ton humeur).',
+                        'Décore d’une rondelle de citron vert.'
+                    ]
+                },
+                {
+                    id: 'daiquiri',
+                    name: 'Daiquiri',
+                    category: 'Classique Sec',
+                    glass: 'Verre Coupette',
+                    colorTop: '#f8fafc',
+                    colorBottom: '#cbd5e1',
+                    glassStyle: 'coupette',
+                    garnish: 'lime',
+                    ice: false,
+                    snark: 'Rhum, citron vert, sucre. S’il est glacé aux fraises industrielles, je t’ignore.',
+                    ingredients: [
+                        { id: 'rhum_blanc', name: 'Rhum blanc', quantity: '6', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '2.5', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '1.5', unit: 'cl' }
+                    ],
+                    steps: [
+                        'Verse le rhum blanc, le jus de citron vert et le sirop de sucre dans un shaker.',
+                        'Shake vigoureusement avec beaucoup de glaçons pendant 12 secondes.',
+                        'Filtre finement dans une coupette préalablement rafraîchie.'
+                    ]
+                },
+                {
+                    id: 'moscow-mule',
+                    name: 'Moscow Mule',
+                    category: 'Épicé & Frais',
+                    glass: 'Chope / Verre Highball',
+                    colorTop: '#fde68a',
+                    colorBottom: '#d97706',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'La ginger beer doit piquer un peu, sinon c’est juste une limonade triste.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '4.5', unit: 'cl' },
+                        { id: 'ginger_beer', name: 'Ginger beer', quantity: '12', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1.5', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons.',
+                        'Verse la vodka et le jus de citron vert.',
+                        'Allonge avec la ginger beer bien fraîche et mélange légèrement.'
+                    ]
+                },
+                {
+                    id: 'old-fashioned',
+                    name: 'Old Fashioned',
+                    category: 'Puissant',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#f59e0b',
+                    colorBottom: '#78350f',
+                    glassStyle: 'rocks',
+                    garnish: 'orange',
+                    ice: true,
+                    snark: 'Un monument du bar : ne le noie pas sous des fruits de compotier.',
+                    ingredients: [
+                        { id: 'whisky', name: 'Whisky / Bourbon', quantity: '6', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '1', unit: 'cl' },
+                        { id: 'angostura', name: 'Angostura bitters', quantity: '3', unit: 'traits' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'gros glaçon' }
+                    ],
+                    steps: [
+                        'Verse le sirop de sucre et les traits d’Angostura dans le verre.',
+                        'Ajoute le whisky et un gros glaçon.',
+                        'Remue lentement une vingtaine de secondes et ajoute un zeste d’orange.'
+                    ]
+                },
+                {
+                    id: 'aperol-spritz',
+                    name: 'Aperol Spritz',
+                    category: 'Apéritif',
+                    glass: 'Grand Verre Vin / Ballon',
+                    colorTop: '#fb923c',
+                    colorBottom: '#ea580c',
+                    glassStyle: 'wine',
+                    garnish: 'orange',
+                    ice: true,
+                    snark: 'Le cocktail officiel des terrasses où personne n’a envie de réfléchir.',
+                    ingredients: [
+                        { id: 'prosecco', name: 'Prosecco / Champagne', quantity: '9', unit: 'cl' },
+                        { id: 'aperol', name: 'Aperol', quantity: '6', unit: 'cl' },
+                        { id: 'eau_gazeuse', name: 'Eau gazeuse', quantity: '3', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis un grand verre de glaçons.',
+                        'Verse le Prosecco, puis l’Aperol.',
+                        'Ajoute un trait d’eau gazeuse et une tranche d’orange.'
+                    ]
+                },
+                {
+                    id: 'gin-tonic',
+                    name: 'Gin Tonic',
+                    category: 'Sec & Pétillant',
+                    glass: 'Verre Highball',
+                    colorTop: '#f1f5f9',
+                    colorBottom: '#cbd5e1',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Simple en apparence, impitoyable si ton tonic est éventé depuis mardi.',
+                    ingredients: [
+                        { id: 'gin', name: 'Gin', quantity: '5', unit: 'cl' },
+                        { id: 'tonic', name: 'Eau tonique', quantity: '12', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1', unit: 'quartier' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons.',
+                        'Verse le gin et presse légèrement un quartier de citron vert.',
+                        'Complète doucement avec l’eau tonique bien fraîche.'
+                    ]
+                },
+                {
+                    id: 'cosmopolitan',
+                    name: 'Cosmopolitan',
+                    category: 'Fruité & Vif',
+                    glass: 'Verre Coupette',
+                    colorTop: '#fb7185',
+                    colorBottom: '#be123c',
+                    glassStyle: 'coupette',
+                    garnish: 'lime',
+                    ice: false,
+                    snark: 'Rose vif, sec et frappé : pas un sirop collant qui laisse des traces.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '4', unit: 'cl' },
+                        { id: 'triple_sec', name: 'Triple sec / Cointreau', quantity: '1.5', unit: 'cl' },
+                        { id: 'jus_cranberry', name: 'Jus de cranberry', quantity: '3', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1.5', unit: 'cl' }
+                    ],
+                    steps: [
+                        'Verse tous les ingrédients dans un shaker avec des glaçons.',
+                        'Frappe énergiquement puis filtre dans une coupette glacée.',
+                        'Garnis d’un zeste de citron vert.'
+                    ]
+                },
+                {
+                    id: 'bloody-mary',
+                    name: 'Bloody Mary',
+                    category: 'Salé & Épicé',
+                    glass: 'Verre Highball',
+                    colorTop: '#ef4444',
+                    colorBottom: '#7f1d1d',
+                    glassStyle: 'highball',
+                    garnish: 'lemon',
+                    ice: true,
+                    snark: 'Le petit-déjeuner salé des lendemains de veille qui doutent de tout.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '4.5', unit: 'cl' },
+                        { id: 'jus_tomate', name: 'Jus de tomate', quantity: '10', unit: 'cl' },
+                        { id: 'citron_jaune', name: 'Citron jaune', quantity: '1.5', unit: 'cl' },
+                        { id: 'sauce_epicee', name: 'Tabasco & Worcester', quantity: '4', unit: 'gouttes' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Verse la vodka, le jus de tomate, le jus de citron et les sauces dans un verre avec glaçons.',
+                        'Mélange délicatement sans faire mousser à l’excès.',
+                        'Ajoute une rondelle de citron jaune.'
+                    ]
+                },
+                {
+                    id: 'whiskey-sour',
+                    name: 'Whiskey Sour',
+                    category: 'Acidulé',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#fbbf24',
+                    colorBottom: '#b45309',
+                    glassStyle: 'rocks',
+                    garnish: 'lemon',
+                    ice: true,
+                    snark: 'L’équilibre entre le mordant du whisky et l’acidité du citron jaune.',
+                    ingredients: [
+                        { id: 'whisky', name: 'Whisky / Bourbon', quantity: '5', unit: 'cl' },
+                        { id: 'citron_jaune', name: 'Citron jaune', quantity: '2.5', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '1.5', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre' }
+                    ],
+                    steps: [
+                        'Frappe le whisky, le jus de citron jaune et le sirop de sucre avec des glaçons.',
+                        'Filtre dans un verre sur glaçons frais.',
+                        'Décore d’une demi-rondelle de citron jaune.'
+                    ]
+                },
+                {
+                    id: 'pina-colada',
+                    name: 'Piña Colada',
+                    category: 'Crémeux & Tropical',
+                    glass: 'Grand Verre / Highball',
+                    colorTop: '#fef9c3',
+                    colorBottom: '#fde047',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Promis, pas besoin d’être à Porto Rico pour te prendre pour quelqu’un d’autre.',
+                    ingredients: [
+                        { id: 'rhum_blanc', name: 'Rhum blanc', quantity: '5', unit: 'cl' },
+                        { id: 'jus_ananas', name: 'Jus d’ananas', quantity: '9', unit: 'cl' },
+                        { id: 'creme_coco', name: 'Crème de coco', quantity: '3', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'poignée' }
+                    ],
+                    steps: [
+                        'Mets le rhum, le jus d’ananas, la crème de coco et des glaçons dans un shaker ou blender.',
+                        'Mélange jusqu’à obtenir une texture homogène et fraîche.',
+                        'Verse dans un grand verre et garnis d’un quartier de citron vert.'
+                    ]
+                },
+                {
+                    id: 'cuba-libre',
+                    name: 'Cuba Libre',
+                    category: 'Simple & Efficace',
+                    glass: 'Verre Highball',
+                    colorTop: '#78350f',
+                    colorBottom: '#09090b',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Un rhum-cola avec du citron vert : un petit effort qui change tout.',
+                    ingredients: [
+                        { id: 'rhum_ambre', name: 'Rhum ambré', quantity: '5', unit: 'cl' },
+                        { id: 'cola', name: 'Cola', quantity: '12', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons.',
+                        'Verse le rhum ambré et le jus d’un quartier de citron vert.',
+                        'Complète avec le cola et remue doucement.'
+                    ]
+                },
+                {
+                    id: 'caipirinha',
+                    name: 'Caïpirinha',
+                    category: 'Acidulé',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#d9f99d',
+                    colorBottom: '#65a30d',
+                    glassStyle: 'rocks',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Piler le citron vert sans laisser l’amertume de la peau blanche envahir le verre.',
+                    ingredients: [
+                        { id: 'cachaca', name: 'Cachaça', quantity: '6', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1', unit: 'pièce' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '2', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Coupe le citron vert en morceaux et place-les dans le verre avec le sucre.',
+                        'Écrase légèrement pour extraire le jus.',
+                        'Ajoute la cachaça et des glaçons, puis mélange.'
+                    ]
+                },
+                {
+                    id: 'tequila-sunrise',
+                    name: 'Tequila Sunrise',
+                    category: 'Fruité',
+                    glass: 'Verre Highball',
+                    colorTop: '#facc15',
+                    colorBottom: '#dc2626',
+                    glassStyle: 'highball',
+                    garnish: 'orange',
+                    ice: true,
+                    snark: 'Un dégradé façon lever de soleil, même s’il est déjà 23h45.',
+                    ingredients: [
+                        { id: 'tequila', name: 'Tequila', quantity: '5', unit: 'cl' },
+                        { id: 'jus_orange', name: 'Jus d’orange', quantity: '10', unit: 'cl' },
+                        { id: 'jus_cranberry', name: 'Jus de cranberry', quantity: '2', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Verse la tequila et le jus d’orange dans un verre rempli de glaçons.',
+                        'Mélange rapidement.',
+                        'Verse doucement le jus de cranberry sur le dessus pour créer l’effet dégradé.'
+                    ]
+                },
+                {
+                    id: 'paloma',
+                    name: 'Paloma',
+                    category: 'Rafraîchissant',
+                    glass: 'Verre Highball',
+                    colorTop: '#fda4af',
+                    colorBottom: '#f43f5e',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Meilleur et plus vif que bien des cocktails deux fois plus prétentieux.',
+                    ingredients: [
+                        { id: 'tequila', name: 'Tequila', quantity: '5', unit: 'cl' },
+                        { id: 'jus_pamplemousse', name: 'Jus de pamplemousse', quantity: '10', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1.5', unit: 'cl' },
+                        { id: 'eau_gazeuse', name: 'Eau gazeuse', quantity: '4', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons.',
+                        'Verse la tequila, le jus de pamplemousse et le jus de citron vert.',
+                        'Allonge avec l’eau gazeuse et garnis d’une tranche de citron vert.'
+                    ]
+                },
+                {
+                    id: 'french-75',
+                    name: 'French 75',
+                    category: 'Pétillant & Chic',
+                    glass: 'Flûte / Coupette',
+                    colorTop: '#fef08a',
+                    colorBottom: '#eab308',
+                    glassStyle: 'flute',
+                    garnish: 'lemon',
+                    ice: false,
+                    snark: 'Du gin et des bulles : fais semblant d’avoir de la tenue.',
+                    ingredients: [
+                        { id: 'gin', name: 'Gin', quantity: '3', unit: 'cl' },
+                        { id: 'citron_jaune', name: 'Citron jaune', quantity: '1.5', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '1', unit: 'cl' },
+                        { id: 'prosecco', name: 'Prosecco / Champagne', quantity: '9', unit: 'cl' }
+                    ],
+                    steps: [
+                        'Frappe le gin, le jus de citron jaune et le sirop de sucre avec des glaçons.',
+                        'Filtre dans une flûte ou coupette.',
+                        'Complète délicatement avec le Prosecco ou Champagne bien frais.'
+                    ]
+                },
+                {
+                    id: 'white-russian',
+                    name: 'White Russian',
+                    category: 'Gourmand',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#f5f5f4',
+                    colorBottom: '#57534e',
+                    glassStyle: 'rocks',
+                    garnish: 'none',
+                    ice: true,
+                    snark: 'Café, vodka et crème : le dessert liquide des soirées calmes.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '5', unit: 'cl' },
+                        { id: 'liqueur_cafe', name: 'Liqueur de café', quantity: '2.5', unit: 'cl' },
+                        { id: 'creme_liquide', name: 'Crème liquide', quantity: '3', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons et verse la vodka puis la liqueur de café.',
+                        'Verse doucement la crème liquide sur le dessus.',
+                        'Laisse marbrer ou mélange à ta guise.'
+                    ]
+                },
+                {
+                    id: 'espresso-martini',
+                    name: 'Espresso Martini',
+                    category: 'Caféiné',
+                    glass: 'Verre Coupette',
+                    colorTop: '#92400e',
+                    colorBottom: '#1c1917',
+                    glassStyle: 'coupette',
+                    garnish: 'coffee',
+                    ice: false,
+                    snark: 'Pour rester éveillé assez longtemps pour regretter ta prochaine tournée.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '4.5', unit: 'cl' },
+                        { id: 'liqueur_cafe', name: 'Liqueur de café', quantity: '2', unit: 'cl' },
+                        { id: 'cafe_espresso', name: 'Café espresso', quantity: '3', unit: 'cl' }
+                    ],
+                    steps: [
+                        'Prépare un espresso serré et laisse-le tiédir légèrement.',
+                        'Shake la vodka, la liqueur de café et l’espresso avec beaucoup de glaçons.',
+                        'Filtre dans une coupette pour obtenir une belle mousse.'
+                    ]
+                },
+                {
+                    id: 'dark-n-stormy',
+                    name: 'Dark ’n’ Stormy',
+                    category: 'Corsé & Épicé',
+                    glass: 'Verre Highball',
+                    colorTop: '#92400e',
+                    colorBottom: '#18181b',
+                    glassStyle: 'highball',
+                    garnish: 'lime',
+                    ice: true,
+                    snark: 'Un rhum sombre qui flotte sur la ginger beer : l’orage arrive dans le verre.',
+                    ingredients: [
+                        { id: 'rhum_ambre', name: 'Rhum ambré', quantity: '5', unit: 'cl' },
+                        { id: 'ginger_beer', name: 'Ginger beer', quantity: '12', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '1', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Remplis le verre de glaçons et ajoute le jus de citron vert.',
+                        'Verse la ginger beer.',
+                        'Fais flotter le rhum ambré doucement par-dessus.'
+                    ]
+                },
+                {
+                    id: 'sex-on-the-beach',
+                    name: 'Sex on the Beach',
+                    category: 'Fruité',
+                    glass: 'Verre Highball',
+                    colorTop: '#fb7185',
+                    colorBottom: '#f59e0b',
+                    glassStyle: 'highball',
+                    garnish: 'orange',
+                    ice: true,
+                    snark: 'Un nom qui fait sourire, du jus de fruits à la pelle, zéro mystère.',
+                    ingredients: [
+                        { id: 'vodka', name: 'Vodka', quantity: '4', unit: 'cl' },
+                        { id: 'jus_orange', name: 'Jus d’orange', quantity: '6', unit: 'cl' },
+                        { id: 'jus_cranberry', name: 'Jus de cranberry', quantity: '6', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Verse la vodka, le jus d’orange et le jus de cranberry dans un verre avec glaçons.',
+                        'Remue délicatement pour homogénéiser.',
+                        'Ajoute une tranche d’orange en décoration.'
+                    ]
+                },
+                {
+                    id: 'mai-tai',
+                    name: 'Mai Tai',
+                    category: 'Exotique',
+                    glass: 'Verre Old Fashioned',
+                    colorTop: '#f59e0b',
+                    colorBottom: '#92400e',
+                    glassStyle: 'rocks',
+                    garnish: 'mint',
+                    ice: true,
+                    snark: 'Rhum, citron vert, triple sec et douceur : pas besoin d’un collier de fleurs.',
+                    ingredients: [
+                        { id: 'rhum_ambre', name: 'Rhum ambré', quantity: '5', unit: 'cl' },
+                        { id: 'triple_sec', name: 'Triple sec / Cointreau', quantity: '1.5', unit: 'cl' },
+                        { id: 'citron_vert', name: 'Citron vert', quantity: '2', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '1.5', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Shake le rhum ambré, le triple sec, le jus de citron vert et le sirop de sucre avec des glaçons.',
+                        'Verse dans le verre avec des glaçons frais.',
+                        'Décore d’un bouquet de menthe.'
+                    ]
+                },
+                {
+                    id: 'mimosa',
+                    name: 'Mimosa',
+                    category: 'Brunch & Bulles',
+                    glass: 'Flûte',
+                    colorTop: '#fde047',
+                    colorBottom: '#f59e0b',
+                    glassStyle: 'flute',
+                    garnish: 'none',
+                    ice: false,
+                    snark: 'Le seul prétexte acceptable pour boire des bulles avant midi.',
+                    ingredients: [
+                        { id: 'prosecco', name: 'Prosecco / Champagne', quantity: '7.5', unit: 'cl' },
+                        { id: 'jus_orange', name: 'Jus d’orange', quantity: '7.5', unit: 'cl' }
+                    ],
+                    steps: [
+                        'Verse le jus d’orange bien frais dans une flûte.',
+                        'Ajoute doucement le Prosecco ou Champagne.',
+                        'Donne un léger coup de cuillère si nécessaire.'
+                    ]
+                },
+                {
+                    id: 'tom-collins',
+                    name: 'Tom Collins',
+                    category: 'Long & Pétillant',
+                    glass: 'Verre Highball',
+                    colorTop: '#f8fafc',
+                    colorBottom: '#e2e8f0',
+                    glassStyle: 'highball',
+                    garnish: 'lemon',
+                    ice: true,
+                    snark: 'Frais, citronné et désaltérant : le cousin long du Gin Fizz.',
+                    ingredients: [
+                        { id: 'gin', name: 'Gin', quantity: '5', unit: 'cl' },
+                        { id: 'citron_jaune', name: 'Citron jaune', quantity: '3', unit: 'cl' },
+                        { id: 'sirop_sucre', name: 'Sirop de sucre / Sucre', quantity: '2', unit: 'cl' },
+                        { id: 'eau_gazeuse', name: 'Eau gazeuse', quantity: '8', unit: 'cl' },
+                        { id: 'glacons', name: 'Glaçons', quantity: '1', unit: 'verre plein' }
+                    ],
+                    steps: [
+                        'Shake le gin, le jus de citron jaune et le sirop de sucre avec des glaçons.',
+                        'Filtre dans un verre highball rempli de glaçons.',
+                        'Complète avec l’eau gazeuse et ajoute une rondelle de citron jaune.'
+                    ]
                 }
-                if (!categories[ing.category]) {
-                    categories[ing.category] = [];
+            ];
+
+            // État de l'application
+            let customIngredients = loadFromStorage(STORAGE_CUSTOM_KEY, []);
+            let selectedIds = new Set(loadFromStorage(STORAGE_SELECTED_KEY, []));
+            let activeTab = 'all';
+
+            // Références DOM
+            const ingredientsListEl = document.getElementById('ingredients-list');
+            const ingredientSearchEl = document.getElementById('ingredient-search');
+            const customFormEl = document.getElementById('custom-ingredient-form');
+            const customInputEl = document.getElementById('custom-ingredient-input');
+            const resetBtnEl = document.getElementById('reset-btn');
+            const selectedBadgeEl = document.getElementById('selected-badge');
+            const barmanBannerEl = document.getElementById('barman-banner');
+
+            const cocktailsGridEl = document.getElementById('cocktails-grid');
+            const cocktailSearchEl = document.getElementById('cocktail-search');
+            const emptyStateEl = document.getElementById('empty-state');
+            const countAllEl = document.getElementById('count-all');
+            const countReadyEl = document.getElementById('count-ready');
+            const countMissing1El = document.getElementById('count-missing1');
+
+            const modalEl = document.getElementById('detail-modal');
+            const modalBodyEl = document.getElementById('modal-body');
+            const closeModalBtnEl = document.getElementById('close-modal-btn');
+
+            // Chargement sécurisé depuis localStorage
+            function loadFromStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (_err) {
+                    return fallback;
                 }
-                categories[ing.category].push(ing);
-            });
-
-            const categoryNames = Object.keys(categories);
-
-            if (categoryNames.length === 0) {
-                ingredientsContainer.innerHTML = `
-                    <p class="text-xs text-zinc-500 italic text-center py-4">
-                        Aucun ingrédient trouvé pour « ${filterText} ». Ajoute-le ci-dessus si tu y tiens vraiment !
-                    </p>
-                `;
-                return;
             }
 
-            categoryNames.forEach(catName => {
-                const section = document.createElement('div');
-                section.className = 'space-y-2';
+            // Sauvegarde sécurisée dans localStorage
+            function saveToStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (_err) {
+                    // Ignore les erreurs de quota ou mode privé restrictif
+                }
+            }
 
-                const title = document.createElement('h3');
-                title.className = 'text-xs font-semibold uppercase tracking-wider text-amber-500/90 flex items-center justify-between';
-                title.textContent = catName;
-                section.appendChild(title);
+            function persistState() {
+                saveToStorage(STORAGE_SELECTED_KEY, Array.from(selectedIds));
+                saveToStorage(STORAGE_CUSTOM_KEY, customIngredients);
+            }
 
-                const pillsWrapper = document.createElement('div');
-                pillsWrapper.className = 'flex flex-wrap gap-1.5';
+            // Retourne la liste complète des ingrédients (personnalisés + standards)
+            function getAllIngredients() {
+                return [...customIngredients, ...BASE_INGREDIENTS];
+            }
 
-                categories[catName].forEach(ing => {
-                    const isSelected = selectedIngredientIds.has(ing.id);
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = isSelected
-                        ? 'text-xs font-medium px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-semibold shadow-sm shadow-amber-500/20 border border-amber-400 transition cursor-pointer flex items-center gap-1.5'
-                        : 'text-xs font-normal px-3 py-1.5 rounded-xl bg-bar-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer flex items-center gap-1.5';
-                    
-                    btn.innerHTML = `
-                        <span>${isSelected ? '✓' : '+'}</span>
-                        <span>${ing.name}</span>
+            // Affiche une notification temporaire
+            let toastTimer = null;
+            function showToast(message) {
+                const toastEl = document.getElementById('toast');
+                const toastTextEl = document.getElementById('toast-text');
+                toastTextEl.textContent = message;
+                toastEl.classList.remove('translate-y-16', 'opacity-0');
+                toastEl.classList.add('translate-y-0', 'opacity-100');
+
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('translate-y-0', 'opacity-100');
+                    toastEl.classList.add('translate-y-16', 'opacity-0');
+                }, 2400);
+            }
+
+            // Génère une illustration SVG propre pour chaque cocktail
+            function renderCocktailSVG(cocktail) {
+                const gradId = 'grad-' + cocktail.id;
+                const glowId = 'glow-' + cocktail.id;
+
+                const iceMarkup = cocktail.ice ? `
+                    <rect x="78" y="64" width="15" height="15" rx="3" fill="#ffffff" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1" transform="rotate(10 85 71)" />
+                    <rect x="98" y="70" width="14" height="14" rx="3" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" transform="rotate(-12 105 77)" />
+                ` : '';
+
+                let garnishMarkup = '';
+                if (cocktail.garnish === 'mint') {
+                    garnishMarkup = `
+                        <path d="M106 44 C116 30, 130 34, 120 45 C115 50, 108 48, 106 44 Z" fill="#22c55e" stroke="#15803d" stroke-width="1" />
+                        <path d="M104 45 C98 32, 110 25, 113 38 C113 43, 108 46, 104 45 Z" fill="#4ade80" stroke="#15803d" stroke-width="1" />
                     `;
-
-                    btn.addEventListener('click', () => {
-                        toggleIngredient(ing.id);
-                    });
-
-                    pillsWrapper.appendChild(btn);
-                });
-
-                section.appendChild(pillsWrapper);
-                ingredientsContainer.appendChild(section);
-            });
-        }
-
-        /**
-         * Active ou désactive un ingrédient et met à jour les résultats
-         */
-        function toggleIngredient(id) {
-            if (selectedIngredientIds.has(id)) {
-                selectedIngredientIds.delete(id);
-            } else {
-                selectedIngredientIds.add(id);
-            }
-            updateUI();
-        }
-
-        /**
-         * Met à jour l'ensemble de l'interface (compteurs, humeur du barman, listes de cocktails)
-         */
-        function updateUI() {
-            const count = selectedIngredientIds.size;
-            selectedCountBadge.textContent = count;
-
-            // Mise à jour de la phrase sarcastique en haut
-            if (count <= 1) {
-                barmanMoodEl.textContent = SARCASTIC_QUOTES.empty;
-            } else if (count <= 4) {
-                barmanMoodEl.textContent = SARCASTIC_QUOTES.low;
-            } else if (count <= 10) {
-                barmanMoodEl.textContent = SARCASTIC_QUOTES.medium;
-            } else {
-                barmanMoodEl.textContent = SARCASTIC_QUOTES.high;
-            }
-
-            renderIngredientsList();
-            renderCocktails();
-        }
-
-        /**
-         * Trouve le nom lisible d'un ingrédient à partir de son ID
-         */
-        function getIngredientNameById(id) {
-            const found = allIngredients.find(i => i.id === id);
-            return found ? found.name : id;
-        }
-
-        /**
-         * Calcule et affiche les cocktails 100% réalisables et presque réalisables
-         */
-        function renderCocktails() {
-            const searchFilter = cocktailSearchInput.value.trim().toLowerCase();
-            const readyList = [];
-            const almostList = [];
-
-            COCKTAILS_DB.forEach(cocktail => {
-                // Filtre par nom de cocktail si l'utilisateur tape dans la barre de recherche droite
-                if (searchFilter && !cocktail.name.toLowerCase().includes(searchFilter)) {
-                    return;
+                } else if (cocktail.garnish === 'lime' || cocktail.garnish === 'lemon' || cocktail.garnish === 'orange') {
+                    const outer = cocktail.garnish === 'lime' ? '#16a34a' : (cocktail.garnish === 'lemon' ? '#eab308' : '#ea580c');
+                    const inner = cocktail.garnish === 'lime' ? '#86efac' : (cocktail.garnish === 'lemon' ? '#fef08a' : '#fdba74');
+                    garnishMarkup = `
+                        <g transform="translate(116, 40) rotate(22)">
+                            <path d="M-13 0 A13 13 0 0 1 13 0 Z" fill="${outer}" />
+                            <path d="M-10 0 A10 10 0 0 1 10 0 Z" fill="${inner}" />
+                        </g>
+                    `;
+                } else if (cocktail.garnish === 'coffee') {
+                    garnishMarkup = `
+                        <ellipse cx="94" cy="52" rx="4" ry="2.4" fill="#292524" stroke="#a16207" stroke-width="0.8" />
+                        <ellipse cx="105" cy="52" rx="4" ry="2.4" fill="#292524" stroke="#a16207" stroke-width="0.8" />
+                    `;
                 }
 
-                const missingIngredients = [];
-                cocktail.ingredients.forEach(reqIng => {
-                    if (!selectedIngredientIds.has(reqIng.id)) {
-                        missingIngredients.push(reqIng);
+                let glassMarkup = '';
+                if (cocktail.glassStyle === 'coupette') {
+                    glassMarkup = `
+                        ${garnishMarkup}
+                        <polygon points="64,48 136,48 100,88" fill="url(#${gradId})" opacity="0.92" />
+                        <polygon points="58,42 142,42 100,90" fill="none" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2" stroke-linejoin="round" />
+                        <line x1="100" y1="90" x2="100" y2="122" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2.2" />
+                        <ellipse cx="100" cy="122" rx="22" ry="3.5" fill="none" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2" />
+                    `;
+                } else if (cocktail.glassStyle === 'rocks') {
+                    glassMarkup = `
+                        ${garnishMarkup}
+                        <rect x="73" y="60" width="54" height="54" rx="3" fill="url(#${gradId})" opacity="0.92" />
+                        ${iceMarkup}
+                        <path d="M71,46 L71,116 Q71,120 75,120 L125,120 Q129,120 129,116 L129,46" fill="none" stroke="#e4e4e7" stroke-opacity="0.78" stroke-width="2.2" />
+                    `;
+                } else if (cocktail.glassStyle === 'wine') {
+                    glassMarkup = `
+                        ${garnishMarkup}
+                        <path d="M72,54 C72,78 82,90 100,90 C118,90 128,78 128,54 Z" fill="url(#${gradId})" opacity="0.92" />
+                        ${iceMarkup}
+                        <path d="M75,42 L71,54 C71,80 82,91 100,91 C118,91 129,80 129,54 L125,42" fill="none" stroke="#e4e4e7" stroke-opacity="0.78" stroke-width="2" />
+                        <line x1="100" y1="91" x2="100" y2="122" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2.2" />
+                        <ellipse cx="100" cy="122" rx="20" ry="3.5" fill="none" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2" />
+                    `;
+                } else if (cocktail.glassStyle === 'flute') {
+                    glassMarkup = `
+                        ${garnishMarkup}
+                        <path d="M88,44 L112,44 L107,86 C106,91 94,91 93,86 Z" fill="url(#${gradId})" opacity="0.92" />
+                        <path d="M87,34 L113,34 L108,86 C107,92 93,92 92,86 Z" fill="none" stroke="#e4e4e7" stroke-opacity="0.78" stroke-width="2" />
+                        <line x1="100" y1="91" x2="100" y2="122" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2" />
+                        <ellipse cx="100" cy="122" rx="18" ry="3.5" fill="none" stroke="#e4e4e7" stroke-opacity="0.75" stroke-width="2" />
+                    `;
+                } else {
+                    glassMarkup = `
+                        ${garnishMarkup}
+                        <rect x="78" y="48" width="44" height="68" rx="2" fill="url(#${gradId})" opacity="0.92" />
+                        ${iceMarkup}
+                        <path d="M76,36 L76,117 Q76,120 79,120 L121,120 Q124,120 124,117 L124,36" fill="none" stroke="#e4e4e7" stroke-opacity="0.78" stroke-width="2.2" />
+                    `;
+                }
+
+                return `
+                    <svg viewBox="0 0 200 136" class="w-full h-32 object-cover select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration ${cocktail.name}">
+                        <defs>
+                            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cocktail.colorTop}" />
+                                <stop offset="100%" stop-color="${cocktail.colorBottom}" />
+                            </linearGradient>
+                            <radialGradient id="${glowId}" cx="50%" cy="55%" r="55%">
+                                <stop offset="0%" stop-color="${cocktail.colorTop}" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="200" height="136" fill="url(#${glowId})" />
+                        <ellipse cx="100" cy="124" rx="44" ry="5" fill="#000000" fill-opacity="0.45" />
+                        ${glassMarkup}
+                    </svg>
+                `;
+            }
+
+            // Rendu de la colonne gauche : liste des ingrédients groupés
+            function renderIngredients() {
+                const query = ingredientSearchEl.value.trim().toLowerCase();
+                const all = getAllIngredients();
+                const filtered = query
+                    ? all.filter(item => item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query))
+                    : all;
+
+                // Conserve l'ordre des catégories
+                const categories = [];
+                filtered.forEach(item => {
+                    if (!categories.includes(item.category)) {
+                        categories.push(item.category);
                     }
                 });
 
-                if (missingIngredients.length === 0) {
-                    readyList.push({ cocktail, missing: [] });
-                } else if (missingIngredients.length <= 2) {
-                    almostList.push({ cocktail, missing: missingIngredients });
+                if (categories.length === 0) {
+                    ingredientsListEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Aucun ingrédient trouvé pour « ${escapeHtml(ingredientSearchEl.value)} ».</p>`;
+                    return;
                 }
-            });
 
-            // Trier les "presque réalisables" : ceux à 1 ingrédient manquant avant ceux à 2
-            almostList.sort((a, b) => a.missing.length - b.missing.length);
+                ingredientsListEl.innerHTML = categories.map(cat => {
+                    const items = filtered.filter(i => i.category === cat);
+                    return `
+                        <div>
+                            <h3 class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-2">${escapeHtml(cat)}</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                ${items.map(item => {
+                                    const checked = selectedIds.has(item.id);
+                                    return `
+                                        <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs cursor-pointer transition select-none ${
+                                            checked
+                                                ? 'bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium'
+                                                : 'bg-bar-950/80 border-zinc-800/90 hover:border-zinc-700 text-zinc-300'
+                                        }">
+                                            <span class="flex items-center gap-2 truncate">
+                                                <input type="checkbox" data-ing-id="${escapeAttr(item.id)}" ${checked ? 'checked' : ''} class="accent-amber-500 rounded cursor-pointer" />
+                                                <span class="truncate">${escapeHtml(item.name)}</span>
+                                            </span>
+                                            ${item.id.startsWith('custom_')
+                                                ? `<button type="button" data-remove-custom="${escapeAttr(item.id)}" title="Supprimer" class="text-zinc-500 hover:text-rose-400 px-1 cursor-pointer">×</button>`
+                                                : ''}
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
 
-            countReadyEl.textContent = readyList.length;
-            countAlmostEl.textContent = almostList.length;
-
-            // Rendu des cocktails 100% prêts
-            readyGrid.innerHTML = '';
-            if (readyList.length === 0) {
-                readyGrid.innerHTML = `
-                    <div class="col-span-full bg-bar-900/60 border border-dashed border-zinc-800 rounded-2xl p-6 text-center">
-                        <p class="text-sm text-zinc-400 font-medium">Aucun cocktail 100% réalisable pour l'instant.</p>
-                        <p class="text-xs text-zinc-500 mt-1">Soit tu bois de l'eau du robinet, soit tu coches plus d'ingrédients à gauche !</p>
-                    </div>
-                `;
-            } else {
-                readyList.forEach(item => {
-                    readyGrid.appendChild(createCocktailCard(item.cocktail, item.missing, true));
-                });
-            }
-
-            // Rendu des cocktails presque prêts
-            almostGrid.innerHTML = '';
-            if (almostList.length === 0) {
-                almostGrid.innerHTML = `
-                    <div class="col-span-full bg-bar-900/60 border border-dashed border-zinc-800 rounded-2xl p-6 text-center">
-                        <p class="text-sm text-zinc-400 font-medium">Même pas un cocktail à 1 ou 2 ingrédients près...</p>
-                        <p class="text-xs text-zinc-500 mt-1">Ajoute au moins un alcool de base et un diluant pour débloquer des idées.</p>
-                    </div>
-                `;
-            } else {
-                almostList.forEach(item => {
-                    almostGrid.appendChild(createCocktailCard(item.cocktail, item.missing, false));
-                });
-            }
-        }
-
-        /**
-         * Crée l'élément HTML d'une carte de cocktail
-         */
-        function createCocktailCard(cocktail, missingIngredients, isReady) {
-            const card = document.createElement('article');
-            card.className = isReady
-                ? 'bg-bar-900 border border-emerald-500/30 hover:border-emerald-500/60 rounded-2xl p-5 flex flex-col justify-between shadow-lg transition group'
-                : 'bg-bar-900 border border-zinc-800 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between shadow-lg transition group';
-
-            const missingNames = missingIngredients.map(m => getIngredientNameById(m.id));
-            const barmanUrl = getBarmanSiteUrl(cocktail.name);
-
-            card.innerHTML = `
-                <div>
-                    <!-- En-tête carte -->
-                    <div class="flex items-start justify-between gap-2 mb-2">
-                        <h3 class="font-serif text-lg font-bold text-zinc-100 group-hover:text-amber-400 transition">
-                            ${cocktail.name}
-                        </h3>
-                        ${isReady 
-                            ? `<span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Prêt à shaker</span>`
-                            : `<span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Manque ${missingIngredients.length}</span>`
+                // Écouteurs sur cases à cocher
+                ingredientsListEl.querySelectorAll('input[type="checkbox"][data-ing-id]').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const id = cb.getAttribute('data-ing-id');
+                        if (cb.checked) {
+                            selectedIds.add(id);
+                        } else {
+                            selectedIds.delete(id);
                         }
+                        persistState();
+                        updateAll();
+                    });
+                });
+
+                // Écouteurs sur suppression d'ingrédient personnalisé
+                ingredientsListEl.querySelectorAll('button[data-remove-custom]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const id = btn.getAttribute('data-remove-custom');
+                        customIngredients = customIngredients.filter(i => i.id !== id);
+                        selectedIds.delete(id);
+                        persistState();
+                        updateAll();
+                        showToast('Ingrédient personnalisé retiré.');
+                    });
+                });
+            }
+
+            // Évalue chaque cocktail par rapport aux ingrédients cochés
+            function evaluateCocktails() {
+                return COCKTAILS.map(cocktail => {
+                    const missing = cocktail.ingredients.filter(ing => !selectedIds.has(ing.id));
+                    return {
+                        cocktail,
+                        missing,
+                        missingCount: missing.length,
+                        isReady: missing.length === 0
+                    };
+                });
+            }
+
+            // Met à jour la bannière sarcastique selon la sélection
+            function updateBanner(readyCount) {
+                if (selectedIds.size === 0) {
+                    barmanBannerEl.textContent = '« Coche tes ingrédients à gauche. Oui, même cette bouteille de liqueur douteuse au fond du placard. »';
+                } else if (readyCount === 0) {
+                    barmanBannerEl.textContent = `« ${selectedIds.size} ingrédient(s) coché(s) et pas un seul cocktail complet ? Impressionnant de désorganisation. »`;
+                } else if (readyCount < 4) {
+                    barmanBannerEl.textContent = `« Bon, tu as de quoi faire ${readyCount} cocktail(s) sans sortir. C’est déjà moins pathétique. »`;
+                } else {
+                    barmanBannerEl.textContent = `« ${readyCount} cocktails faisables tout de suite ! Pas mal pour un placard domestique. »`;
+                }
+            }
+
+            // Rendu de la colonne droite : compteurs, onglets et cartes
+            function renderCocktails() {
+                const evaluated = evaluateCocktails();
+                const searchQuery = cocktailSearchEl.value.trim().toLowerCase();
+
+                const readyList = evaluated.filter(e => e.isReady);
+                const missing1List = evaluated.filter(e => e.missingCount === 1);
+
+                countAllEl.textContent = String(evaluated.length);
+                countReadyEl.textContent = String(readyList.length);
+                countMissing1El.textContent = String(missing1List.length);
+
+                updateBanner(readyList.length);
+
+                let visible = evaluated;
+                if (activeTab === 'ready') {
+                    visible = evaluated.filter(e => e.isReady);
+                } else if (activeTab === 'missing1') {
+                    visible = evaluated.filter(e => e.missingCount === 1);
+                }
+
+                if (searchQuery) {
+                    visible = visible.filter(e =>
+                        e.cocktail.name.toLowerCase().includes(searchQuery) ||
+                        e.cocktail.category.toLowerCase().includes(searchQuery) ||
+                        e.cocktail.ingredients.some(ing => ing.name.toLowerCase().includes(searchQuery))
+                    );
+                }
+
+                // Trie : d'abord ceux 100% faisables, puis par nombre d'ingrédients manquants croissant
+                visible.sort((a, b) => a.missingCount - b.missingCount || a.cocktail.name.localeCompare(b.cocktail.name, 'fr'));
+
+                if (visible.length === 0) {
+                    cocktailsGridEl.innerHTML = '';
+                    emptyStateEl.classList.remove('hidden');
+                    return;
+                }
+
+                emptyStateEl.classList.add('hidden');
+                cocktailsGridEl.innerHTML = visible.map(item => createCocktailCardHTML(item)).join('');
+
+                // Branche les boutons d'ouverture de la modale
+                cocktailsGridEl.querySelectorAll('[data-open-cocktail]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-open-cocktail');
+                        const found = evaluated.find(e => e.cocktail.id === id);
+                        if (found) openDetailModal(found);
+                    });
+                });
+            }
+
+            // Génère le HTML d'une carte de cocktail
+            function createCocktailCardHTML(item) {
+                const { cocktail, missing, missingCount, isReady } = item;
+
+                let badgeHTML = '';
+                if (isReady) {
+                    badgeHTML = `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40">✓ Faisable</span>`;
+                } else if (missingCount === 1) {
+                    badgeHTML = `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/90 text-amber-300 border border-amber-500/40">Manque 1</span>`;
+                } else {
+                    badgeHTML = `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-900/90 text-zinc-300 border border-zinc-700">Manque ${missingCount}</span>`;
+                }
+
+                const searchUrl = 'https://lebarmanvousdeteste.fr/?s=' + encodeURIComponent(cocktail.name);
+
+                return `
+                    <article class="bg-bar-900 border ${isReady ? 'border-emerald-500/35' : 'border-zinc-800'} hover:border-amber-500/40 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg transition">
+                        <div>
+                            <!-- Illustration SVG + badges -->
+                            <div class="relative bg-gradient-to-b from-bar-850 to-bar-950 border-b border-zinc-800/80">
+                                ${renderCocktailSVG(cocktail)}
+                                <div class="absolute top-2.5 right-2.5">${badgeHTML}</div>
+                                <div class="absolute bottom-2 left-2.5 flex items-center gap-1.5">
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-bar-950/85 text-zinc-300 border border-zinc-800">
+                                        ${escapeHtml(cocktail.glass)}
+                                    </span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-bar-950/85 text-amber-300/90 border border-zinc-800">
+                                        ${escapeHtml(cocktail.category)}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Contenu de la carte -->
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg font-bold text-white mb-2.5">${escapeHtml(cocktail.name)}</h3>
+
+                                ${!isReady ? `
+                                    <p class="text-xs text-amber-300 bg-amber-950/30 border border-amber-500/20 rounded-xl px-3 py-2 mb-3">
+                                        <strong>Manquant :</strong> ${escapeHtml(missing.map(m => m.name).join(', '))}
+                                    </p>
+                                ` : ''}
+
+                                <!-- Liste détaillée des ingrédients avec quantités et statut -->
+                                <ul class="space-y-1.5 mb-3">
+                                    ${cocktail.ingredients.map(ing => {
+                                        const available = selectedIds.has(ing.id);
+                                        return `
+                                            <li class="flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-lg border ${
+                                                available
+                                                    ? 'bg-emerald-950/20 border-emerald-500/20 text-zinc-200'
+                                                    : 'bg-rose-950/20 border-rose-500/20 text-rose-200'
+                                            }">
+                                                <span class="flex items-center gap-1.5 font-medium truncate">
+                                                    <span class="${available ? 'text-emerald-400' : 'text-rose-400'} font-bold">${available ? '✓' : '✗'}</span>
+                                                    <span class="truncate">${escapeHtml(ing.name)}</span>
+                                                </span>
+                                                <span class="text-[11px] text-zinc-400 shrink-0">
+                                                    ${escapeHtml(ing.quantity)} ${escapeHtml(ing.unit)}
+                                                </span>
+                                            </li>
+                                        `;
+                                    }).join('')}
+                                </ul>
+
+                                <!-- Remarque sarcastique du barman -->
+                                <p class="text-xs italic text-zinc-400 bg-bar-950/90 border border-zinc-800/80 rounded-xl p-2.5">
+                                    « ${escapeHtml(cocktail.snark)} »
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+                            <button type="button" data-open-cocktail="${escapeAttr(cocktail.id)}"
+                                    class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 transition cursor-pointer">
+                                Recette &amp; étapes
+                            </button>
+                            <a href="${escapeAttr(searchUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-medium py-2 px-3 rounded-xl bg-bar-800 hover:bg-zinc-700 text-amber-300 border border-zinc-700/80 transition shrink-0">
+                                Voir sur le site ↗
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }
+
+            // Ouvre la modale détaillée pour un cocktail
+            function openDetailModal(item) {
+                const { cocktail, missing, isReady } = item;
+                const searchUrl = 'https://lebarmanvousdeteste.fr/?s=' + encodeURIComponent(cocktail.name);
+
+                modalBodyEl.innerHTML = `
+                    <div class="rounded-xl overflow-hidden bg-bar-950 border border-zinc-800 mb-4">
+                        ${renderCocktailSVG(cocktail)}
                     </div>
 
-                    <!-- Type de verre -->
-                    <p class="text-xs text-zinc-400 mb-3 flex items-center gap-1.5">
-                        <span>🥃</span>
-                        <span>${cocktail.glass}</span>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">${escapeHtml(cocktail.category)}</span>
+                        <span class="text-xs text-zinc-500">•</span>
+                        <span class="text-xs text-zinc-400">${escapeHtml(cocktail.glass)}</span>
+                    </div>
+                    <h2 class="font-serif text-2xl font-bold text-white mb-3">${escapeHtml(cocktail.name)}</h2>
+
+                    ${isReady
+                        ? `<div class="text-xs text-emerald-300 bg-emerald-950/35 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 mb-4">✓ Tu as tous les ingrédients nécessaires pour préparer ce cocktail.</div>`
+                        : `<div class="text-xs text-amber-200 bg-amber-950/35 border border-amber-500/30 rounded-xl px-3.5 py-2.5 mb-4"><strong>Ingrédient(s) manquant(s) :</strong> ${escapeHtml(missing.map(m => m.name).join(', '))}</div>`
+                    }
+
+                    <div class="mb-4">
+                        <h3 class="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2">Ingrédients &amp; dosages</h3>
+                        <ul class="space-y-1.5 bg-bar-950 border border-zinc-800 rounded-xl p-3 text-xs">
+                            ${cocktail.ingredients.map(ing => {
+                                const available = selectedIds.has(ing.id);
+                                return `
+                                    <li class="flex items-center justify-between gap-2 py-1 border-b border-zinc-800/60 last:border-none">
+                                        <span class="font-medium ${available ? 'text-zinc-100' : 'text-amber-300'}">
+                                            ${available ? '✓' : '✗'} ${escapeHtml(ing.name)}
+                                        </span>
+                                        <span class="text-zinc-400">${escapeHtml(ing.quantity)} ${escapeHtml(ing.unit)}</span>
+                                    </li>
+                                `;
+                            }).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h3 class="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2">Préparation étape par étape</h3>
+                        <ol class="space-y-2 text-sm text-zinc-200">
+                            ${cocktail.steps.map((step, idx) => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                    <span>${escapeHtml(step)}</span>
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </div>
+
+                    <p class="text-xs italic text-zinc-300 bg-bar-850 border border-zinc-700/80 rounded-xl p-3 mb-5">
+                        <strong class="not-italic text-amber-400 block mb-0.5">Le barman dit :</strong>
+                        « ${escapeHtml(cocktail.snark)} »
                     </p>
 
-                    <!-- Alerte ingrédients manquants si applicable -->
-                    ${!isReady ? `
-                        <div class="mb-3 p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/20 text-xs">
-                            <span class="font-semibold text-amber-400">Il te manque : </span>
-                            <span class="text-amber-200">${missingNames.join(', ')}</span>
-                        </div>
-                    ` : ''}
-
-                    <!-- Liste courte des proportions -->
-                    <ul class="text-xs text-zinc-300 space-y-1 mb-4 border-l-2 border-zinc-800 pl-3">
-                        ${cocktail.ingredients.map(ing => {
-                            const hasIt = selectedIngredientIds.has(ing.id);
-                            return `<li class="${hasIt ? 'text-zinc-300' : 'text-amber-400/90 font-medium'}">• ${ing.amount}</li>`;
-                        }).join('')}
-                    </ul>
-
-                    <!-- Commentaire sarcastique du barman -->
-                    <blockquote class="text-xs italic text-zinc-400 bg-bar-950/80 p-3 rounded-xl border border-zinc-800/80 mb-4">
-                        « ${cocktail.snark} »
-                    </blockquote>
-                </div>
-
-                <!-- Boutons d'action -->
-                <div class="flex items-center gap-2 pt-2 border-t border-zinc-800/80">
-                    <button type="button" class="open-recipe-btn flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-zinc-800 hover:bg-amber-500 hover:text-zinc-950 text-zinc-100 transition cursor-pointer">
-                        Voir la préparation
-                    </button>
-                    <a href="${barmanUrl}" target="_blank" rel="noopener noreferrer" title="Rechercher sur lebarmanvousdeteste.fr"
-                       class="text-xs font-medium py-2 px-3 rounded-xl bg-bar-950 hover:bg-zinc-800 text-amber-400 border border-zinc-800 transition flex items-center gap-1 shrink-0">
-                        <span>Le Barman</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    </a>
-                </div>
-            `;
-
-            // Événement ouverture modale de recette
-            card.querySelector('.open-recipe-btn').addEventListener('click', () => {
-                openRecipeModal(cocktail, missingNames);
-            });
-
-            return card;
-        }
-
-        /**
-         * Ouvre la modale avec les étapes détaillées de préparation
-         */
-        function openRecipeModal(cocktail, missingNames) {
-            const barmanUrl = getBarmanSiteUrl(cocktail.name);
-            modalContent.innerHTML = `
-                <div class="pr-6">
-                    <span class="text-xs uppercase tracking-wider text-amber-500 font-semibold">${cocktail.glass}</span>
-                    <h2 class="font-serif text-2xl font-bold text-zinc-100 mt-1">${cocktail.name}</h2>
-                </div>
-
-                ${missingNames.length > 0 ? `
-                    <div class="mt-4 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200">
-                        <strong class="text-amber-400">Attention :</strong> Il te manque encore <strong>${missingNames.join(' et ')}</strong> pour faire ça proprement.
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <a href="${escapeAttr(searchUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center text-xs font-semibold py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 transition">
+                            Rechercher sur lebarmanvousdeteste.fr ↗
+                        </a>
+                        <button type="button" id="modal-close-action"
+                                class="text-xs font-semibold py-2.5 px-4 rounded-xl bg-bar-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
+                            Fermer
+                        </button>
                     </div>
-                ` : `
-                    <div class="mt-4 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-300">
-                        ✓ Tu as 100% des ingrédients requis à la maison !
-                    </div>
-                `}
+                `;
 
-                <div class="mt-5">
-                    <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Proportions exactes</h3>
-                    <ul class="space-y-1.5 bg-bar-950 p-3.5 rounded-xl border border-zinc-800 text-sm">
-                        ${cocktail.ingredients.map(ing => {
-                            const hasIt = selectedIngredientIds.has(ing.id);
-                            return `
-                                <li class="flex items-center justify-between">
-                                    <span class="${hasIt ? 'text-zinc-200' : 'text-amber-400'}">${ing.amount}</span>
-                                    <span class="text-xs ${hasIt ? 'text-emerald-400' : 'text-amber-500'}">${hasIt ? '✓ Dispo' : '✗ Manquant'}</span>
-                                </li>
-                            `;
-                        }).join('')}
-                    </ul>
-                </div>
+                const actionCloseBtn = document.getElementById('modal-close-action');
+                if (actionCloseBtn) {
+                    actionCloseBtn.addEventListener('click', closeDetailModal);
+                }
 
-                <div class="mt-5">
-                    <h3 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Étapes de préparation</h3>
-                    <ol class="space-y-2.5 text-sm text-zinc-300">
-                        ${cocktail.steps.map((step, index) => `
-                            <li class="flex gap-3">
-                                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                                    ${index + 1}
-                                </span>
-                                <span>${step}</span>
-                            </li>
-                        `).join('')}
-                    </ol>
-                </div>
-
-                <div class="mt-5 p-3.5 rounded-xl bg-zinc-800/60 border border-zinc-700/80 text-xs italic text-zinc-300">
-                    <strong class="not-italic text-amber-400 block mb-1">L'avis du barman :</strong>
-                    « ${cocktail.snark} »
-                </div>
-
-                <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                    <a href="${barmanUrl}" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 text-center text-xs font-semibold py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 transition">
-                        Voir la fiche sur lebarmanvousdeteste.fr ↗
-                    </a>
-                    <button type="button" id="copy-recipe-btn"
-                            class="text-xs font-semibold py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
-                        Copier la recette
-                    </button>
-                </div>
-            `;
-
-            // Gestion de la copie dans le presse-papier via execCommand (compatible iframe)
-            document.getElementById('copy-recipe-btn').addEventListener('click', () => {
-                const textToCopy = `🍸 ${cocktail.name} (${cocktail.glass})\n\nIngrédients :\n${cocktail.ingredients.map(i => '- ' + i.amount).join('\n')}\n\nPréparation :\n${cocktail.steps.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}`;
-                const tempInput = document.createElement('textarea');
-                tempInput.value = textToCopy;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast(`Recette du ${cocktail.name} copiée !`);
-            });
-
-            recipeModal.classList.remove('hidden');
-            recipeModal.classList.add('flex');
-        }
-
-        function closeRecipeModal() {
-            recipeModal.classList.add('hidden');
-            recipeModal.classList.remove('flex');
-        }
-
-        // ÉVÉNEMENTS UTILISATEUR
-        ingredientSearchInput.addEventListener('input', renderIngredientsList);
-        cocktailSearchInput.addEventListener('input', renderCocktails);
-
-        // Bouton Tout effacer
-        clearAllBtn.addEventListener('click', () => {
-            selectedIngredientIds.clear();
-            updateUI();
-            showToast('Placard vidé. Tu repars de zéro.');
-        });
-
-        // Ajout d'un ingrédient personnalisé
-        customIngredientForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const rawName = customIngredientInput.value.trim();
-            if (!rawName) return;
-
-            const customId = 'custom_' + rawName.toLowerCase().replace(/[^a-z0-9]/g, '_');
-            const exists = allIngredients.find(i => i.id === customId || i.name.toLowerCase() === rawName.toLowerCase());
-
-            if (exists) {
-                selectedIngredientIds.add(exists.id);
-                showToast(`« ${exists.name} » était déjà dans la liste, je te l'ai coché.`);
-            } else {
-                allIngredients.unshift({
-                    id: customId,
-                    name: rawName,
-                    category: 'Tes ajouts perso'
-                });
-                selectedIngredientIds.add(customId);
-                showToast(`Ingrédient « ${rawName} » ajouté à ton placard !`);
+                modalEl.classList.remove('hidden');
+                modalEl.classList.add('flex');
             }
 
-            customIngredientInput.value = '';
-            updateUI();
-        });
+            function closeDetailModal() {
+                modalEl.classList.add('hidden');
+                modalEl.classList.remove('flex');
+            }
 
-        // Boutons de kits rapides (Présélections)
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const preset = btn.dataset.preset;
-                selectedIngredientIds.clear();
+            // Mise à jour globale de l'interface
+            function updateAll() {
+                const count = selectedIds.size;
+                selectedBadgeEl.textContent = count === 1 ? '1 coché' : `${count} cochés`;
+                renderIngredients();
+                renderCocktails();
+            }
 
-                if (preset === 'apero') {
-                    ['gin', 'tonic', 'aperol', 'prosecco', 'eau_gazeuse', 'vermouth_rouge', 'campari', 'citron_vert', 'glacons'].forEach(id => selectedIngredientIds.add(id));
-                    showToast('Kit Apéro Chic chargé !');
-                } else if (preset === 'tropical') {
-                    ['rhum_blanc', 'rhum_ambre', 'citron_vert', 'menthe', 'sucre_roux', 'sirop_sucre', 'jus_ananas', 'lait_coco', 'eau_gazeuse', 'glacons'].forEach(id => selectedIngredientIds.add(id));
-                    showToast('Kit Plage & Rhum chargé !');
-                } else if (preset === 'etudiant') {
-                    ['vodka', 'rhum_blanc', 'jus_orange', 'cola', 'citron_vert', 'sirop_sucre', 'glacons'].forEach(id => selectedIngredientIds.add(id));
-                    showToast('Placard Étudiant chargé (bon courage).');
-                }
-                updateUI();
+            // Échappement HTML sécurisé
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function escapeAttr(str) {
+                return escapeHtml(str);
+            }
+
+            // Événements de filtrage et recherche
+            ingredientSearchEl.addEventListener('input', renderIngredients);
+            cocktailSearchEl.addEventListener('input', renderCocktails);
+
+            document.querySelectorAll('.filter-tab').forEach(tabBtn => {
+                tabBtn.addEventListener('click', () => {
+                    activeTab = tabBtn.getAttribute('data-tab') || 'all';
+                    document.querySelectorAll('.filter-tab').forEach(btn => {
+                        const isSelected = btn.getAttribute('data-tab') === activeTab;
+                        btn.className = isSelected
+                            ? 'filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition cursor-pointer'
+                            : 'filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-bar-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/70 transition cursor-pointer';
+                    });
+                    renderCocktails();
+                });
             });
-        });
 
-        // Fermeture de la modale
-        closeModalBtn.addEventListener('click', closeRecipeModal);
-        recipeModal.addEventListener('click', (e) => {
-            if (e.target === recipeModal) closeRecipeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeRecipeModal();
-        });
+            // Bouton de réinitialisation complète
+            resetBtnEl.addEventListener('click', () => {
+                selectedIds.clear();
+                cocktailSearchEl.value = '';
+                ingredientSearchEl.value = '';
+                activeTab = 'all';
+                document.querySelectorAll('.filter-tab').forEach(btn => {
+                    const isAll = btn.getAttribute('data-tab') === 'all';
+                    btn.className = isAll
+                        ? 'filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition cursor-pointer'
+                        : 'filter-tab px-3 py-2 rounded-xl text-xs font-semibold bg-bar-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/70 transition cursor-pointer';
+                });
+                persistState();
+                updateAll();
+                showToast('Sélection réinitialisée.');
+            });
 
-        // Initialisation au chargement
-        document.getElementById('db-stats').textContent = `${COCKTAILS_DB.length} recettes de cocktails référencées`;
-        updateUI();
+            // Ajout d'un ingrédient personnalisé
+            customFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const label = customInputEl.value.trim();
+                if (!label) return;
+
+                const slug = 'custom_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+                const existing = getAllIngredients().find(i => i.id === slug || i.name.toLowerCase() === label.toLowerCase());
+
+                if (existing) {
+                    selectedIds.add(existing.id);
+                    showToast(`« ${existing.name} » a été coché.`);
+                } else {
+                    customIngredients.unshift({
+                        id: slug || ('custom_' + Date.now()),
+                        name: label,
+                        category: 'Mes ajouts'
+                    });
+                    selectedIds.add(slug);
+                    showToast(`« ${label} » ajouté et coché.`);
+                }
+
+                customInputEl.value = '';
+                persistState();
+                updateAll();
+            });
+
+            // Présélections rapides
+            const PRESETS = {
+                rum: {
+                    label: 'Soirée Rhum',
+                    ids: ['rhum_blanc', 'rhum_ambre', 'cachaca', 'citron_vert', 'menthe', 'sirop_sucre', 'cola', 'ginger_beer', 'jus_ananas', 'creme_coco', 'glacons']
+                },
+                apero: {
+                    label: 'Apéro Gin/Spritz',
+                    ids: ['gin', 'tonic', 'aperol', 'prosecco', 'campari', 'vermouth_rouge', 'eau_gazeuse', 'citron_vert', 'citron_jaune', 'glacons']
+                },
+                basics: {
+                    label: 'Basiques Frigo',
+                    ids: ['citron_vert', 'citron_jaune', 'jus_orange', 'eau_gazeuse', 'cola', 'sirop_sucre', 'glacons']
+                }
+            };
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-preset');
+                    const preset = PRESETS[key];
+                    if (!preset) return;
+                    selectedIds = new Set(preset.ids);
+                    persistState();
+                    updateAll();
+                    showToast(`Présélection « ${preset.label} » appliquée.`);
+                });
+            });
+
+            // Fermeture de la modale
+            closeModalBtnEl.addEventListener('click', closeDetailModal);
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) closeDetailModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+                    closeDetailModal();
+                }
+            });
+
+            // Démarrage propre
+            updateAll();
+        })();
     </script>
 </body>
 </html>

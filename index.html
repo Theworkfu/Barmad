@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Barman Vous Déteste — Édition TheCocktailDB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        speakeasy: {
+                            bg: '#0d0d10',
+                            surface: '#16161c',
+                            elevated: '#1e1e26',
+                            border: '#2a2a35',
+                            amber: '#d97706',
+                            gold: '#f59e0b',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #0d0d10;
+            color: #f4f4f6;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(22, 22, 28, 0.7);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(113, 113, 122, 0.45);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.75);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+
+    <!-- En-tête principal -->
+    <header class="sticky top-0 z-30 bg-[#16161c]/95 backdrop-blur border-b border-[#2a2a35]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#f59e0b] to-[#d97706] text-zinc-950 flex items-center justify-center shadow-lg shadow-amber-600/20 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 22h8" />
+                        <path d="M12 11v11" />
+                        <path d="m19 3-7 8-7-8Z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
+                        Le Barman <span class="text-[#f59e0b] italic">Vous Déteste</span> — Édition TheCocktailDB
+                    </h1>
+                    <p class="text-xs text-zinc-400">
+                        Base officielle TheCocktailDB • <span id="catalog-count-label">Initialisation en cours...</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="refresh-cache-btn" type="button" title="Vider le cache local et recharger depuis TheCocktailDB"
+                        class="text-xs font-medium px-3 py-2 rounded-xl bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer">
+                    ↻ Rafraîchir l'API
+                </button>
+                <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#1e1e26] hover:bg-zinc-800 text-[#f59e0b] border border-[#2a2a35] transition flex items-center gap-1.5 shrink-0">
+                    <span>lebarmanvousdeteste.fr</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bandeau sarcastique du barman -->
+    <div class="bg-gradient-to-r from-amber-950/35 via-[#16161c] to-amber-950/35 border-b border-amber-500/20 py-2.5 px-4 text-center">
+        <p id="barman-banner" class="text-xs sm:text-sm text-amber-200/90 italic">
+            « Fouille ton placard à gauche. Je te dirai si tu peux faire un vrai cocktail ou juste boire ton gin tiède au goulot. »
+        </p>
+    </div>
+
+    <!-- Écran de chargement avec barre de progression -->
+    <div id="loading-container" class="max-w-3xl w-full mx-auto px-4 py-12 text-center">
+        <div class="bg-[#16161c] border border-[#2a2a35] rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-[#f59e0b] animate-pulse">
+                🍸
+            </div>
+            <h2 class="font-serif text-xl font-bold text-zinc-100 mb-1">Le barman inventorie la cave &amp; le placard...</h2>
+            <p id="loading-status" class="text-xs text-zinc-400 mb-4">Connexion à TheCocktailDB (A → Z, 0 → 9 &amp; liste officielle des ingrédients)...</p>
+            <div class="w-full h-2.5 bg-[#0d0d10] rounded-full overflow-hidden border border-[#2a2a35]">
+                <div id="loading-bar" class="h-full bg-gradient-to-r from-[#d97706] to-[#f59e0b] transition-all duration-200" style="width: 4%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran d'erreur réseau -->
+    <div id="error-container" class="hidden max-w-2xl w-full mx-auto px-4 py-10">
+        <div class="bg-[#16161c] border border-rose-500/40 rounded-2xl p-6 text-center shadow-xl">
+            <h2 class="font-serif text-lg font-bold text-rose-300 mb-2">Impossible de joindre TheCocktailDB</h2>
+            <p id="error-message" class="text-xs text-zinc-400 mb-4">Vérifie ta connexion internet ou réessaie dans un instant.</p>
+            <button id="retry-fetch-btn" type="button"
+                    class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-[#f59e0b] text-zinc-950 font-semibold text-xs transition cursor-pointer">
+                Réessayer maintenant
+            </button>
+        </div>
+    </div>
+
+    <!-- Interface principale -->
+    <main id="app-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- PANNEAU LATÉRAL GAUCHE : Mon Placard & Frigo -->
+            <aside class="lg:col-span-4 xl:col-span-4 bg-[#16161c] border border-[#2a2a35] rounded-2xl p-5 shadow-xl lg:sticky lg:top-20">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-serif text-lg font-bold text-zinc-100">Mon Placard &amp; Frigo</h2>
+                            <span id="selected-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#10b981] border border-emerald-500/35">
+                                0 coché
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Liste officielle TheCocktailDB traduite en français.</p>
+                    </div>
+                    <button id="clear-all-btn" type="button"
+                            class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-[#1e1e26] hover:bg-rose-950/60 text-zinc-300 hover:text-rose-300 border border-[#2a2a35] hover:border-rose-700/50 transition cursor-pointer">
+                        Tout vider
+                    </button>
+                </div>
+
+                <!-- Kits rapides en 1 clic -->
+                <div class="mb-4 pb-3.5 border-b border-[#2a2a35]">
+                    <span class="block text-[10px] uppercase tracking-wider font-semibold text-zinc-500 mb-2">
+                        Kits rapides en 1 clic
+                    </span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-kit="essentials"
+                                class="kit-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-[#1e1e26] hover:bg-amber-500/20 text-zinc-200 hover:text-[#f59e0b] border border-[#2a2a35] hover:border-amber-500/40 transition cursor-pointer">
+                            🥃 Essentiels Bar
+                        </button>
+                        <button type="button" data-kit="mojito"
+                                class="kit-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-[#1e1e26] hover:bg-amber-500/20 text-zinc-200 hover:text-[#f59e0b] border border-[#2a2a35] hover:border-amber-500/40 transition cursor-pointer">
+                            🌿 Soirée Mojito / Rhum
+                        </button>
+                        <button type="button" data-kit="spritz"
+                                class="kit-btn text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-[#1e1e26] hover:bg-amber-500/20 text-zinc-200 hover:text-[#f59e0b] border border-[#2a2a35] hover:border-amber-500/40 transition cursor-pointer">
+                            🍊 Apéro Spritz &amp; Gin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barre de recherche d'ingrédients en temps réel -->
+                <div class="relative mb-3">
+                    <input id="ingredient-search" type="text" placeholder="Rechercher un ingrédient (vodka, citron, rhum...)"
+                           class="w-full bg-[#0d0d10] border border-[#2a2a35] focus:border-[#f59e0b] rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </div>
+
+                <!-- Ajout d'un ingrédient personnalisé -->
+                <form id="custom-ingredient-form" class="flex gap-2 mb-4">
+                    <input id="custom-ingredient-input" type="text" placeholder="Ajouter un ingrédient libre..."
+                           class="flex-1 bg-[#0d0d10] border border-[#2a2a35] focus:border-[#f59e0b] rounded-xl px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                    <button type="submit"
+                            class="px-3 py-1.5 rounded-xl bg-[#d97706] hover:bg-[#f59e0b] text-zinc-950 font-semibold text-xs transition cursor-pointer shrink-0">
+                        + Ajouter
+                    </button>
+                </form>
+
+                <!-- Liste complète des ingrédients par fréquence / catégorie -->
+                <div id="ingredients-container" class="space-y-3 max-h-[54vh] overflow-y-auto pr-1 custom-scroll"></div>
+            </aside>
+
+            <!-- ZONE PRINCIPALE DROITE : Cocktails réalisables -->
+            <section class="lg:col-span-8 xl:col-span-8 space-y-4">
+
+                <!-- Barre de filtres et recherche -->
+                <div class="bg-[#16161c] border border-[#2a2a35] rounded-2xl p-4 shadow-lg space-y-3">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <!-- Barre de recherche par nom de cocktail ou ingrédient -->
+                        <div class="relative flex-1">
+                            <input id="cocktail-search" type="text" placeholder="Rechercher par nom de cocktail ou ingrédient..."
+                                   class="w-full bg-[#0d0d10] border border-[#2a2a35] focus:border-[#f59e0b] rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none transition" />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </div>
+
+                        <!-- Filtre par type (Tous, Avec alcool, Sans alcool) -->
+                        <div class="flex items-center gap-1 bg-[#0d0d10] p-1 rounded-xl border border-[#2a2a35] shrink-0">
+                            <button type="button" data-alcohol="all"
+                                    class="alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#d97706] text-zinc-950 transition cursor-pointer">
+                                Tous
+                            </button>
+                            <button type="button" data-alcohol="alcoholic"
+                                    class="alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition cursor-pointer">
+                                Avec alcool
+                            </button>
+                            <button type="button" data-alcohol="nonalcoholic"
+                                    class="alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition cursor-pointer">
+                                Sans alcool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filtres par disponibilité -->
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#2a2a35]/80" role="tablist">
+                        <button type="button" data-match="ready"
+                                class="match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer">
+                            Prêts à servir (100%) <span id="count-ready" class="ml-1 text-[#10b981] font-bold">0</span>
+                        </button>
+                        <button type="button" data-match="missing1"
+                                class="match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer">
+                            Il manque 1 ingrédient <span id="count-missing1" class="ml-1 text-[#f59e0b] font-bold">0</span>
+                        </button>
+                        <button type="button" data-match="missing2"
+                                class="match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer">
+                            Il manque 2 ingrédients <span id="count-missing2" class="ml-1 text-amber-300/80 font-bold">0</span>
+                        </button>
+                        <button type="button" data-match="all"
+                                class="match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f59e0b] text-zinc-950 transition cursor-pointer">
+                            Tous les cocktails <span id="count-all" class="ml-1 font-bold">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Résumé des résultats -->
+                <div class="flex items-center justify-between text-xs text-zinc-400 px-1">
+                    <span id="results-summary">0 cocktail affiché</span>
+                    <span id="sort-hint" class="italic text-zinc-500">Triés par compatibilité avec ton bar</span>
+                </div>
+
+                <!-- Grille des cartes cocktails -->
+                <div id="cocktails-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- État vide -->
+                <div id="empty-state" class="hidden bg-[#16161c] border border-[#2a2a35] rounded-2xl p-10 text-center">
+                    <p class="font-serif text-lg font-bold text-zinc-100 mb-1">Rien à servir avec ces critères</p>
+                    <p class="text-xs text-zinc-400 mb-4">Coche quelques bouteilles supplémentaires dans ton placard ou affiche l'ensemble du catalogue.</p>
+                    <button id="show-all-fallback-btn" type="button"
+                            class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-[#f59e0b] text-zinc-950 font-semibold text-xs transition cursor-pointer">
+                        Afficher tous les cocktails
+                    </button>
+                </div>
+
+                <!-- Pagination fluide -->
+                <div id="load-more-container" class="hidden text-center pt-2 pb-4">
+                    <button id="load-more-btn" type="button"
+                            class="px-6 py-2.5 rounded-xl bg-[#1e1e26] hover:bg-zinc-800 text-[#f59e0b] border border-[#2a2a35] hover:border-amber-500/40 font-semibold text-xs transition cursor-pointer shadow-lg">
+                        Afficher plus de cocktails
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modale détaillée au clic sur un cocktail -->
+    <div id="cocktail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="bg-[#16161c] border border-[#2a2a35] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl custom-scroll">
+            <button id="close-modal-btn" type="button" aria-label="Fermer"
+                    class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-black/75 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 flex items-center justify-center text-sm font-bold transition cursor-pointer">
+                ✕
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Notification toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none transform translate-y-16 opacity-0 transition-all duration-300">
+        <div class="bg-[#1e1e26] border border-amber-500/40 text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2">
+            <span class="text-[#f59e0b]">🍸</span>
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-[#2a2a35] bg-[#16161c]/80 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+            <p>Le Barman Vous Déteste — Édition TheCocktailDB • L'abus d'alcool est dangereux pour la santé.</p>
+            <p>API officielle <a href="https://www.thecocktaildb.com/" target="_blank" rel="noopener noreferrer" class="text-[#f59e0b] hover:underline">TheCocktailDB</a> • Recherche <a href="https://lebarmanvousdeteste.fr/" target="_blank" rel="noopener noreferrer" class="text-[#f59e0b] hover:underline">lebarmanvousdeteste.fr</a></p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Endpoints API TheCocktailDB
+            const API_SEARCH_BY_LETTER = 'https://www.thecocktaildb.com/api/json/v1/1/search.php?f=';
+            const API_LIST_INGREDIENTS = 'https://www.thecocktaildb.com/api/json/v1/1/list.php?i=list';
+
+            // Clés localStorage v2
+            const CACHE_DRINKS_KEY = 'lbvd_tcdb_catalog_v2';
+            const CACHE_INGREDIENTS_KEY = 'lbvd_tcdb_official_ings_v2';
+            const CACHE_TIME_KEY = 'lbvd_tcdb_catalog_ts_v2';
+            const CACHE_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 jours
+            const STORAGE_SELECTED_KEY = 'lbvd_tcdb_selected_v2';
+            const STORAGE_CUSTOM_KEY = 'lbvd_tcdb_custom_v2';
+            const PAGE_SIZE = 24;
+
+            // Dictionnaire complet Anglais -> Français + Catégorie de bar
+            const INGREDIENT_TRANSLATIONS = {
+                // Spiritueux
+                'vodka': { fr: 'Vodka', cat: 'Spiritueux' },
+                'absolut vodka': { fr: 'Vodka Absolut', cat: 'Spiritueux' },
+                'absolut citron': { fr: 'Vodka Citron', cat: 'Spiritueux' },
+                'absolut kurant': { fr: 'Vodka Cassis', cat: 'Spiritueux' },
+                'absolut peppar': { fr: 'Vodka Poivre', cat: 'Spiritueux' },
+                'smirnoff': { fr: 'Vodka Smirnoff', cat: 'Spiritueux' },
+                'vanilla vodka': { fr: 'Vodka vanille', cat: 'Spiritueux' },
+                'raspberry vodka': { fr: 'Vodka framboise', cat: 'Spiritueux' },
+                'peach vodka': { fr: 'Vodka pêche', cat: 'Spiritueux' },
+                'lemon vodka': { fr: 'Vodka citron', cat: 'Spiritueux' },
+                'light rum': { fr: 'Rhum blanc', cat: 'Spiritueux' },
+                'white rum': { fr: 'Rhum blanc', cat: 'Spiritueux' },
+                'rum': { fr: 'Rhum', cat: 'Spiritueux' },
+                'bacardi limon': { fr: 'Rhum Bacardi Limón', cat: 'Spiritueux' },
+                'dark rum': { fr: 'Rhum ambré', cat: 'Spiritueux' },
+                'aged rum': { fr: 'Rhum vieux', cat: 'Spiritueux' },
+                'gold rum': { fr: 'Rhum ambré / doré', cat: 'Spiritueux' },
+                'spiced rum': { fr: 'Rhum épicé', cat: 'Spiritueux' },
+                'malibu rum': { fr: 'Rhum coco (Malibu)', cat: 'Spiritueux' },
+                'coconut rum': { fr: 'Rhum coco', cat: 'Spiritueux' },
+                '151 proof rum': { fr: 'Rhum surtitré (75°)', cat: 'Spiritueux' },
+                'anejo rum': { fr: 'Rhum Añejo', cat: 'Spiritueux' },
+                'cachaca': { fr: 'Cachaça', cat: 'Spiritueux' },
+                'gin': { fr: 'Gin', cat: 'Spiritueux' },
+                'dry gin': { fr: 'Gin Dry', cat: 'Spiritueux' },
+                'london dry gin': { fr: 'London Dry Gin', cat: 'Spiritueux' },
+                'sloe gin': { fr: 'Sloe Gin (prunelle)', cat: 'Spiritueux' },
+                'pink gin': { fr: 'Gin rosé', cat: 'Spiritueux' },
+                'tequila': { fr: 'Tequila', cat: 'Spiritueux' },
+                'blanco tequila': { fr: 'Tequila Blanco', cat: 'Spiritueux' },
+                'reposado tequila': { fr: 'Tequila Reposado', cat: 'Spiritueux' },
+                'gold tequila': { fr: 'Tequila Gold', cat: 'Spiritueux' },
+                'mezcal': { fr: 'Mezcal', cat: 'Spiritueux' },
+                'whiskey': { fr: 'Whisky / Bourbon', cat: 'Spiritueux' },
+                'whisky': { fr: 'Whisky', cat: 'Spiritueux' },
+                'bourbon': { fr: 'Bourbon', cat: 'Spiritueux' },
+                'rye whiskey': { fr: 'Rye Whiskey (seigle)', cat: 'Spiritueux' },
+                'scotch': { fr: 'Scotch Whisky', cat: 'Spiritueux' },
+                'blended scotch': { fr: 'Scotch Whisky', cat: 'Spiritueux' },
+                'irish whiskey': { fr: 'Whiskey irlandais', cat: 'Spiritueux' },
+                'tennessee whiskey': { fr: 'Tennessee Whiskey', cat: 'Spiritueux' },
+                'jack daniels': { fr: 'Jack Daniel’s', cat: 'Spiritueux' },
+                'jim beam': { fr: 'Bourbon Jim Beam', cat: 'Spiritueux' },
+                'wild turkey': { fr: 'Bourbon Wild Turkey', cat: 'Spiritueux' },
+                'crown royal': { fr: 'Whisky canadien', cat: 'Spiritueux' },
+                'canadian whisky': { fr: 'Whisky canadien', cat: 'Spiritueux' },
+                'brandy': { fr: 'Brandy / Cognac', cat: 'Spiritueux' },
+                'cognac': { fr: 'Cognac', cat: 'Spiritueux' },
+                'applejack': { fr: 'Applejack / Calvados', cat: 'Spiritueux' },
+                'apple brandy': { fr: 'Calvados / Brandy de pomme', cat: 'Spiritueux' },
+                'apricot brandy': { fr: 'Brandy d’abricot', cat: 'Spiritueux' },
+                'blackberry brandy': { fr: 'Brandy de mûre', cat: 'Spiritueux' },
+                'cherry brandy': { fr: 'Cherry Brandy', cat: 'Spiritueux' },
+                'peach brandy': { fr: 'Brandy de pêche', cat: 'Spiritueux' },
+                'pisco': { fr: 'Pisco', cat: 'Spiritueux' },
+                'absinthe': { fr: 'Absinthe', cat: 'Spiritueux' },
+                'ouzo': { fr: 'Ouzo', cat: 'Spiritueux' },
+                'aquavit': { fr: 'Aquavit', cat: 'Spiritueux' },
+                'everclear': { fr: 'Alcool neutre fort', cat: 'Spiritueux' },
+
+                // Liqueurs, Vermouths & Amers
+                'triple sec': { fr: 'Triple sec / Cointreau', cat: 'Liqueurs & Amers' },
+                'cointreau': { fr: 'Cointreau / Triple sec', cat: 'Liqueurs & Amers' },
+                'grand marnier': { fr: 'Grand Marnier', cat: 'Liqueurs & Amers' },
+                'blue curacao': { fr: 'Curaçao bleu', cat: 'Liqueurs & Amers' },
+                'orange curacao': { fr: 'Curaçao orange', cat: 'Liqueurs & Amers' },
+                'curacao': { fr: 'Curaçao', cat: 'Liqueurs & Amers' },
+                'sweet vermouth': { fr: 'Vermouth rouge', cat: 'Liqueurs & Amers' },
+                'rosso vermouth': { fr: 'Vermouth rouge', cat: 'Liqueurs & Amers' },
+                'red vermouth': { fr: 'Vermouth rouge', cat: 'Liqueurs & Amers' },
+                'dry vermouth': { fr: 'Vermouth dry', cat: 'Liqueurs & Amers' },
+                'vermouth': { fr: 'Vermouth', cat: 'Liqueurs & Amers' },
+                'blanc vermouth': { fr: 'Vermouth blanc', cat: 'Liqueurs & Amers' },
+                'lillet blanc': { fr: 'Lillet Blanc', cat: 'Liqueurs & Amers' },
+                'lillet': { fr: 'Lillet', cat: 'Liqueurs & Amers' },
+                'dubonnet rouge': { fr: 'Dubonnet Rouge', cat: 'Liqueurs & Amers' },
+                'campari': { fr: 'Campari', cat: 'Liqueurs & Amers' },
+                'aperol': { fr: 'Aperol', cat: 'Liqueurs & Amers' },
+                'amaretto': { fr: 'Amaretto', cat: 'Liqueurs & Amers' },
+                'kahlua': { fr: 'Kahlúa / Liqueur de café', cat: 'Liqueurs & Amers' },
+                'coffee liqueur': { fr: 'Liqueur de café', cat: 'Liqueurs & Amers' },
+                'tia maria': { fr: 'Tia Maria (liqueur de café)', cat: 'Liqueurs & Amers' },
+                'baileys irish cream': { fr: 'Baileys / Crème irlandaise', cat: 'Liqueurs & Amers' },
+                'irish cream': { fr: 'Crème irlandaise', cat: 'Liqueurs & Amers' },
+                'creme de cacao': { fr: 'Crème de cacao', cat: 'Liqueurs & Amers' },
+                'white creme de cacao': { fr: 'Crème de cacao blanche', cat: 'Liqueurs & Amers' },
+                'dark creme de cacao': { fr: 'Crème de cacao brune', cat: 'Liqueurs & Amers' },
+                'creme de menthe': { fr: 'Crème de menthe', cat: 'Liqueurs & Amers' },
+                'green creme de menthe': { fr: 'Crème de menthe verte', cat: 'Liqueurs & Amers' },
+                'white creme de menthe': { fr: 'Crème de menthe blanche', cat: 'Liqueurs & Amers' },
+                'creme de cassis': { fr: 'Crème de cassis', cat: 'Liqueurs & Amers' },
+                'creme de banane': { fr: 'Crème de banane', cat: 'Liqueurs & Amers' },
+                'creme de mure': { fr: 'Crème de mûre', cat: 'Liqueurs & Amers' },
+                'chambord raspberry liqueur': { fr: 'Chambord (framboise)', cat: 'Liqueurs & Amers' },
+                'raspberry liqueur': { fr: 'Liqueur de framboise', cat: 'Liqueurs & Amers' },
+                'midori melon liqueur': { fr: 'Midori (liqueur de melon)', cat: 'Liqueurs & Amers' },
+                'melon liqueur': { fr: 'Liqueur de melon', cat: 'Liqueurs & Amers' },
+                'peach schnapps': { fr: 'Liqueur / Schnapps de pêche', cat: 'Liqueurs & Amers' },
+                'peachtree schnapps': { fr: 'Liqueur de pêche Peachtree', cat: 'Liqueurs & Amers' },
+                'archers': { fr: 'Schnapps de pêche Archers', cat: 'Liqueurs & Amers' },
+                'butterscotch schnapps': { fr: 'Liqueur caramel beurre', cat: 'Liqueurs & Amers' },
+                'peppermint schnapps': { fr: 'Schnapps menthe poivrée', cat: 'Liqueurs & Amers' },
+                'apple schnapps': { fr: 'Schnapps pomme', cat: 'Liqueurs & Amers' },
+                'southern comfort': { fr: 'Southern Comfort', cat: 'Liqueurs & Amers' },
+                'frangelico': { fr: 'Frangelico (noisette)', cat: 'Liqueurs & Amers' },
+                'disaronno': { fr: 'Disaronno / Amaretto', cat: 'Liqueurs & Amers' },
+                'galliano': { fr: 'Galliano', cat: 'Liqueurs & Amers' },
+                'st. germain': { fr: 'St-Germain (fleur de sureau)', cat: 'Liqueurs & Amers' },
+                'elderflower cordial': { fr: 'Sirop de fleur de sureau', cat: 'Liqueurs & Amers' },
+                'benedictine': { fr: 'Bénédictine', cat: 'Liqueurs & Amers' },
+                'green chartreuse': { fr: 'Chartreuse Verte', cat: 'Liqueurs & Amers' },
+                'yellow chartreuse': { fr: 'Chartreuse Jaune', cat: 'Liqueurs & Amers' },
+                'drambuie': { fr: 'Drambuie', cat: 'Liqueurs & Amers' },
+                'jagermeister': { fr: 'Jägermeister', cat: 'Liqueurs & Amers' },
+                'fernet-branca': { fr: 'Fernet-Branca', cat: 'Liqueurs & Amers' },
+                'maraschino liqueur': { fr: 'Liqueur de marasquin', cat: 'Liqueurs & Amers' },
+                'cherry heering': { fr: 'Cherry Heering', cat: 'Liqueurs & Amers' },
+                'limoncello': { fr: 'Limoncello', cat: 'Liqueurs & Amers' },
+                'sambuca': { fr: 'Sambuca', cat: 'Liqueurs & Amers' },
+                'passoa': { fr: 'Passoã (fruit de la passion)', cat: 'Liqueurs & Amers' },
+                'falernum': { fr: 'Falernum', cat: 'Liqueurs & Amers' },
+                'angostura bitters': { fr: 'Angostura Bitters', cat: 'Liqueurs & Amers' },
+                'orange bitters': { fr: 'Orange Bitters', cat: 'Liqueurs & Amers' },
+                'peychaud bitters': { fr: 'Peychaud’s Bitters', cat: 'Liqueurs & Amers' },
+                'bitters': { fr: 'Bitters / Amer', cat: 'Liqueurs & Amers' },
+
+                // Vins, Bulles & Softs
+                'champagne': { fr: 'Prosecco / Champagne', cat: 'Vins, Bulles & Softs' },
+                'prosecco': { fr: 'Prosecco / Champagne', cat: 'Vins, Bulles & Softs' },
+                'sparkling wine': { fr: 'Vin pétillant / Crémant', cat: 'Vins, Bulles & Softs' },
+                'red wine': { fr: 'Vin rouge', cat: 'Vins, Bulles & Softs' },
+                'white wine': { fr: 'Vin blanc', cat: 'Vins, Bulles & Softs' },
+                'port': { fr: 'Porto', cat: 'Vins, Bulles & Softs' },
+                'ruby port': { fr: 'Porto Ruby', cat: 'Vins, Bulles & Softs' },
+                'sherry': { fr: 'Xérès (Sherry)', cat: 'Vins, Bulles & Softs' },
+                'beer': { fr: 'Bière', cat: 'Vins, Bulles & Softs' },
+                'lager': { fr: 'Bière blonde (Lager)', cat: 'Vins, Bulles & Softs' },
+                'guinness stout': { fr: 'Bière noire (Guinness)', cat: 'Vins, Bulles & Softs' },
+                'cider': { fr: 'Cidre', cat: 'Vins, Bulles & Softs' },
+                'apple cider': { fr: 'Cidre de pomme', cat: 'Vins, Bulles & Softs' },
+                'club soda': { fr: 'Eau gazeuse / Soda', cat: 'Vins, Bulles & Softs' },
+                'soda water': { fr: 'Eau gazeuse / Soda', cat: 'Vins, Bulles & Softs' },
+                'carbonated water': { fr: 'Eau gazeuse', cat: 'Vins, Bulles & Softs' },
+                'sparkling water': { fr: 'Eau pétillante', cat: 'Vins, Bulles & Softs' },
+                'water': { fr: 'Eau plate', cat: 'Vins, Bulles & Softs' },
+                'tonic water': { fr: 'Tonic', cat: 'Vins, Bulles & Softs' },
+                'ginger beer': { fr: 'Ginger beer', cat: 'Vins, Bulles & Softs' },
+                'ginger ale': { fr: 'Ginger ale', cat: 'Vins, Bulles & Softs' },
+                'coca-cola': { fr: 'Coca-Cola', cat: 'Vins, Bulles & Softs' },
+                'cola': { fr: 'Cola', cat: 'Vins, Bulles & Softs' },
+                'sprite': { fr: 'Limonade / Sprite', cat: 'Vins, Bulles & Softs' },
+                '7-up': { fr: 'Limonade / 7-Up', cat: 'Vins, Bulles & Softs' },
+                'lemon-lime soda': { fr: 'Limonade citron-vert', cat: 'Vins, Bulles & Softs' },
+                'mountain dew': { fr: 'Soda agrumes (Mountain Dew)', cat: 'Vins, Bulles & Softs' },
+                'dr. pepper': { fr: 'Dr Pepper', cat: 'Vins, Bulles & Softs' },
+                'root beer': { fr: 'Root beer', cat: 'Vins, Bulles & Softs' },
+                'bitter lemon': { fr: 'Bitter Lemon', cat: 'Vins, Bulles & Softs' },
+                'red bull': { fr: 'Boisson énergisante', cat: 'Vins, Bulles & Softs' },
+
+                // Jus, Agrumes & Fruits
+                'lime juice': { fr: 'Jus de citron vert', cat: 'Jus, Agrumes & Fruits' },
+                'fresh lime juice': { fr: 'Jus de citron vert frais', cat: 'Jus, Agrumes & Fruits' },
+                'lime': { fr: 'Citron vert', cat: 'Jus, Agrumes & Fruits' },
+                'lime peel': { fr: 'Zeste de citron vert', cat: 'Jus, Agrumes & Fruits' },
+                'lemon juice': { fr: 'Jus de citron jaune', cat: 'Jus, Agrumes & Fruits' },
+                'fresh lemon juice': { fr: 'Jus de citron jaune frais', cat: 'Jus, Agrumes & Fruits' },
+                'lemon': { fr: 'Citron jaune', cat: 'Jus, Agrumes & Fruits' },
+                'lemon peel': { fr: 'Zeste de citron jaune', cat: 'Jus, Agrumes & Fruits' },
+                'orange juice': { fr: 'Jus d’orange', cat: 'Jus, Agrumes & Fruits' },
+                'orange': { fr: 'Orange', cat: 'Jus, Agrumes & Fruits' },
+                'orange peel': { fr: 'Zeste d’orange', cat: 'Jus, Agrumes & Fruits' },
+                'blood orange': { fr: 'Orange sanguine', cat: 'Jus, Agrumes & Fruits' },
+                'pineapple juice': { fr: 'Jus d’ananas', cat: 'Jus, Agrumes & Fruits' },
+                'pineapple': { fr: 'Ananas', cat: 'Jus, Agrumes & Fruits' },
+                'cranberry juice': { fr: 'Jus de cranberry', cat: 'Jus, Agrumes & Fruits' },
+                'grapefruit juice': { fr: 'Jus de pamplemousse', cat: 'Jus, Agrumes & Fruits' },
+                'pink grapefruit juice': { fr: 'Jus de pamplemousse rose', cat: 'Jus, Agrumes & Fruits' },
+                'apple juice': { fr: 'Jus de pomme', cat: 'Jus, Agrumes & Fruits' },
+                'tomato juice': { fr: 'Jus de tomate', cat: 'Jus, Agrumes & Fruits' },
+                'grape juice': { fr: 'Jus de raisin', cat: 'Jus, Agrumes & Fruits' },
+                'passion fruit juice': { fr: 'Jus de fruit de la passion', cat: 'Jus, Agrumes & Fruits' },
+                'mango': { fr: 'Mangue', cat: 'Jus, Agrumes & Fruits' },
+                'banana': { fr: 'Banane', cat: 'Jus, Agrumes & Fruits' },
+                'strawberries': { fr: 'Fraises', cat: 'Jus, Agrumes & Fruits' },
+                'raspberries': { fr: 'Framboises', cat: 'Jus, Agrumes & Fruits' },
+                'blueberries': { fr: 'Myrtilles', cat: 'Jus, Agrumes & Fruits' },
+                'blackberries': { fr: 'Mûres', cat: 'Jus, Agrumes & Fruits' },
+                'cherry': { fr: 'Cerise', cat: 'Jus, Agrumes & Fruits' },
+                'maraschino cherry': { fr: 'Cerise au marasquin', cat: 'Jus, Agrumes & Fruits' },
+                'olive': { fr: 'Olive verte', cat: 'Jus, Agrumes & Fruits' },
+                'cucumber': { fr: 'Concombre', cat: 'Jus, Agrumes & Fruits' },
+                'mint': { fr: 'Menthe fraîche', cat: 'Jus, Agrumes & Fruits' },
+                'fresh mint': { fr: 'Menthe fraîche', cat: 'Jus, Agrumes & Fruits' },
+                'basil': { fr: 'Basilic frais', cat: 'Jus, Agrumes & Fruits' },
+                'rosemary': { fr: 'Romarin', cat: 'Jus, Agrumes & Fruits' },
+                'ginger': { fr: 'Gingembre frais', cat: 'Jus, Agrumes & Fruits' },
+
+                // Sirops, Crèmes, Café & Garde-manger
+                'sugar syrup': { fr: 'Sirop de sucre', cat: 'Sirops, Crèmes & Garde-manger' },
+                'simple syrup': { fr: 'Sirop de sucre', cat: 'Sirops, Crèmes & Garde-manger' },
+                'sugar': { fr: 'Sucre', cat: 'Sirops, Crèmes & Garde-manger' },
+                'powdered sugar': { fr: 'Sucre glace', cat: 'Sirops, Crèmes & Garde-manger' },
+                'brown sugar': { fr: 'Sucre roux / Cassonade', cat: 'Sirops, Crèmes & Garde-manger' },
+                'demerara sugar': { fr: 'Sucre Demerara', cat: 'Sirops, Crèmes & Garde-manger' },
+                'agave syrup': { fr: 'Sirop d’agave', cat: 'Sirops, Crèmes & Garde-manger' },
+                'honey': { fr: 'Miel', cat: 'Sirops, Crèmes & Garde-manger' },
+                'honey syrup': { fr: 'Sirop de miel', cat: 'Sirops, Crèmes & Garde-manger' },
+                'maple syrup': { fr: 'Sirop d’érable', cat: 'Sirops, Crèmes & Garde-manger' },
+                'grenadine': { fr: 'Grenadine', cat: 'Sirops, Crèmes & Garde-manger' },
+                'orgeat syrup': { fr: 'Sirop d’orgeat', cat: 'Sirops, Crèmes & Garde-manger' },
+                'passion fruit syrup': { fr: 'Sirop fruit de la passion', cat: 'Sirops, Crèmes & Garde-manger' },
+                'raspberry syrup': { fr: 'Sirop de framboise', cat: 'Sirops, Crèmes & Garde-manger' },
+                'coconut milk': { fr: 'Lait de coco', cat: 'Sirops, Crèmes & Garde-manger' },
+                'coconut cream': { fr: 'Crème de coco', cat: 'Sirops, Crèmes & Garde-manger' },
+                'cream of coconut': { fr: 'Crème de coco sucrée', cat: 'Sirops, Crèmes & Garde-manger' },
+                'heavy cream': { fr: 'Crème liquide entière', cat: 'Sirops, Crèmes & Garde-manger' },
+                'light cream': { fr: 'Crème liquide', cat: 'Sirops, Crèmes & Garde-manger' },
+                'cream': { fr: 'Crème liquide', cat: 'Sirops, Crèmes & Garde-manger' },
+                'half-and-half': { fr: 'Crème légère / Lait entier', cat: 'Sirops, Crèmes & Garde-manger' },
+                'milk': { fr: 'Lait', cat: 'Sirops, Crèmes & Garde-manger' },
+                'condensed milk': { fr: 'Lait concentré sucré', cat: 'Sirops, Crèmes & Garde-manger' },
+                'egg white': { fr: 'Blanc d’œuf', cat: 'Sirops, Crèmes & Garde-manger' },
+                'egg yolk': { fr: 'Jaune d’œuf', cat: 'Sirops, Crèmes & Garde-manger' },
+                'egg': { fr: 'Œuf', cat: 'Sirops, Crèmes & Garde-manger' },
+                'coffee': { fr: 'Café / Expresso', cat: 'Sirops, Crèmes & Garde-manger' },
+                'espresso': { fr: 'Café / Expresso', cat: 'Sirops, Crèmes & Garde-manger' },
+                'tea': { fr: 'Thé', cat: 'Sirops, Crèmes & Garde-manger' },
+                'hot chocolate': { fr: 'Chocolat chaud', cat: 'Sirops, Crèmes & Garde-manger' },
+                'cocoa powder': { fr: 'Cacao en poudre', cat: 'Sirops, Crèmes & Garde-manger' },
+                'chocolate syrup': { fr: 'Sirop de chocolat', cat: 'Sirops, Crèmes & Garde-manger' },
+                'vanilla extract': { fr: 'Extrait de vanille', cat: 'Sirops, Crèmes & Garde-manger' },
+                'ice': { fr: 'Glace / Glaçons', cat: 'Sirops, Crèmes & Garde-manger' },
+                'crushed ice': { fr: 'Glace pilée', cat: 'Sirops, Crèmes & Garde-manger' },
+                'salt': { fr: 'Sel', cat: 'Sirops, Crèmes & Garde-manger' },
+                'celery salt': { fr: 'Sel de céleri', cat: 'Sirops, Crèmes & Garde-manger' },
+                'black pepper': { fr: 'Poivre noir', cat: 'Sirops, Crèmes & Garde-manger' },
+                'nutmeg': { fr: 'Noix de muscade', cat: 'Sirops, Crèmes & Garde-manger' },
+                'cinnamon': { fr: 'Cannelle', cat: 'Sirops, Crèmes & Garde-manger' },
+                'tabasco sauce': { fr: 'Sauce Tabasco', cat: 'Sirops, Crèmes & Garde-manger' },
+                'worcestershire sauce': { fr: 'Sauce Worcestershire', cat: 'Sirops, Crèmes & Garde-manger' }
+            };
+
+            // Traductions des verres & catégories TheCocktailDB
+            const GLASS_TRANSLATIONS = {
+                'highball glass': 'Verre Highball',
+                'cocktail glass': 'Verre à cocktail',
+                'old-fashioned glass': 'Verre Old Fashioned',
+                'collins glass': 'Verre Collins',
+                'champagne flute': 'Flûte à champagne',
+                'wine glass': 'Verre à vin',
+                'white wine glass': 'Verre à vin blanc',
+                'shot glass': 'Verre à shot',
+                'coffee mug': 'Tasse / Mug',
+                'irish coffee cup': 'Verre à Irish Coffee',
+                'hurricane glass': 'Verre Hurricane',
+                'margarita glass': 'Verre à Margarita',
+                'margarita/coupette glass': 'Verre Coupette / Margarita',
+                'coupette glass': 'Verre Coupette',
+                'coupe glass': 'Coupe',
+                'punch bowl': 'Bol à punch',
+                'pitcher': 'Pichet',
+                'pint glass': 'Pinte',
+                'beer mug': 'Chope à bière',
+                'copper mug': 'Tasse en cuivre',
+                'mason jar': 'Bocal Mason',
+                'martini glass': 'Verre à Martini',
+                'balloon glass': 'Verre ballon',
+                'brandy snifter': 'Verre à cognac',
+                'cordial glass': 'Petit verre à liqueur'
+            };
+
+            const CATEGORY_TRANSLATIONS = {
+                'ordinary drink': 'Classique',
+                'cocktail': 'Cocktail',
+                'shake': 'Milkshake / Frappé',
+                'other / unknown': 'Autre',
+                'cocoa': 'Chocolat & Café',
+                'shot': 'Shot',
+                'coffee / tea': 'Café & Thé',
+                'homemade liqueur': 'Liqueur maison',
+                'punch / party drink': 'Punch & Soirée',
+                'beer': 'Bière',
+                'soft drink': 'Soft / Sans alcool'
+            };
+
+            // Remarques sarcastiques du barman
+            const BARMAN_QUIPS = [
+                'Ne mets pas trois kilos de glace juste pour économiser sur l’alcool.',
+                'Si tu remplaces le citron frais par du jus en bouteille plastique, je fais semblant de ne pas te connaître.',
+                'Secoue avec conviction, pas comme si tu berçais un nourrisson.',
+                'Un vrai verre frais change la vie. Oui, même un mardi soir.',
+                'Respecte les doses : l’approximation est l’excuse des amateurs pressés.',
+                'Garde la main légère sur le sucre, c’est un cocktail, pas une barbe à papa.',
+                'Servir ça tiède devrait être passible d’une amende immédiate.',
+                'Moins de blabla, plus de précision sur le dosage.'
+            ];
+
+            // État global
+            let allCocktails = [];
+            let catalogIngredients = []; // { id, name, category, count }
+            let customIngredients = loadStorage(STORAGE_CUSTOM_KEY, []);
+            let selectedIds = new Set(loadStorage(STORAGE_SELECTED_KEY, []));
+            let activeMatchTab = 'all';
+            let activeAlcoholFilter = 'all';
+            let visibleLimit = PAGE_SIZE;
+
+            // Références DOM
+            const loadingContainer = document.getElementById('loading-container');
+            const loadingStatus = document.getElementById('loading-status');
+            const loadingBar = document.getElementById('loading-bar');
+            const errorContainer = document.getElementById('error-container');
+            const errorMessage = document.getElementById('error-message');
+            const appMain = document.getElementById('app-main');
+            const catalogCountLabel = document.getElementById('catalog-count-label');
+            const barmanBanner = document.getElementById('barman-banner');
+
+            const selectedCountBadge = document.getElementById('selected-count-badge');
+            const ingredientsContainer = document.getElementById('ingredients-container');
+            const ingredientSearchInput = document.getElementById('ingredient-search');
+            const customIngredientForm = document.getElementById('custom-ingredient-form');
+            const customIngredientInput = document.getElementById('custom-ingredient-input');
+
+            const cocktailSearchInput = document.getElementById('cocktail-search');
+            const cocktailsGrid = document.getElementById('cocktails-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsSummary = document.getElementById('results-summary');
+            const loadMoreContainer = document.getElementById('load-more-container');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+
+            const countReadyEl = document.getElementById('count-ready');
+            const countMissing1El = document.getElementById('count-missing1');
+            const countMissing2El = document.getElementById('count-missing2');
+            const countAllEl = document.getElementById('count-all');
+
+            const modalEl = document.getElementById('cocktail-modal');
+            const modalContentEl = document.getElementById('modal-content');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            // Utilitaires localStorage sécurisés
+            function loadStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (_err) {
+                    return fallback;
+                }
+            }
+
+            function saveStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (_err) {
+                    // Ignore les dépassements éventuels
+                }
+            }
+
+            function persistUserSelection() {
+                saveStorage(STORAGE_SELECTED_KEY, Array.from(selectedIds));
+                saveStorage(STORAGE_CUSTOM_KEY, customIngredients);
+            }
+
+            // Échappement HTML
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // Notification Toast
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.textContent = msg;
+                toast.classList.remove('translate-y-16', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-16', 'opacity-0');
+                }, 2500);
+            }
+
+            // Normalise un nom d'ingrédient brut de l'API vers { id, name, category }
+            function translateIngredient(rawName) {
+                const clean = rawName.trim();
+                const key = clean.toLowerCase();
+                const entry = INGREDIENT_TRANSLATIONS[key];
+                if (entry) {
+                    return {
+                        id: 'ing_' + entry.fr.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
+                        name: entry.fr,
+                        category: entry.cat
+                    };
+                }
+                const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
+                return {
+                    id: 'ing_' + key.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
+                    name: capitalized,
+                    category: 'Autres ingrédients'
+                };
+            }
+
+            function translateGlass(rawGlass) {
+                if (!rawGlass) return 'Verre au choix';
+                const found = GLASS_TRANSLATIONS[rawGlass.trim().toLowerCase()];
+                return found || rawGlass.trim();
+            }
+
+            function translateCategory(rawCat) {
+                if (!rawCat) return 'Cocktail';
+                const found = CATEGORY_TRANSLATIONS[rawCat.trim().toLowerCase()];
+                return found || rawCat.trim();
+            }
+
+            // Traduit les unités anglaises courantes dans les dosages
+            function translateMeasure(rawMeasure) {
+                if (!rawMeasure) return 'au goût';
+                return rawMeasure
+                    .trim()
+                    .replace(/\boz\b/gi, 'oz (3 cl)')
+                    .replace(/\bshots?\b/gi, 'shot')
+                    .replace(/\bdash(es)?\b/gi, 'trait$1')
+                    .replace(/\bsplash(es)?\b/gi, 'trait$1')
+                    .replace(/\btsp\b/gi, 'c. à café')
+                    .replace(/\btbsp\b/gi, 'c. à soupe')
+                    .replace(/\bparts?\b/gi, 'dose(s)')
+                    .replace(/\bcups?\b/gi, 'tasse(s)')
+                    .replace(/\bjuice of\b/gi, 'jus de')
+                    .replace(/\bwedge(s)?\b/gi, 'quartier$1')
+                    .replace(/\bslice(s)?\b/gi, 'tranche$1')
+                    .replace(/\bsprig(s)?\b/gi, 'brin$1')
+                    .replace(/\bleaves\b/gi, 'feuilles')
+                    .replace(/\bleaf\b/gi, 'feuille')
+                    .replace(/\btop up with\b/gi, 'compléter avec')
+                    .replace(/\bfill with\b/gi, 'compléter avec')
+                    .replace(/\bto taste\b/gi, 'au goût');
+            }
+
+            // Parse un objet brut `drink` de TheCocktailDB
+            function parseRawDrink(raw, index) {
+                const ingredients = [];
+                const seenIds = new Set();
+
+                for (let i = 1; i <= 15; i++) {
+                    const ingRaw = raw['strIngredient' + i];
+                    if (!ingRaw || !ingRaw.trim()) continue;
+                    const measRaw = raw['strMeasure' + i] || '';
+                    const translated = translateIngredient(ingRaw);
+
+                    if (!seenIds.has(translated.id)) {
+                        seenIds.add(translated.id);
+                        ingredients.push({
+                            id: translated.id,
+                            name: translated.name,
+                            category: translated.category,
+                            measure: translateMeasure(measRaw)
+                        });
+                    }
+                }
+
+                const alcoholicRaw = (raw.strAlcoholic || '').toLowerCase();
+                const isAlcoholic = alcoholicRaw === 'alcoholic';
+
+                return {
+                    id: raw.idDrink,
+                    name: raw.strDrink || 'Cocktail sans nom',
+                    category: translateCategory(raw.strCategory),
+                    alcoholicLabel: isAlcoholic ? 'Avec alcool' : (alcoholicRaw === 'non alcoholic' ? 'Sans alcool' : 'Optionnel'),
+                    isAlcoholic: isAlcoholic,
+                    glass: translateGlass(raw.strGlass),
+                    thumb: raw.strDrinkThumb || '',
+                    instructions: (raw.strInstructions || '').trim(),
+                    instructionsFr: (raw.strInstructionsFR || '').trim(),
+                    ingredients: ingredients,
+                    quip: BARMAN_QUIPS[index % BARMAN_QUIPS.length]
+                };
+            }
+
+            // Charge le catalogue complet + la liste officielle des ingrédients via list.php?i=list
+            async function loadCocktailCatalog(forceRefresh = false) {
+                errorContainer.classList.add('hidden');
+                appMain.classList.add('hidden');
+                loadingContainer.classList.remove('hidden');
+                loadingBar.style.width = '5%';
+
+                if (!forceRefresh) {
+                    try {
+                        const cachedTs = Number(localStorage.getItem(CACHE_TIME_KEY) || 0);
+                        const cachedDrinksRaw = localStorage.getItem(CACHE_DRINKS_KEY);
+                        const cachedIngsRaw = localStorage.getItem(CACHE_INGREDIENTS_KEY);
+                        if (cachedDrinksRaw && Date.now() - cachedTs < CACHE_TTL_MS) {
+                            const parsedDrinks = JSON.parse(cachedDrinksRaw);
+                            const parsedIngs = cachedIngsRaw ? JSON.parse(cachedIngsRaw) : [];
+                            if (Array.isArray(parsedDrinks) && parsedDrinks.length > 100) {
+                                loadingStatus.textContent = 'Chargement instantané depuis le cache local (v2)...';
+                                loadingBar.style.width = '100%';
+                                initializeCatalog(parsedDrinks, parsedIngs);
+                                return;
+                            }
+                        }
+                    } catch (_err) {
+                        // Cache invalide, on passe au réseau
+                    }
+                }
+
+                const chars = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('');
+                const drinkMap = new Map();
+                const batchSize = 6;
+                let completed = 0;
+                const totalSteps = chars.length + 1;
+
+                try {
+                    // 1. Récupération de la liste officielle des ingrédients via list.php?i=list
+                    loadingStatus.textContent = 'Récupération de la liste officielle des ingrédients...';
+                    let officialIngList = [];
+                    try {
+                        const ingRes = await fetch(API_LIST_INGREDIENTS);
+                        if (ingRes.ok) {
+                            const ingJson = await ingRes.json();
+                            if (Array.isArray(ingJson.drinks)) {
+                                officialIngList = ingJson.drinks
+                                    .map((row) => row && row.strIngredient1)
+                                    .filter(Boolean);
+                            }
+                        }
+                    } catch (_ingErr) {
+                        // Tolérant : les ingrédients utilisés dans les cocktails complètent aussi la liste
+                    }
+                    completed++;
+                    loadingBar.style.width = Math.round((completed / totalSteps) * 100) + '%';
+
+                    // 2. Récupération de tous les cocktails via search.php?f=a..z et 0..9
+                    for (let i = 0; i < chars.length; i += batchSize) {
+                        const batch = chars.slice(i, i + batchSize);
+                        await Promise.all(
+                            batch.map(async (ch) => {
+                                const res = await fetch(API_SEARCH_BY_LETTER + encodeURIComponent(ch));
+                                if (!res.ok) {
+                                    throw new Error('Erreur HTTP ' + res.status);
+                                }
+                                const data = await res.json();
+                                if (Array.isArray(data.drinks)) {
+                                    data.drinks.forEach((d) => {
+                                        if (d && d.idDrink && !drinkMap.has(d.idDrink)) {
+                                            drinkMap.set(d.idDrink, d);
+                                        }
+                                    });
+                                }
+                                completed++;
+                                const pct = Math.min(98, Math.round((completed / totalSteps) * 100));
+                                loadingBar.style.width = pct + '%';
+                                loadingStatus.textContent = `Inventaire en cours : ${drinkMap.size} cocktails & ${officialIngList.length} ingrédients (${pct}%)...`;
+                            })
+                        );
+                    }
+
+                    const rawList = Array.from(drinkMap.values());
+                    if (rawList.length === 0) {
+                        throw new Error('Aucune recette reçue depuis TheCocktailDB.');
+                    }
+
+                    // Sauvegarde dans localStorage v2
+                    try {
+                        localStorage.setItem(CACHE_DRINKS_KEY, JSON.stringify(rawList));
+                        localStorage.setItem(CACHE_INGREDIENTS_KEY, JSON.stringify(officialIngList));
+                        localStorage.setItem(CACHE_TIME_KEY, String(Date.now()));
+                    } catch (_err) {
+                        // Ignore si quota dépassé
+                    }
+
+                    loadingBar.style.width = '100%';
+                    initializeCatalog(rawList, officialIngList);
+                } catch (err) {
+                    loadingContainer.classList.add('hidden');
+                    errorContainer.classList.remove('hidden');
+                    errorMessage.textContent = err && err.message ? err.message : 'Erreur réseau lors de la récupération des données.';
+                }
+            }
+
+            // Construit les structures indexées après chargement
+            function initializeCatalog(rawList, officialIngList = []) {
+                allCocktails = rawList
+                    .map((raw, idx) => parseRawDrink(raw, idx))
+                    .filter((c) => c.ingredients.length > 0);
+
+                // Initialise tous les ingrédients officiels (list.php?i=list) avec count = 0
+                const ingStats = new Map();
+                officialIngList.forEach((rawName) => {
+                    const tr = translateIngredient(rawName);
+                    if (!ingStats.has(tr.id)) {
+                        ingStats.set(tr.id, {
+                            id: tr.id,
+                            name: tr.name,
+                            category: tr.category,
+                            count: 0
+                        });
+                    }
+                });
+
+                // Incrémente les fréquences d'utilisation dans les recettes
+                allCocktails.forEach((cocktail) => {
+                    cocktail.ingredients.forEach((ing) => {
+                        const existing = ingStats.get(ing.id);
+                        if (existing) {
+                            existing.count++;
+                        } else {
+                            ingStats.set(ing.id, {
+                                id: ing.id,
+                                name: ing.name,
+                                category: ing.category,
+                                count: 1
+                            });
+                        }
+                    });
+                });
+
+                catalogIngredients = Array.from(ingStats.values()).sort(
+                    (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'fr')
+                );
+
+                catalogCountLabel.textContent = `${allCocktails.length} cocktails • ${catalogIngredients.length} ingrédients`;
+                loadingContainer.classList.add('hidden');
+                appMain.classList.remove('hidden');
+
+                updateUI();
+            }
+
+            function getCombinedIngredients() {
+                return [...customIngredients, ...catalogIngredients];
+            }
+
+            // Rendu de la liste latérale d'ingrédients
+            function renderSidebarIngredients() {
+                const query = ingredientSearchInput.value.trim().toLowerCase();
+                const all = getCombinedIngredients();
+
+                const filtered = query
+                    ? all.filter((item) => item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query))
+                    : all;
+
+                const categoryOrder = [
+                    'Mes ajouts',
+                    'Spiritueux',
+                    'Liqueurs & Amers',
+                    'Vins, Bulles & Softs',
+                    'Jus, Agrumes & Fruits',
+                    'Sirops, Crèmes & Garde-manger',
+                    'Autres ingrédients'
+                ];
+
+                const presentCategories = categoryOrder.filter((cat) => filtered.some((item) => item.category === cat));
+
+                if (presentCategories.length === 0) {
+                    ingredientsContainer.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Aucun ingrédient trouvé pour « ${escapeHtml(ingredientSearchInput.value)} ».</p>`;
+                    return;
+                }
+
+                ingredientsContainer.innerHTML = presentCategories
+                    .map((cat) => {
+                        const items = filtered.filter((i) => i.category === cat);
+                        return `
+                            <details open class="group bg-[#0d0d10]/80 border border-[#2a2a35] rounded-xl p-2.5">
+                                <summary class="flex items-center justify-between text-[11px] uppercase tracking-wider font-semibold text-zinc-300 cursor-pointer select-none list-none">
+                                    <span>${escapeHtml(cat)} <span class="text-zinc-500 font-normal">(${items.length})</span></span>
+                                    <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+                                </summary>
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    ${items
+                                        .map((item) => {
+                                            const isChecked = selectedIds.has(item.id);
+                                            const isCustom = item.id.startsWith('custom_');
+                                            return `
+                                                <button type="button" data-toggle-ing="${escapeHtml(item.id)}"
+                                                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition cursor-pointer select-none ${
+                                                            isChecked
+                                                                ? 'bg-emerald-500/15 border-[#10b981]/60 text-emerald-200 font-medium shadow-sm'
+                                                                : 'bg-[#16161c] border-[#2a2a35] hover:border-zinc-600 text-zinc-300'
+                                                        }">
+                                                    <span class="${isChecked ? 'text-[#10b981] font-bold' : 'text-zinc-500'}">${isChecked ? '✓' : '+'}</span>
+                                                    <span>${escapeHtml(item.name)}</span>
+                                                    ${item.count > 0 ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-black/40 text-zinc-400">${item.count}</span>` : ''}
+                                                    ${isCustom ? `<span data-delete-custom="${escapeHtml(item.id)}" title="Supprimer" class="ml-1 text-zinc-500 hover:text-rose-400 font-bold">×</span>` : ''}
+                                                </button>
+                                            `;
+                                        })
+                                        .join('')}
+                                </div>
+                            </details>
+                        `;
+                    })
+                    .join('');
+
+                // Gestion clic sur pill ingrédient
+                ingredientsContainer.querySelectorAll('[data-toggle-ing]').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        const delTarget = e.target.closest('[data-delete-custom]');
+                        if (delTarget) {
+                            e.stopPropagation();
+                            const delId = delTarget.getAttribute('data-delete-custom');
+                            customIngredients = customIngredients.filter((c) => c.id !== delId);
+                            selectedIds.delete(delId);
+                            persistUserSelection();
+                            visibleLimit = PAGE_SIZE;
+                            updateUI();
+                            showToast('Ingrédient personnalisé supprimé.');
+                            return;
+                        }
+
+                        const id = btn.getAttribute('data-toggle-ing');
+                        if (selectedIds.has(id)) {
+                            selectedIds.delete(id);
+                        } else {
+                            selectedIds.add(id);
+                        }
+                        persistUserSelection();
+                        visibleLimit = PAGE_SIZE;
+                        updateUI();
+                    });
+                });
+            }
+
+            // Évalue la correspondance entre chaque cocktail et le placard de l'utilisateur
+            function evaluateAllCocktails() {
+                const customNames = customIngredients
+                    .filter((c) => selectedIds.has(c.id))
+                    .map((c) => c.name.toLowerCase());
+
+                return allCocktails.map((cocktail) => {
+                    const total = cocktail.ingredients.length;
+                    const missing = [];
+                    let ownedCount = 0;
+
+                    cocktail.ingredients.forEach((ing) => {
+                        const ownedById = selectedIds.has(ing.id);
+                        const ownedByCustomText =
+                            !ownedById &&
+                            customNames.some(
+                                (cn) => ing.name.toLowerCase().includes(cn) || cn.includes(ing.name.toLowerCase())
+                            );
+
+                        if (ownedById || ownedByCustomText) {
+                            ownedCount++;
+                        } else {
+                            missing.push(ing);
+                        }
+                    });
+
+                    const matchPct = total > 0 ? Math.round((ownedCount / total) * 100) : 0;
+                    return {
+                        cocktail,
+                        ownedCount,
+                        total,
+                        missing,
+                        missingCount: missing.length,
+                        matchPct,
+                        isReady: missing.length === 0
+                    };
+                });
+            }
+
+            // Met à jour la phrase sarcastique selon l'inventaire coché
+            function updateBarmanBanner(readyCount) {
+                const count = selectedIds.size;
+                if (count === 0) {
+                    barmanBanner.textContent = '« Fouille ton placard à gauche. Je te dirai si tu peux faire un vrai cocktail ou juste boire ton gin tiède au goulot. »';
+                } else if (readyCount === 0) {
+                    barmanBanner.textContent = `« ${count} ingrédient(s) coché(s) et 0 cocktail complet. Ton placard ressemble à un inventaire après cambriolage. »`;
+                } else if (readyCount < 5) {
+                    barmanBanner.textContent = `« ${readyCount} cocktail(s) faisable(s) sans bouger de chez toi. Ce n’est pas le Ritz, mais ça sauve la soirée. »`;
+                } else {
+                    barmanBanner.textContent = `« ${readyCount} cocktails prêts à servir ! Enfin quelqu’un qui a un bar digne de ce nom. »`;
+                }
+            }
+
+            // Rendu de la grille des cocktails
+            function renderCocktailsGrid() {
+                const evaluated = evaluateAllCocktails();
+                const query = cocktailSearchInput.value.trim().toLowerCase();
+
+                const alcoholFiltered = evaluated.filter((item) => {
+                    if (activeAlcoholFilter === 'alcoholic') return item.cocktail.isAlcoholic;
+                    if (activeAlcoholFilter === 'nonalcoholic') return !item.cocktail.isAlcoholic;
+                    return true;
+                });
+
+                const readyCount = alcoholFiltered.filter((e) => e.isReady).length;
+                const missing1Count = alcoholFiltered.filter((e) => e.missingCount === 1).length;
+                const missing2Count = alcoholFiltered.filter((e) => e.missingCount === 2).length;
+
+                countReadyEl.textContent = String(readyCount);
+                countMissing1El.textContent = String(missing1Count);
+                countMissing2El.textContent = String(missing2Count);
+                countAllEl.textContent = String(alcoholFiltered.length);
+
+                updateBarmanBanner(readyCount);
+
+                let list = alcoholFiltered;
+                if (activeMatchTab === 'ready') {
+                    list = alcoholFiltered.filter((e) => e.isReady);
+                } else if (activeMatchTab === 'missing1') {
+                    list = alcoholFiltered.filter((e) => e.missingCount === 1);
+                } else if (activeMatchTab === 'missing2') {
+                    list = alcoholFiltered.filter((e) => e.missingCount === 2);
+                }
+
+                if (query) {
+                    list = list.filter(
+                        (e) =>
+                            e.cocktail.name.toLowerCase().includes(query) ||
+                            e.cocktail.category.toLowerCase().includes(query) ||
+                            e.cocktail.glass.toLowerCase().includes(query) ||
+                            e.cocktail.ingredients.some((ing) => ing.name.toLowerCase().includes(query))
+                    );
+                }
+
+                list.sort(
+                    (a, b) =>
+                        a.missingCount - b.missingCount ||
+                        b.matchPct - a.matchPct ||
+                        a.cocktail.name.localeCompare(b.cocktail.name, 'fr')
+                );
+
+                if (list.length === 0) {
+                    cocktailsGrid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    loadMoreContainer.classList.add('hidden');
+                    resultsSummary.textContent = '0 cocktail affiché';
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                const slice = list.slice(0, visibleLimit);
+                resultsSummary.textContent = `Affichage de ${slice.length} sur ${list.length} cocktail(s)`;
+
+                cocktailsGrid.innerHTML = slice.map((item) => buildCocktailCardHTML(item)).join('');
+
+                if (slice.length < list.length) {
+                    loadMoreContainer.classList.remove('hidden');
+                    loadMoreBtn.textContent = `Afficher plus (${list.length - slice.length} restants)`;
+                } else {
+                    loadMoreContainer.classList.add('hidden');
+                }
+
+                cocktailsGrid.querySelectorAll('[data-open-drink]').forEach((card) => {
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('a')) return;
+                        const drinkId = card.getAttribute('data-open-drink');
+                        const found = evaluated.find((item) => item.cocktail.id === drinkId);
+                        if (found) openCocktailModal(found);
+                    });
+                });
+            }
+
+            // Génère le HTML d'une carte cocktail
+            function buildCocktailCardHTML(item) {
+                const { cocktail, missing, missingCount, matchPct, isReady } = item;
+                const fallbackImg = `https://placehold.co/600x400/16161c/f59e0b?text=${encodeURIComponent(cocktail.name)}`;
+                const lbvdSearchUrl = 'https://lebarmanvousdeteste.fr/?s=' + encodeURIComponent(cocktail.name);
+
+                let statusBadge = '';
+                if (isReady) {
+                    statusBadge = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-950/90 text-[#10b981] border border-[#10b981]/50 shadow">✓ Prêt (100%)</span>`;
+                } else if (missingCount === 1) {
+                    statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/90 text-[#f59e0b] border border-[#f59e0b]/50 shadow">-1 ingrédient (${matchPct}%)</span>`;
+                } else {
+                    statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-950/90 text-zinc-300 border border-zinc-700 shadow">-${missingCount} ingrédients (${matchPct}%)</span>`;
+                }
+
+                return `
+                    <article data-open-drink="${escapeHtml(cocktail.id)}"
+                             class="group bg-[#16161c] border ${isReady ? 'border-[#10b981]/45' : 'border-[#2a2a35]'} hover:border-[#f59e0b]/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg transition cursor-pointer">
+                        <div>
+                            <!-- Photo haute résolution -->
+                            <div class="relative h-48 bg-[#0d0d10] overflow-hidden border-b border-[#2a2a35]">
+                                <img src="${escapeHtml(cocktail.thumb)}"
+                                     alt="${escapeHtml(cocktail.name)}"
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='${fallbackImg}';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#16161c] via-transparent to-black/35"></div>
+
+                                <div class="absolute top-3 left-3">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/75 text-zinc-200 border border-white/10">
+                                        ${escapeHtml(cocktail.alcoholicLabel)}
+                                    </span>
+                                </div>
+                                <div class="absolute top-3 right-3">${statusBadge}</div>
+
+                                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-black/80 text-zinc-300 border border-white/10 truncate">
+                                        🥂 ${escapeHtml(cocktail.glass)}
+                                    </span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-black/80 text-[#f59e0b] border border-white/10 shrink-0">
+                                        ${escapeHtml(cocktail.category)}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Corps de la carte -->
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg font-bold text-zinc-100 group-hover:text-[#f59e0b] transition mb-2">
+                                    ${escapeHtml(cocktail.name)}
+                                </h3>
+
+                                ${!isReady && missing.length <= 2 ? `
+                                    <p class="text-[11px] text-amber-200 bg-amber-950/35 border border-amber-500/25 rounded-xl px-2.5 py-1.5 mb-2.5">
+                                        <strong>Manque :</strong> ${escapeHtml(missing.map((m) => m.name).join(', '))}
+                                    </p>
+                                ` : ''}
+
+                                <!-- Liste détaillée des ingrédients avec statut -->
+                                <ul class="space-y-1 mb-3">
+                                    ${cocktail.ingredients
+                                        .map((ing) => {
+                                            const hasIt = isIngredientOwned(ing);
+                                            return `
+                                                <li class="flex items-center justify-between gap-2 text-xs px-2.5 py-1 rounded-lg border ${
+                                                    hasIt
+                                                        ? 'bg-emerald-950/20 border-[#10b981]/25 text-zinc-200'
+                                                        : 'bg-amber-950/15 border-amber-500/20 text-amber-200/90'
+                                                }">
+                                                    <span class="flex items-center gap-1.5 truncate font-medium">
+                                                        <span class="${hasIt ? 'text-[#10b981]' : 'text-[#f59e0b]'} font-bold">${hasIt ? '✓' : '✗'}</span>
+                                                        <span class="truncate">${escapeHtml(ing.name)}</span>
+                                                    </span>
+                                                    <span class="text-[11px] text-zinc-400 shrink-0">${escapeHtml(ing.measure)}</span>
+                                                </li>
+                                            `;
+                                        })
+                                        .join('')}
+                                </ul>
+
+                                <!-- Commentaire du barman -->
+                                <p class="text-[11px] italic text-zinc-400 bg-[#0d0d10] border border-[#2a2a35] rounded-xl px-3 py-2">
+                                    « ${escapeHtml(cocktail.quip)} »
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pied de carte -->
+                        <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+                            <button type="button"
+                                    class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl bg-[#d97706] hover:bg-[#f59e0b] text-zinc-950 transition cursor-pointer">
+                                Préparation
+                            </button>
+                            <a href="${escapeHtml(lbvdSearchUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-medium py-2 px-3 rounded-xl bg-[#1e1e26] hover:bg-zinc-800 text-[#f59e0b] border border-[#2a2a35] transition shrink-0">
+                                Sur le site ↗
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }
+
+            function isIngredientOwned(ing) {
+                if (selectedIds.has(ing.id)) return true;
+                return customIngredients.some(
+                    (c) =>
+                        selectedIds.has(c.id) &&
+                        (ing.name.toLowerCase().includes(c.name.toLowerCase()) ||
+                            c.name.toLowerCase().includes(ing.name.toLowerCase()))
+                );
+            }
+
+            // Modale détaillée au clic sur un cocktail
+            function openCocktailModal(item) {
+                const { cocktail, missing, isReady, matchPct } = item;
+                const fallbackImg = `https://placehold.co/800x500/16161c/f59e0b?text=${encodeURIComponent(cocktail.name)}`;
+                const lbvdSearchUrl = 'https://lebarmanvousdeteste.fr/?s=' + encodeURIComponent(cocktail.name);
+
+                const rawInstructions = cocktail.instructionsFr || cocktail.instructions || 'Mélanger les ingrédients avec soin et servir frais.';
+                const steps = rawInstructions
+                    .split(/\.\s+|\r?\n+/)
+                    .map((s) => s.trim())
+                    .filter((s) => s.length > 2);
+
+                modalContentEl.innerHTML = `
+                    <div class="relative h-64 sm:h-72 bg-[#0d0d10] border-b border-[#2a2a35]">
+                        <img src="${escapeHtml(cocktail.thumb)}"
+                             alt="${escapeHtml(cocktail.name)}"
+                             onerror="this.onerror=null;this.src='${fallbackImg}';"
+                             class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#16161c] via-black/25 to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 right-6">
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-black/80 text-[#f59e0b] border border-amber-500/30">
+                                    ${escapeHtml(cocktail.category)}
+                                </span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-black/80 text-zinc-200 border border-white/10">
+                                    🥂 ${escapeHtml(cocktail.glass)}
+                                </span>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-black/80 text-zinc-300 border border-white/10">
+                                    ${escapeHtml(cocktail.alcoholicLabel)}
+                                </span>
+                            </div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">${escapeHtml(cocktail.name)}</h2>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        ${isReady
+                            ? `<div class="text-xs text-emerald-200 bg-emerald-950/35 border border-[#10b981]/40 rounded-xl px-4 py-3">✓ <strong>Parfait (${matchPct}%) :</strong> tu as tous les ingrédients requis dans ton placard.</div>`
+                            : `<div class="text-xs text-amber-200 bg-amber-950/35 border border-[#f59e0b]/40 rounded-xl px-4 py-3"><strong>Compatibilité ${matchPct}% — Il te manque :</strong> ${escapeHtml(missing.map((m) => m.name).join(', '))}</div>`
+                        }
+
+                        <div>
+                            <h3 class="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2.5">Ingrédients &amp; dosages</h3>
+                            <ul class="space-y-1.5 bg-[#0d0d10] border border-[#2a2a35] rounded-xl p-3.5 text-xs">
+                                ${cocktail.ingredients
+                                    .map((ing) => {
+                                        const hasIt = isIngredientOwned(ing);
+                                        return `
+                                            <li class="flex items-center justify-between gap-2 py-1.5 border-b border-[#2a2a35]/70 last:border-none">
+                                                <span class="font-medium ${hasIt ? 'text-zinc-100' : 'text-amber-300'}">
+                                                    <span class="${hasIt ? 'text-[#10b981]' : 'text-[#f59e0b]'} font-bold mr-1">${hasIt ? '✓' : '✗'}</span>
+                                                    ${escapeHtml(ing.name)}
+                                                </span>
+                                                <span class="text-zinc-400">${escapeHtml(ing.measure)}</span>
+                                            </li>
+                                        `;
+                                    })
+                                    .join('')}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <h3 class="text-xs uppercase tracking-wider font-semibold text-zinc-400">Instructions de préparation</h3>
+                                ${!cocktail.instructionsFr ? `<span class="text-[10px] text-zinc-500 italic">Texte original TheCocktailDB</span>` : ''}
+                            </div>
+                            <ol class="space-y-2 text-sm text-zinc-200">
+                                ${steps
+                                    .map(
+                                        (step, idx) => `
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-[#f59e0b] border border-amber-500/35 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                            <span>${escapeHtml(step.endsWith('.') ? step : step + '.')}</span>
+                                        </li>
+                                    `
+                                    )
+                                    .join('')}
+                            </ol>
+                        </div>
+
+                        <p class="text-xs italic text-zinc-300 bg-[#1e1e26] border border-[#2a2a35] rounded-xl p-3.5">
+                            <strong class="not-italic text-[#f59e0b] block mb-0.5">Le verdict du barman :</strong>
+                            « ${escapeHtml(cocktail.quip)} »
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <a href="${escapeHtml(lbvdSearchUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 text-center text-xs font-semibold py-2.5 px-4 rounded-xl bg-[#d97706] hover:bg-[#f59e0b] text-zinc-950 transition">
+                                Chercher sur lebarmanvousdeteste.fr ↗
+                            </a>
+                            <button type="button" id="modal-dismiss-btn"
+                                    class="text-xs font-semibold py-2.5 px-4 rounded-xl bg-[#1e1e26] hover:bg-zinc-800 text-zinc-200 border border-[#2a2a35] transition cursor-pointer">
+                                Fermer
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const dismissBtn = document.getElementById('modal-dismiss-btn');
+                if (dismissBtn) dismissBtn.addEventListener('click', closeCocktailModal);
+
+                modalEl.classList.remove('hidden');
+                modalEl.classList.add('flex');
+            }
+
+            function closeCocktailModal() {
+                modalEl.classList.add('hidden');
+                modalEl.classList.remove('flex');
+            }
+
+            // Mise à jour complète de l'interface
+            function updateUI() {
+                const count = selectedIds.size;
+                selectedCountBadge.textContent = count === 1 ? '1 coché' : `${count} cochés`;
+                renderSidebarIngredients();
+                renderCocktailsGrid();
+            }
+
+            // Kits rapides en 1 clic
+            const KITS = {
+                essentials: {
+                    label: 'Essentiels Bar',
+                    names: [
+                        'Vodka',
+                        'Rhum blanc',
+                        'Gin',
+                        'Tequila',
+                        'Whisky / Bourbon',
+                        'Triple sec / Cointreau',
+                        'Jus de citron vert',
+                        'Jus de citron jaune',
+                        'Sirop de sucre',
+                        'Eau gazeuse / Soda',
+                        'Tonic',
+                        'Glace / Glaçons'
+                    ]
+                },
+                mojito: {
+                    label: 'Soirée Mojito / Rhum',
+                    names: [
+                        'Rhum blanc',
+                        'Rhum ambré',
+                        'Citron vert',
+                        'Jus de citron vert',
+                        'Menthe fraîche',
+                        'Sirop de sucre',
+                        'Eau gazeuse / Soda',
+                        'Coca-Cola',
+                        'Jus d’ananas',
+                        'Lait de coco',
+                        'Glace / Glaçons'
+                    ]
+                },
+                spritz: {
+                    label: 'Apéro Spritz & Gin',
+                    names: [
+                        'Aperol',
+                        'Campari',
+                        'Prosecco / Champagne',
+                        'Gin',
+                        'Vermouth rouge',
+                        'Tonic',
+                        'Eau gazeuse / Soda',
+                        'Orange',
+                        'Citron jaune',
+                        'Glace / Glaçons'
+                    ]
+                }
+            };
+
+            document.querySelectorAll('.kit-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const kitKey = btn.getAttribute('data-kit');
+                    const kit = KITS[kitKey];
+                    if (!kit) return;
+
+                    const nextSet = new Set();
+                    kit.names.forEach((frName) => {
+                        const found = catalogIngredients.find((item) => item.name.toLowerCase() === frName.toLowerCase());
+                        if (found) nextSet.add(found.id);
+                    });
+
+                    selectedIds = nextSet;
+                    persistUserSelection();
+                    visibleLimit = PAGE_SIZE;
+                    updateUI();
+                    showToast(`Kit « ${kit.label} » chargé (${selectedIds.size} ingrédients).`);
+                });
+            });
+
+            // Tout vider
+            document.getElementById('clear-all-btn').addEventListener('click', () => {
+                selectedIds.clear();
+                persistUserSelection();
+                visibleLimit = PAGE_SIZE;
+                updateUI();
+                showToast('Placard vidé.');
+            });
+
+            // Ajout d'un ingrédient personnalisé
+            customIngredientForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawLabel = customIngredientInput.value.trim();
+                if (!rawLabel) return;
+
+                const existingCatalog = catalogIngredients.find(
+                    (i) => i.name.toLowerCase() === rawLabel.toLowerCase()
+                );
+                if (existingCatalog) {
+                    selectedIds.add(existingCatalog.id);
+                    showToast(`« ${existingCatalog.name} » coché.`);
+                } else {
+                    const customId =
+                        'custom_' +
+                        rawLabel
+                            .toLowerCase()
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .replace(/[^a-z0-9]+/g, '_')
+                            .replace(/^_|_$/g, '');
+
+                    if (!customIngredients.some((c) => c.id === customId)) {
+                        customIngredients.unshift({
+                            id: customId,
+                            name: rawLabel,
+                            category: 'Mes ajouts',
+                            count: 0
+                        });
+                    }
+                    selectedIds.add(customId);
+                    showToast(`« ${rawLabel} » ajouté à ton placard.`);
+                }
+
+                customIngredientInput.value = '';
+                persistUserSelection();
+                visibleLimit = PAGE_SIZE;
+                updateUI();
+            });
+
+            // Recherche ingrédient & cocktail
+            ingredientSearchInput.addEventListener('input', renderSidebarIngredients);
+            cocktailSearchInput.addEventListener('input', () => {
+                visibleLimit = PAGE_SIZE;
+                renderCocktailsGrid();
+            });
+
+            // Onglets de disponibilité
+            document.querySelectorAll('.match-tab').forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    activeMatchTab = tab.getAttribute('data-match') || 'all';
+                    visibleLimit = PAGE_SIZE;
+                    document.querySelectorAll('.match-tab').forEach((btn) => {
+                        const active = btn.getAttribute('data-match') === activeMatchTab;
+                        btn.className = active
+                            ? 'match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f59e0b] text-zinc-950 transition cursor-pointer'
+                            : 'match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer';
+                    });
+                    renderCocktailsGrid();
+                });
+            });
+
+            // Filtre alcool
+            document.querySelectorAll('.alcohol-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeAlcoholFilter = btn.getAttribute('data-alcohol') || 'all';
+                    visibleLimit = PAGE_SIZE;
+                    document.querySelectorAll('.alcohol-btn').forEach((b) => {
+                        const active = b.getAttribute('data-alcohol') === activeAlcoholFilter;
+                        b.className = active
+                            ? 'alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#d97706] text-zinc-950 transition cursor-pointer'
+                            : 'alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition cursor-pointer';
+                    });
+                    renderCocktailsGrid();
+                });
+            });
+
+            // Bouton retour sur tous les cocktails si vide
+            document.getElementById('show-all-fallback-btn').addEventListener('click', () => {
+                activeMatchTab = 'all';
+                activeAlcoholFilter = 'all';
+                cocktailSearchInput.value = '';
+                visibleLimit = PAGE_SIZE;
+                document.querySelectorAll('.match-tab').forEach((btn) => {
+                    const isAll = btn.getAttribute('data-match') === 'all';
+                    btn.className = isAll
+                        ? 'match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f59e0b] text-zinc-950 transition cursor-pointer'
+                        : 'match-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1e1e26] hover:bg-zinc-800 text-zinc-300 border border-[#2a2a35] transition cursor-pointer';
+                });
+                document.querySelectorAll('.alcohol-btn').forEach((btn) => {
+                    const isAll = btn.getAttribute('data-alcohol') === 'all';
+                    btn.className = isAll
+                        ? 'alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#d97706] text-zinc-950 transition cursor-pointer'
+                        : 'alcohol-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition cursor-pointer';
+                });
+                renderCocktailsGrid();
+            });
+
+            // Pagination : Afficher plus
+            loadMoreBtn.addEventListener('click', () => {
+                visibleLimit += PAGE_SIZE;
+                renderCocktailsGrid();
+            });
+
+            // Rafraîchissement forcé & retry réseau
+            document.getElementById('refresh-cache-btn').addEventListener('click', () => {
+                loadCocktailCatalog(true);
+            });
+            document.getElementById('retry-fetch-btn').addEventListener('click', () => {
+                loadCocktailCatalog(true);
+            });
+
+            // Fermeture modale
+            closeModalBtn.addEventListener('click', closeCocktailModal);
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) closeCocktailModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+                    closeCocktailModal();
+                }
+            });
+
+            // Lancement initial au chargement de la fenêtre
+            window.addEventListener('load', () => {
+                loadCocktailCatalog(false);
+            });
+        })();
+    </script>
+</body>
+</html>

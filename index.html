@@ -67,7 +67,6 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
     .api-status {
@@ -294,4 +293,657 @@
       top: 0.65rem;
       right: 0.65rem;
       padding: 0.25rem 0.6rem;
-      border-radius:
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-100 { background: rgba(16, 185, 129, 0.92); color: #052e16; }
+    .badge-miss { background: rgba(245, 158, 11, 0.92); color: #1c1002; }
+    .badge-neutral { background: rgba(22, 22, 28, 0.88); color: var(--text); border: 1px solid var(--border); }
+
+    .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-meta { font-size: 0.78rem; color: var(--muted); }
+    .card-ings { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+
+    .ing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .ing-chip img { width: 16px; height: 16px; object-fit: contain; }
+    .ing-chip.have { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.35); }
+    .ing-chip.missing { background: var(--amber-bg); color: var(--accent); border-color: rgba(245, 158, 11, 0.35); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: rgba(13, 13, 16, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-hero { height: 240px; width: 100%; object-fit: cover; background: #1b1b24; display: block; }
+    .modal-content { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .modal-ing-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .modal-ing-list li {
+      background: var(--surface-2);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .modal-ing-left { display: flex; align-items: center; gap: 0.5rem; }
+    .modal-ing-left img { width: 24px; height: 24px; object-fit: contain; }
+
+    .btn-lbvd {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #0d0d10;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+    }
+    .btn-lbvd:hover { background: var(--accent-hover); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Le Barman Vous Déteste <span>— Placard & Frigo</span></h1>
+      <p>Coche ce que tu as chez toi, découvre ce que tu peux vraiment servir.</p>
+    </div>
+    <div class="header-right">
+      <div class="api-status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Base prête</span>
+      </div>
+      <span class="version-badge" id="versionBadge">V3</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Ingrédients (<span id="selectedCount">0</span>)</h2>
+      <div class="sidebar-actions">
+        <button class="btn-mini active" id="viewListBtn">Liste</button>
+        <button class="btn-mini" id="viewGridBtn">Grille</button>
+        <button class="btn-mini" id="clearBtn">Vider</button>
+      </div>
+    </div>
+
+    <div class="presets">
+      <button class="preset-btn" data-preset="bar">Kit Bar de base</button>
+      <button class="preset-btn" data-preset="mojito">Soirée Mojito</button>
+      <button class="preset-btn" data-preset="spritz">Apéro Spritz/Gin</button>
+    </div>
+
+    <input type="text" id="ingSearch" class="search-input" placeholder="Chercher un ingrédient (rhum, citron...)">
+    <div class="selected-tags" id="selectedTags"></div>
+    <div class="ing-list" id="ingList"></div>
+  </aside>
+
+  <main>
+    <div class="main-controls">
+      <div class="filter-pills" id="modeFilters">
+        <button class="pill active" data-mode="smart">Faisables & Presque</button>
+        <button class="pill" data-mode="exact">100 % Prêts</button>
+        <button class="pill" data-mode="miss1">Manque 1 ingrédient</button>
+        <button class="pill" data-mode="all">Tous les cocktails</button>
+      </div>
+
+      <select id="alcFilter" class="search-input" style="width:auto;">
+        <option value="all">Avec & Sans alcool</option>
+        <option value="Alcoholic">Avec alcool</option>
+        <option value="Non alcoholic">Sans alcool</option>
+      </select>
+
+      <input type="text" id="cocktailSearch" class="search-input search-cocktail" placeholder="Nom de cocktail...">
+    </div>
+
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="grid" id="cocktailGrid"></div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+try {
+  const APP_VERSION = "V3";
+
+  const TRANSLATIONS = {
+    "Light rum": "Rhum blanc", "White rum": "Rhum blanc", "Dark rum": "Rhum ambré",
+    "Rum": "Rhum", "Vodka": "Vodka", "Gin": "Gin", "Tequila": "Tequila",
+    "Whiskey": "Whisky", "Bourbon": "Bourbon", "Triple sec": "Triple sec",
+    "Campari": "Campari", "Aperol": "Aperol", "Sweet Vermouth": "Vermouth rouge",
+    "Prosecco": "Prosecco", "Lime juice": "Jus de citron vert", "Lime": "Citron vert",
+    "Lemon juice": "Jus de citron jaune", "Lemon": "Citron jaune",
+    "Orange juice": "Jus d'orange", "Orange": "Orange",
+    "Cranberry juice": "Jus de cranberry", "Pineapple juice": "Jus d'ananas",
+    "Coconut milk": "Lait de coco", "Sugar": "Sucre", "Sugar syrup": "Sirop de sucre",
+    "Mint": "Menthe fraîche", "Soda water": "Eau gazeuse", "Tonic water": "Tonic",
+    "Ginger beer": "Ginger beer", "Coca-Cola": "Cola", "Ice": "Glaçons",
+    "Angostura bitters": "Angostura bitters"
+  };
+
+  const SVG_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">' +
+    '<rect width="400" height="250" fill="#1b1b24"/>' +
+    '<path d="M165 70 L235 70 L200 125 Z" fill="none" stroke="#f59e0b" stroke-width="4"/>' +
+    '<line x1="200" y1="125" x2="200" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
+    '<line x1="175" y1="175" x2="225" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
+    '</svg>'
+  );
+
+  const ING_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">' +
+    '<rect width="48" height="48" rx="10" fill="#111116"/>' +
+    '<circle cx="24" cy="24" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' +
+    '</svg>'
+  );
+
+  const FALLBACK_COCKTAILS = [
+    {
+      id: "fb-1", name: "Mojito", category: "Cocktail", alcoholic: "Alcoholic", glass: "Verre Highball",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/metwgh1606770327.jpg",
+      instructions: "Écraser délicatement la menthe avec le sucre et le jus de citron vert. Ajouter des glaçons, le rhum blanc et compléter à l'eau gazeuse.",
+      ingredients: [
+        { key: "light rum", rawName: "Light rum", name: "Rhum blanc", measure: "5 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2.5 cl" },
+        { key: "mint", rawName: "Mint", name: "Menthe fraîche", measure: "8 feuilles" },
+        { key: "sugar", rawName: "Sugar", name: "Sucre", measure: "2 c. à café" },
+        { key: "soda water", rawName: "Soda water", name: "Eau gazeuse", measure: "Compléter" }
+      ]
+    },
+    {
+      id: "fb-2", name: "Gin Tonic", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Highball",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/qcgz0t1643821443.jpg",
+      instructions: "Remplir un grand verre de glaçons, verser le gin, compléter avec le tonic bien frais et ajouter une rondelle de citron.",
+      ingredients: [
+        { key: "gin", rawName: "Gin", name: "Gin", measure: "5 cl" },
+        { key: "tonic water", rawName: "Tonic water", name: "Tonic", measure: "12 cl" },
+        { key: "lime", rawName: "Lime", name: "Citron vert", measure: "1 rondelle" }
+      ]
+    },
+    {
+      id: "fb-3", name: "Negroni", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Old Fashioned",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/qgdu971561574065.jpg",
+      instructions: "Mélanger tous les ingrédients directement dans un verre rempli de gros glaçons et garnir d'un zeste d'orange.",
+      ingredients: [
+        { key: "gin", rawName: "Gin", name: "Gin", measure: "3 cl" },
+        { key: "campari", rawName: "Campari", name: "Campari", measure: "3 cl" },
+        { key: "sweet vermouth", rawName: "Sweet Vermouth", name: "Vermouth rouge", measure: "3 cl" }
+      ]
+    },
+    {
+      id: "fb-4", name: "Moscow Mule", category: "Cocktail", alcoholic: "Alcoholic", glass: "Tasse en cuivre",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/3pylqc1504370988.jpg",
+      instructions: "Verser la vodka et le jus de citron vert sur des glaçons, puis compléter avec la ginger beer.",
+      ingredients: [
+        { key: "vodka", rawName: "Vodka", name: "Vodka", measure: "5 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "1.5 cl" },
+        { key: "ginger beer", rawName: "Ginger beer", name: "Ginger beer", measure: "12 cl" }
+      ]
+    },
+    {
+      id: "fb-5", name: "Margarita", category: "Classique", alcoholic: "Alcoholic", glass: "Verre à cocktail",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/5noda61589575158.jpg",
+      instructions: "Frapper tous les ingrédients au shaker avec des glaçons et filtrer dans un verre givré au sel.",
+      ingredients: [
+        { key: "tequila", rawName: "Tequila", name: "Tequila", measure: "5 cl" },
+        { key: "triple sec", rawName: "Triple sec", name: "Triple sec", measure: "2 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2 cl" }
+      ]
+    },
+    {
+      id: "fb-6", name: "Aperol Spritz", category: "Apéritif", alcoholic: "Alcoholic", glass: "Verre ballon",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/iloasq1587661955.jpg",
+      instructions: "Dans un grand verre rempli de glaçons, verser le Prosecco, l'Aperol puis un trait d'eau gazeuse.",
+      ingredients: [
+        { key: "prosecco", rawName: "Prosecco", name: "Prosecco", measure: "9 cl" },
+        { key: "aperol", rawName: "Aperol", name: "Aperol", measure: "6 cl" },
+        { key: "soda water", rawName: "Soda water", name: "Eau gazeuse", measure: "3 cl" }
+      ]
+    },
+    {
+      id: "fb-7", name: "Cuba Libre", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Highball",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/wmkbfj1606853905.jpg",
+      instructions: "Presser le citron vert sur des glaçons, ajouter le rhum et compléter avec du cola bien frais.",
+      ingredients: [
+        { key: "light rum", rawName: "Light rum", name: "Rhum blanc", measure: "5 cl" },
+        { key: "coca-cola", rawName: "Coca-Cola", name: "Cola", measure: "12 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "1 cl" }
+      ]
+    },
+    {
+      id: "fb-8", name: "Virgin Mojito", category: "Sans alcool", alcoholic: "Non alcoholic", glass: "Verre Highball",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/metwgh1606770327.jpg",
+      instructions: "Écraser doucement la menthe avec le citron vert et le sucre, ajouter de la glace pilée et de l'eau gazeuse.",
+      ingredients: [
+        { key: "mint", rawName: "Mint", name: "Menthe fraîche", measure: "10 feuilles" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "3 cl" },
+        { key: "sugar", rawName: "Sugar", name: "Sucre", measure: "2 c. à café" },
+        { key: "soda water", rawName: "Soda water", name: "Eau gazeuse", measure: "Compléter" }
+      ]
+    }
+  ];
+
+  let cocktails = [...FALLBACK_COCKTAILS];
+  let selectedIngredients = new Set();
+  let currentMode = "all";
+  let currentAlc = "all";
+  let cocktailQuery = "";
+  let ingQuery = "";
+  let ingGridView = false;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("lbvd_selected_ings") || "[]");
+    if (Array.isArray(saved)) selectedIngredients = new Set(saved);
+  } catch (e) {}
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function translateIngredient(raw) {
+    const trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    if (TRANSLATIONS[trimmed]) return TRANSLATIONS[trimmed];
+    const found = Object.keys(TRANSLATIONS).find(k => k.toLowerCase() === trimmed.toLowerCase());
+    return found ? TRANSLATIONS[found] : trimmed;
+  }
+
+  function getIngredientImg(rawName) {
+    const clean = String(rawName || "").trim();
+    if (!clean) return ING_FALLBACK;
+    return "https://www.thecocktaildb.com/images/ingredients/" + encodeURIComponent(clean) + "-Small.png";
+  }
+
+  function parseApiDrink(d) {
+    const ings = [];
+    for (let i = 1; i <= 15; i++) {
+      const rawIng = d["strIngredient" + i];
+      if (rawIng && rawIng.trim()) {
+        const cleanRaw = rawIng.trim();
+        const key = cleanRaw.toLowerCase();
+        if (!ings.some(item => item.key === key)) {
+          ings.push({
+            key,
+            rawName: cleanRaw,
+            name: translateIngredient(cleanRaw),
+            measure: (d["strMeasure" + i] || "").trim()
+          });
+        }
+      }
+    }
+    if (!ings.length) return null;
+    return {
+      id: d.idDrink,
+      name: d.strDrink,
+      category: d.strCategory || "Cocktail",
+      alcoholic: d.strAlcoholic || "Alcoholic",
+      glass: d.strGlass || "Verre standard",
+      thumb: d.strDrinkThumb || SVG_PLACEHOLDER,
+      instructions: d.strInstructionsFR || d.strInstructions || "Mélanger les ingrédients avec des glaçons et servir frais.",
+      ingredients: ings
+    };
+  }
+
+  function saveSelection() {
+    try { localStorage.setItem("lbvd_selected_ings", JSON.stringify([...selectedIngredients])); } catch (e) {}
+  }
+
+  function renderIngredientsList() {
+    const counts = new Map();
+    const labels = new Map();
+    const rawNames = new Map();
+
+    cocktails.forEach(c => {
+      c.ingredients.forEach(ing => {
+        counts.set(ing.key, (counts.get(ing.key) || 0) + 1);
+        if (!labels.has(ing.key)) labels.set(ing.key, ing.name);
+        if (!rawNames.has(ing.key)) rawNames.set(ing.key, ing.rawName || ing.name);
+      });
+    });
+
+    const sortedKeys = [...counts.keys()].sort((a, b) => {
+      const selDiff = (selectedIngredients.has(b) ? 1 : 0) - (selectedIngredients.has(a) ? 1 : 0);
+      if (selDiff !== 0) return selDiff;
+      return counts.get(b) - counts.get(a);
+    });
+
+    const q = ingQuery.trim().toLowerCase();
+    const filtered = sortedKeys.filter(k => {
+      const label = (labels.get(k) || k).toLowerCase();
+      return !q || label.includes(q) || k.includes(q);
+    });
+
+    document.getElementById("selectedCount").textContent = selectedIngredients.size;
+
+    document.getElementById("selectedTags").innerHTML = [...selectedIngredients].map(k => {
+      const label = escapeHtml(labels.get(k) || k);
+      return `<span class="tag" data-key="${escapeHtml(k)}">${label} &times;</span>`;
+    }).join("");
+
+    const listEl = document.getElementById("ingList");
+    listEl.classList.toggle("grid-view", ingGridView);
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div style="color:var(--muted);font-size:0.85rem;padding:0.75rem;">Aucun ingrédient trouvé pour « ${escapeHtml(ingQuery)} ».</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.slice(0, 150).map(k => {
+      const active = selectedIngredients.has(k);
+      const label = escapeHtml(labels.get(k) || k);
+      const imgUrl = escapeHtml(getIngredientImg(rawNames.get(k) || k));
+      return `
+        <div class="ing-item ${active ? "active" : ""}" data-key="${escapeHtml(k)}">
+          <div class="ing-left">
+            <img class="ing-thumb" src="${imgUrl}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src='${ING_FALLBACK}';">
+            <span class="ing-name-text">${label}</span>
+          </div>
+          <div class="ing-right">
+            <span class="ing-count">${counts.get(k)}</span>
+            <span class="ing-check">${active ? "✓" : ""}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderCocktails() {
+    const q = cocktailQuery.trim().toLowerCase();
+    const hasStock = selectedIngredients.size > 0;
+
+    const evaluated = cocktails.map(c => {
+      let haveCount = 0;
+      c.ingredients.forEach(ing => { if (selectedIngredients.has(ing.key)) haveCount++; });
+      const missingCount = c.ingredients.length - haveCount;
+      return {
+        ...c,
+        haveCount,
+        missingCount,
+        ratio: c.ingredients.length ? haveCount / c.ingredients.length : 0
+      };
+    }).filter(c => {
+      if (currentAlc !== "all" && c.alcoholic.toLowerCase() !== currentAlc.toLowerCase()) return false;
+      if (q && !c.name.toLowerCase().includes(q) && !c.ingredients.some(i => i.name.toLowerCase().includes(q))) return false;
+      if (!hasStock || currentMode === "all") return true;
+      if (currentMode === "exact") return c.missingCount === 0;
+      if (currentMode === "miss1") return c.missingCount === 1;
+      return c.missingCount <= 2 && c.haveCount > 0;
+    });
+
+    if (hasStock) {
+      evaluated.sort((a, b) => a.missingCount - b.missingCount || b.ratio - a.ratio || a.name.localeCompare(b.name));
+    }
+
+    document.getElementById("resultsInfo").textContent = hasStock
+      ? `${evaluated.length} cocktail(s) correspondant(s) sur ${cocktails.length} recettes`
+      : `${evaluated.length} recettes affichées (coche des ingrédients à gauche pour filtrer)`;
+
+    const grid = document.getElementById("cocktailGrid");
+    if (!evaluated.length) {
+      grid.innerHTML = `<div class="empty-state">Aucun cocktail trouvé avec ce filtre.</div>`;
+      return;
+    }
+
+    grid.innerHTML = evaluated.slice(0, 90).map(c => {
+      let badgeHtml = `<span class="badge-match badge-neutral">${c.ingredients.length} ingr.</span>`;
+      if (hasStock) {
+        badgeHtml = c.missingCount === 0
+          ? `<span class="badge-match badge-100">100 % Prêt</span>`
+          : `<span class="badge-match badge-miss">Manque ${c.missingCount}</span>`;
+      }
+
+      const chips = c.ingredients.map(ing => {
+        const cls = !hasStock ? "" : (selectedIngredients.has(ing.key) ? "have" : "missing");
+        const imgUrl = escapeHtml(getIngredientImg(ing.rawName || ing.name));
+        return `<span class="ing-chip ${cls}"><img src="${imgUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${ING_FALLBACK}';">${escapeHtml(ing.name)}</span>`;
+      }).join("");
+
+      return `
+        <article class="card" data-id="${escapeHtml(c.id)}">
+          <div class="card-img-wrap">
+            <img src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${SVG_PLACEHOLDER}';">
+            ${badgeHtml}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${escapeHtml(c.name)}</div>
+              <div class="card-meta">${escapeHtml(c.category)} • ${escapeHtml(c.glass)}</div>
+            </div>
+            <div class="card-ings">${chips}</div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function openModal(id) {
+    const c = cocktails.find(item => String(item.id) === String(id));
+    if (!c) return;
+    const lbvdUrl = "https://lebarmanvousdeteste.fr/?s=" + encodeURIComponent(c.name);
+    const listHtml = c.ingredients.map(ing => {
+      const ok = selectedIngredients.has(ing.key);
+      const imgUrl = escapeHtml(getIngredientImg(ing.rawName || ing.name));
+      return `<li><span class="modal-ing-left"><img src="${imgUrl}" alt="" onerror="this.onerror=null;this.src='${ING_FALLBACK}';"><span>${ok ? "✓" : "•"} ${escapeHtml(ing.name)}</span></span><strong style="color:var(--muted)">${escapeHtml(ing.measure)}</strong></li>`;
+    }).join("");
+
+    document.getElementById("modalContent").innerHTML = `
+      <img class="modal-hero" src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src='${SVG_PLACEHOLDER}';">
+      <div class="modal-content">
+        <div>
+          <h2 style="font-size:1.45rem;">${escapeHtml(c.name)}</h2>
+          <p style="color:var(--muted);font-size:0.88rem;">${escapeHtml(c.category)} • ${escapeHtml(c.alcoholic)} • ${escapeHtml(c.glass)}</p>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Ingrédients</h3>
+          <ul class="modal-ing-list">${listHtml}</ul>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:0.35rem;">Préparation</h3>
+          <p style="color:#d4d4dc;font-size:0.92rem;">${escapeHtml(c.instructions)}</p>
+        </div>
+        <a class="btn-lbvd" href="${lbvdUrl}" target="_blank" rel="noopener noreferrer">Voir sur lebarmanvousdeteste.fr &rarr;</a>
+      </div>
+    `;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function toggleIngredient(key) {
+    if (!key) return;
+    if (selectedIngredients.has(key)) selectedIngredients.delete(key);
+    else selectedIngredients.add(key);
+    saveSelection();
+    renderIngredientsList();
+    renderCocktails();
+  }
+
+  async function loadApiCatalog() {
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const letters = "abcdefghijklmnopqrstuvwxyz".split("");
+    const loadedMap = new Map();
+
+    for (let i = 0; i < letters.length; i += 4) {
+      const batch = letters.slice(i, i + 4);
+      await Promise.allSettled(batch.map(async ch => {
+        try {
+          const res = await fetch("https://www.thecocktaildb.com/api/json/v1/1/search.php?f=" + ch);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (Array.isArray(data.drinks)) {
+            data.drinks.forEach(d => {
+              const parsed = parseApiDrink(d);
+              if (parsed) loadedMap.set(parsed.id, parsed);
+            });
+          }
+        } catch (e) {}
+      }));
+    }
+
+    if (loadedMap.size > 10) {
+      cocktails = [...loadedMap.values()];
+      statusDot.classList.add("ready");
+      statusText.textContent = `${cocktails.length} cocktails chargés`;
+      renderIngredientsList();
+      renderCocktails();
+    } else {
+      statusDot.classList.add("ready");
+      statusText.textContent = `${cocktails.length} cocktails (base locale)`;
+    }
+  }
+
+  document.getElementById("versionBadge").textContent = APP_VERSION;
+
+  document.getElementById("viewListBtn").addEventListener("click", () => {
+    ingGridView = false;
+    document.getElementById("viewListBtn").classList.add("active");
+    document.getElementById("viewGridBtn").classList.remove("active");
+    renderIngredientsList();
+  });
+
+  document.getElementById("viewGridBtn").addEventListener("click", () => {
+    ingGridView = true;
+    document.getElementById("viewGridBtn").classList.add("active");
+    document.getElementById("viewListBtn").classList.remove("active");
+    renderIngredientsList();
+  });
+
+  document.getElementById("ingList").addEventListener("click", e => {
+    const item = e.target.closest(".ing-item");
+    if (item) toggleIngredient(item.dataset.key);
+  });
+
+  document.getElementById("selectedTags").addEventListener("click", e => {
+    const tag = e.target.closest(".tag");
+    if (tag) toggleIngredient(tag.dataset.key);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    selectedIngredients.clear();
+    saveSelection();
+    renderIngredientsList();
+    renderCocktails();
+  });
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const presets = {
+        bar: ["gin", "vodka", "light rum", "lime juice", "lemon juice", "sugar", "soda water", "tonic water"],
+        mojito: ["light rum", "lime juice", "mint", "sugar", "soda water"],
+        spritz: ["prosecco", "aperol", "gin", "tonic water", "soda water", "orange"]
+      };
+      (presets[btn.dataset.preset] || []).forEach(k => selectedIngredients.add(k));
+      saveSelection();
+      renderIngredientsList();
+      renderCocktails();
+    });
+  });
+
+  document.getElementById("ingSearch").addEventListener("input", e => { ingQuery = e.target.value; renderIngredientsList(); });
+  document.getElementById("cocktailSearch").addEventListener("input", e => { cocktailQuery = e.target.value; renderCocktails(); });
+  document.getElementById("alcFilter").addEventListener("change", e => { currentAlc = e.target.value; renderCocktails(); });
+
+  document.getElementById("modeFilters").addEventListener("click", e => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    currentMode = pill.dataset.mode;
+    renderCocktails();
+  });
+
+  document.getElementById("cocktailGrid").addEventListener("click", e => {
+    const card = e.target.closest(".card");
+    if (card) openModal(card.dataset.id);
+  });
+
+  document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
+  document.getElementById("modalBackdrop").addEventListener("click", e => {
+    if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
+  });
+
+  renderIngredientsList();
+  renderCocktails();
+  loadApiCatalog();
+} catch (e) {
+  document.body.innerHTML = `<div style="padding:24px;color:#fff;font-family:sans-serif;">Erreur V3 : ${e.message}</div>`;
+}
+</script>
+</body>
+</html>

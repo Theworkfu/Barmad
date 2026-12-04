@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Barman Vous Déteste — Frigo & Placard</title>
+  <title>Le Barman Vous Déteste — Placard & Frigo</title>
   <style>
     :root {
       --bg: #0d0d10;
@@ -48,18 +48,9 @@
       gap: 1rem;
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
+    .brand h1 { font-size: 1.35rem; font-weight: 800; }
     .brand h1 span { color: var(--accent); }
-
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
 
     .api-status {
       display: flex;
@@ -73,12 +64,7 @@
       color: var(--muted);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
     .dot.ready { background: var(--green); }
 
     .layout {
@@ -91,9 +77,7 @@
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
     .sidebar {
       background: var(--surface);
@@ -108,26 +92,11 @@
       gap: 0.85rem;
     }
 
-    @media (max-width: 920px) {
-      .sidebar { position: static; max-height: none; }
-    }
+    @media (max-width: 920px) { .sidebar { position: static; max-height: none; } }
 
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .sidebar-header h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .sidebar-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .sidebar-header h2 { font-size: 1.05rem; font-weight: 700; }
+    .sidebar-actions { display: flex; gap: 0.4rem; }
 
     .btn-mini {
       background: var(--surface-2);
@@ -138,16 +107,9 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .btn-mini:hover, .btn-mini.active {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .btn-mini:hover, .btn-mini.active { color: var(--accent); border-color: var(--accent); }
 
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .preset-btn {
       background: var(--surface-2);
@@ -171,13 +133,7 @@
     }
     .search-input:focus { outline: none; border-color: var(--accent); }
 
-    .selected-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      max-height: 85px;
-      overflow-y: auto;
-    }
+    .selected-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; max-height: 85px; overflow-y: auto; }
 
     .tag {
       background: var(--amber-bg);
@@ -219,36 +175,15 @@
       user-select: none;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      transition: border-color 0.12s ease, background 0.12s ease;
     }
 
     .ing-item:hover { border-color: #4a4a5e; }
-    .ing-item.active {
-      background: var(--amber-bg);
-      color: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
+    .ing-item.active { background: var(--amber-bg); color: var(--accent); border-color: var(--accent); font-weight: 600; }
 
-    .ing-list.grid-view .ing-item {
-      flex-direction: column;
-      text-align: center;
-      padding: 0.55rem 0.35rem;
-      gap: 0.35rem;
-    }
+    .ing-list.grid-view .ing-item { flex-direction: column; text-align: center; padding: 0.55rem 0.35rem; gap: 0.35rem; }
 
-    .ing-left {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-width: 0;
-    }
-
-    .ing-list.grid-view .ing-left {
-      flex-direction: column;
-      gap: 0.35rem;
-      width: 100%;
-    }
+    .ing-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .ing-list.grid-view .ing-left { flex-direction: column; gap: 0.35rem; width: 100%; }
 
     .ing-illus {
       width: 42px;
@@ -260,57 +195,17 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
-    .ing-list.grid-view .ing-illus {
-      width: 56px;
-      height: 56px;
-    }
+    .ing-list.grid-view .ing-illus { width: 54px; height: 54px; }
+    .ing-item.active .ing-illus { border-color: var(--accent); }
+    .ing-illus svg { width: 32px; height: 32px; display: block; }
 
-    .ing-item.active .ing-illus {
-      border-color: var(--accent);
-    }
+    .ing-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ing-list.grid-view .ing-name-text { white-space: normal; font-size: 0.75rem; line-height: 1.2; }
 
-    .ing-illus svg {
-      width: 34px;
-      height: 34px;
-      display: block;
-    }
-
-    .ing-list.grid-view .ing-illus svg {
-      width: 44px;
-      height: 44px;
-    }
-
-    .ing-name-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ing-list.grid-view .ing-name-text {
-      white-space: normal;
-      font-size: 0.75rem;
-      line-height: 1.2;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-
-    .ing-right {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .ing-list.grid-view .ing-right {
-      width: 100%;
-      justify-content: center;
-      gap: 0.25rem;
-    }
-
+    .ing-right { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .ing-list.grid-view .ing-right { width: 100%; justify-content: center; gap: 0.25rem; }
     .ing-count { font-size: 0.72rem; color: var(--muted); }
 
     .ing-check {
@@ -326,12 +221,7 @@
       background: var(--bg);
     }
 
-    .ing-item.active .ing-check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #0d0d10;
-      font-weight: 800;
-    }
+    .ing-item.active .ing-check { background: var(--accent); border-color: var(--accent); color: #0d0d10; font-weight: 800; }
 
     .main-controls {
       display: flex;
@@ -346,11 +236,7 @@
       border-radius: 12px;
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .pill {
       background: var(--bg);
@@ -362,23 +248,10 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #0d0d10;
-    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #0d0d10; }
 
-    .search-cocktail {
-      min-width: 220px;
-      flex: 1;
-      max-width: 320px;
-    }
-
-    .results-info {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
+    .search-cocktail { min-width: 220px; flex: 1; max-width: 320px; }
+    .results-info { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
 
     .grid {
       display: grid;
@@ -394,23 +267,11 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card:hover { border-color: var(--accent); }
 
-    .card-img-wrap {
-      position: relative;
-      height: 185px;
-      background: #1b1b24;
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .card-img-wrap { position: relative; height: 185px; background: #1b1b24; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .badge-match {
       position: absolute;
@@ -420,36 +281,15 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      backdrop-filter: blur(6px);
     }
-    .badge-100 { background: rgba(16, 185, 129, 0.9); color: #052e16; }
+    .badge-100 { background: rgba(16, 185, 129, 0.92); color: #052e16; }
     .badge-miss { background: rgba(245, 158, 11, 0.92); color: #1c1002; }
-    .badge-neutral { background: rgba(22, 22, 28, 0.85); color: var(--text); border: 1px solid var(--border); }
+    .badge-neutral { background: rgba(22, 22, 28, 0.88); color: var(--text); border: 1px solid var(--border); }
 
-    .card-body {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .card-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .card-ings {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: auto;
-    }
+    .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-meta { font-size: 0.78rem; color: var(--muted); }
+    .card-ings { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
 
     .ing-chip {
       display: inline-flex;
@@ -461,21 +301,9 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
-    .ing-chip svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    .ing-chip.have {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-    .ing-chip.missing {
-      background: var(--amber-bg);
-      color: var(--accent);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
+    .ing-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .ing-chip.have { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.35); }
+    .ing-chip.missing { background: var(--amber-bg); color: var(--accent); border-color: rgba(245, 158, 11, 0.35); }
 
     .modal-backdrop {
       position: fixed;
@@ -512,23 +340,10 @@
       border-radius: 50%;
       font-size: 1.1rem;
       cursor: pointer;
-      z-index: 2;
     }
 
-    .modal-hero {
-      height: 240px;
-      width: 100%;
-      object-fit: cover;
-      background: #1b1b24;
-      display: block;
-    }
-
-    .modal-content {
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    .modal-hero { height: 240px; width: 100%; object-fit: cover; background: #1b1b24; display: block; }
+    .modal-content { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
 
     .modal-ing-list {
       list-style: none;
@@ -548,17 +363,8 @@
       gap: 0.5rem;
     }
 
-    .modal-ing-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .modal-ing-left svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
+    .modal-ing-left { display: flex; align-items: center; gap: 0.5rem; }
+    .modal-ing-left svg { width: 22px; height: 22px; flex-shrink: 0; }
 
     .btn-lbvd {
       display: inline-block;
@@ -569,7 +375,6 @@
       text-decoration: none;
       padding: 0.7rem 1rem;
       border-radius: 10px;
-      margin-top: 0.35rem;
     }
     .btn-lbvd:hover { background: var(--accent-hover); }
 
@@ -594,7 +399,7 @@
     </div>
     <div class="api-status">
       <span class="dot" id="statusDot"></span>
-      <span id="statusText">Chargement de la base...</span>
+      <span id="statusText">Base prête</span>
     </div>
   </div>
 </header>
@@ -604,8 +409,8 @@
     <div class="sidebar-header">
       <h2>Ingrédients (<span id="selectedCount">0</span>)</h2>
       <div class="sidebar-actions">
-        <button class="btn-mini active" id="viewListBtn" title="Affichage liste">Liste</button>
-        <button class="btn-mini" id="viewGridBtn" title="Affichage grille illustrée">Grille</button>
+        <button class="btn-mini active" id="viewListBtn">Liste</button>
+        <button class="btn-mini" id="viewGridBtn">Grille</button>
         <button class="btn-mini" id="clearBtn">Vider</button>
       </div>
     </div>
@@ -654,33 +459,27 @@
 <script>
   const TRANSLATIONS = {
     "Light rum": "Rhum blanc", "White rum": "Rhum blanc", "Dark rum": "Rhum ambré",
-    "Rum": "Rhum", "Spiced rum": "Rhum épicé", "Vodka": "Vodka", "Gin": "Gin",
-    "Tequila": "Tequila", "Whiskey": "Whisky", "Bourbon": "Bourbon", "Scotch": "Scotch",
-    "Triple sec": "Triple sec", "Cointreau": "Cointreau", "Grand Marnier": "Grand Marnier",
-    "Amaretto": "Amaretto", "Kahlua": "Kahlúa (liqueur café)", "Coffee liqueur": "Liqueur de café",
-    "Baileys irish cream": "Baileys", "Campari": "Campari", "Aperol": "Aperol",
-    "Sweet Vermouth": "Vermouth rouge", "Dry Vermouth": "Vermouth dry", "Vermouth": "Vermouth",
-    "Prosecco": "Prosecco", "Champagne": "Champagne", "Dry White Wine": "Vin blanc sec",
-    "Red Wine": "Vin rouge", "Beer": "Bière", "Cider": "Cidre",
-    "Lime juice": "Jus de citron vert", "Lime": "Citron vert",
+    "Rum": "Rhum", "Vodka": "Vodka", "Gin": "Gin", "Tequila": "Tequila",
+    "Whiskey": "Whisky", "Bourbon": "Bourbon", "Triple sec": "Triple sec",
+    "Campari": "Campari", "Aperol": "Aperol", "Sweet Vermouth": "Vermouth rouge",
+    "Prosecco": "Prosecco", "Lime juice": "Jus de citron vert", "Lime": "Citron vert",
     "Lemon juice": "Jus de citron jaune", "Lemon": "Citron jaune",
     "Orange juice": "Jus d'orange", "Orange": "Orange",
     "Cranberry juice": "Jus de cranberry", "Pineapple juice": "Jus d'ananas",
-    "Apple juice": "Jus de pomme", "Grapefruit juice": "Jus de pamplemousse",
-    "Tomato juice": "Jus de tomate", "Coconut milk": "Lait de coco",
-    "Cream of coconut": "Crème de coco", "Milk": "Lait", "Heavy cream": "Crème liquide",
-    "Sugar": "Sucre", "Sugar syrup": "Sirop de sucre", "Simple syrup": "Sirop de sucre de canne",
-    "Brown sugar": "Sucre roux", "Honey": "Miel", "Grenadine": "Sirop de grenadine",
-    "Mint": "Menthe fraîche", "Soda water": "Eau gazeuse", "Club soda": "Eau gazeuse",
-    "Tonic water": "Tonic", "Ginger beer": "Ginger beer", "Ginger ale": "Ginger ale",
-    "Coca-Cola": "Cola", "Sprite": "Limonade", "Water": "Eau", "Ice": "Glaçons",
-    "Angostura bitters": "Angostura bitters", "Bitters": "Bitters",
-    "Egg white": "Blanc d'œuf", "Egg": "Œuf", "Salt": "Sel", "Black pepper": "Poivre",
-    "Tabasco sauce": "Tabasco", "Worcestershire sauce": "Sauce Worcestershire",
-    "Espresso": "Café expresso", "Coffee": "Café", "Strawberries": "Fraises",
-    "Blue Curacao": "Curaçao bleu", "Peach schnapps": "Liqueur de pêche",
-    "Malibu rum": "Malibu", "Midori melon liqueur": "Midori", "Jägermeister": "Jägermeister"
+    "Coconut milk": "Lait de coco", "Sugar": "Sucre", "Sugar syrup": "Sirop de sucre",
+    "Mint": "Menthe fraîche", "Soda water": "Eau gazeuse", "Tonic water": "Tonic",
+    "Ginger beer": "Ginger beer", "Coca-Cola": "Cola", "Ice": "Glaçons",
+    "Angostura bitters": "Angostura bitters"
   };
+
+  const SVG_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">' +
+    '<rect width="400" height="250" fill="#1b1b24"/>' +
+    '<path d="M165 70 L235 70 L200 125 Z" fill="none" stroke="#f59e0b" stroke-width="4"/>' +
+    '<line x1="200" y1="125" x2="200" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
+    '<line x1="175" y1="175" x2="225" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
+    '</svg>'
+  );
 
   const FALLBACK_COCKTAILS = [
     {
@@ -702,14 +501,4 @@
       ingredients: [
         { key: "gin", name: "Gin", measure: "5 cl" },
         { key: "tonic water", name: "Tonic", measure: "12 cl" },
-        { key: "lime", name: "Citron vert", measure: "1 rondelle" }
-      ]
-    },
-    {
-      id: "fb-3", name: "Negroni", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Old Fashioned",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/qgdu971561574065.jpg",
-      instructions: "Mélanger tous les ingrédients directement dans un verre rempli de gros glaçons et garnir d'un zeste d'orange.",
-      ingredients: [
-        { key: "gin", name: "Gin", measure: "3 cl" },
-        { key: "campari", name: "Campari", measure: "3 cl" },
-        { key:
+        {

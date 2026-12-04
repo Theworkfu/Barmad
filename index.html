@@ -52,6 +52,24 @@
     .brand h1 span { color: var(--accent); }
     .brand p { font-size: 0.85rem; color: var(--muted); }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .version-badge {
+      background: var(--amber-bg);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
     .api-status {
       display: flex;
       align-items: center;
@@ -276,269 +294,4 @@
       top: 0.65rem;
       right: 0.65rem;
       padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .badge-100 { background: rgba(16, 185, 129, 0.92); color: #052e16; }
-    .badge-miss { background: rgba(245, 158, 11, 0.92); color: #1c1002; }
-    .badge-neutral { background: rgba(22, 22, 28, 0.88); color: var(--text); border: 1px solid var(--border); }
-
-    .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
-    .card-title { font-size: 1.05rem; font-weight: 700; }
-    .card-meta { font-size: 0.78rem; color: var(--muted); }
-    .card-ings { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
-
-    .ing-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.74rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .ing-chip img { width: 16px; height: 16px; object-fit: contain; }
-    .ing-chip.have { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.35); }
-    .ing-chip.missing { background: var(--amber-bg); color: var(--accent); border-color: rgba(245, 158, 11, 0.35); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
-      background: rgba(13, 13, 16, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .modal-hero { height: 240px; width: 100%; object-fit: cover; background: #1b1b24; display: block; }
-    .modal-content { padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
-
-    .modal-ing-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.45rem;
-    }
-
-    .modal-ing-list li {
-      background: var(--surface-2);
-      padding: 0.45rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .modal-ing-left { display: flex; align-items: center; gap: 0.5rem; }
-    .modal-ing-left img { width: 24px; height: 24px; object-fit: contain; }
-
-    .btn-lbvd {
-      display: inline-block;
-      text-align: center;
-      background: var(--accent);
-      color: #0d0d10;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 0.7rem 1rem;
-      border-radius: 10px;
-    }
-    .btn-lbvd:hover { background: var(--accent-hover); }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 3rem 1rem;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>Le Barman Vous Déteste <span>— Placard & Frigo</span></h1>
-      <p>Coche ce que tu as chez toi, découvre ce que tu peux vraiment servir.</p>
-    </div>
-    <div class="api-status">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Base prête</span>
-    </div>
-  </div>
-</header>
-
-<div class="layout">
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <h2>Ingrédients (<span id="selectedCount">0</span>)</h2>
-      <div class="sidebar-actions">
-        <button class="btn-mini active" id="viewListBtn">Liste</button>
-        <button class="btn-mini" id="viewGridBtn">Grille</button>
-        <button class="btn-mini" id="clearBtn">Vider</button>
-      </div>
-    </div>
-
-    <div class="presets">
-      <button class="preset-btn" data-preset="bar">Kit Bar de base</button>
-      <button class="preset-btn" data-preset="mojito">Soirée Mojito</button>
-      <button class="preset-btn" data-preset="spritz">Apéro Spritz/Gin</button>
-    </div>
-
-    <input type="text" id="ingSearch" class="search-input" placeholder="Chercher un ingrédient (rhum, citron...)">
-    <div class="selected-tags" id="selectedTags"></div>
-    <div class="ing-list" id="ingList"></div>
-  </aside>
-
-  <main>
-    <div class="main-controls">
-      <div class="filter-pills" id="modeFilters">
-        <button class="pill active" data-mode="smart">Faisables & Presque</button>
-        <button class="pill" data-mode="exact">100 % Prêts</button>
-        <button class="pill" data-mode="miss1">Manque 1 ingrédient</button>
-        <button class="pill" data-mode="all">Tous les cocktails</button>
-      </div>
-
-      <select id="alcFilter" class="search-input" style="width:auto;">
-        <option value="all">Avec & Sans alcool</option>
-        <option value="Alcoholic">Avec alcool</option>
-        <option value="Non alcoholic">Sans alcool</option>
-      </select>
-
-      <input type="text" id="cocktailSearch" class="search-input search-cocktail" placeholder="Nom de cocktail...">
-    </div>
-
-    <div class="results-info" id="resultsInfo"></div>
-    <div class="grid" id="cocktailGrid"></div>
-  </main>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" id="modalBox">
-    <button class="modal-close" id="modalClose">&times;</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
-
-<script>
-  const TRANSLATIONS = {
-    "Light rum": "Rhum blanc", "White rum": "Rhum blanc", "Dark rum": "Rhum ambré",
-    "Rum": "Rhum", "Vodka": "Vodka", "Gin": "Gin", "Tequila": "Tequila",
-    "Whiskey": "Whisky", "Bourbon": "Bourbon", "Triple sec": "Triple sec",
-    "Campari": "Campari", "Aperol": "Aperol", "Sweet Vermouth": "Vermouth rouge",
-    "Prosecco": "Prosecco", "Lime juice": "Jus de citron vert", "Lime": "Citron vert",
-    "Lemon juice": "Jus de citron jaune", "Lemon": "Citron jaune",
-    "Orange juice": "Jus d'orange", "Orange": "Orange",
-    "Cranberry juice": "Jus de cranberry", "Pineapple juice": "Jus d'ananas",
-    "Coconut milk": "Lait de coco", "Sugar": "Sucre", "Sugar syrup": "Sirop de sucre",
-    "Mint": "Menthe fraîche", "Soda water": "Eau gazeuse", "Tonic water": "Tonic",
-    "Ginger beer": "Ginger beer", "Coca-Cola": "Cola", "Ice": "Glaçons",
-    "Angostura bitters": "Angostura bitters"
-  };
-
-  const SVG_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">' +
-    '<rect width="400" height="250" fill="#1b1b24"/>' +
-    '<path d="M165 70 L235 70 L200 125 Z" fill="none" stroke="#f59e0b" stroke-width="4"/>' +
-    '<line x1="200" y1="125" x2="200" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
-    '<line x1="175" y1="175" x2="225" y2="175" stroke="#f59e0b" stroke-width="4"/>' +
-    '</svg>'
-  );
-
-  const ING_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">' +
-    '<rect width="48" height="48" rx="10" fill="#111116"/>' +
-    '<circle cx="24" cy="24" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' +
-    '</svg>'
-  );
-
-  const FALLBACK_COCKTAILS = [
-    {
-      id: "fb-1", name: "Mojito", category: "Cocktail", alcoholic: "Alcoholic", glass: "Verre Highball",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/metwgh1606770327.jpg",
-      instructions: "Écraser délicatement la menthe avec le sucre et le jus de citron vert. Ajouter des glaçons, le rhum blanc et compléter à l'eau gazeuse.",
-      ingredients: [
-        { key: "light rum", rawName: "Light rum", name: "Rhum blanc", measure: "5 cl" },
-        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2.5 cl" },
-        { key: "mint", rawName: "Mint", name: "Menthe fraîche", measure: "8 feuilles" },
-        { key: "sugar", rawName: "Sugar", name: "Sucre", measure: "2 c. à café" },
-        { key: "soda water", rawName: "Soda water", name: "Eau gazeuse", measure: "Compléter" }
-      ]
-    },
-    {
-      id: "fb-2", name: "Gin Tonic", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Highball",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/qcgz0t1643821443.jpg",
-      instructions: "Remplir un grand verre de glaçons, verser le gin, compléter avec le tonic bien frais et ajouter une rondelle de citron.",
-      ingredients: [
-        { key: "gin", rawName: "Gin", name: "Gin", measure: "5 cl" },
-        { key: "tonic water", rawName: "Tonic water", name: "Tonic", measure: "12 cl" },
-        { key: "lime", rawName: "Lime", name: "Citron vert", measure: "1 rondelle" }
-      ]
-    },
-    {
-      id: "fb-3", name: "Negroni", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Old Fashioned",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/qgdu971561574065.jpg",
-      instructions: "Mélanger tous les ingrédients directement dans un verre rempli de gros glaçons et garnir d'un zeste d'orange.",
-      ingredients: [
-        { key: "gin", rawName: "Gin", name: "Gin", measure: "3 cl" },
-        { key: "campari", rawName: "Campari", name: "Campari", measure: "3 cl" },
-        { key: "sweet vermouth", rawName: "Sweet Vermouth", name: "Vermouth rouge", measure: "3 cl" }
-      ]
-    },
-    {
-      id: "fb-4", name: "Moscow Mule", category: "Cocktail", alcoholic: "Alcoholic", glass: "Tasse en cuivre",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/3pylqc1504370988.jpg",
-      instructions: "Verser la vodka et le jus de citron vert sur des glaçons, puis compléter avec la ginger beer.",
-      ingredients: [
-        { key: "vodka", rawName: "Vodka", name: "Vodka", measure: "5 cl" },
-        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "1.5 cl" },
-        { key: "ginger beer", rawName: "Ginger beer", name: "Ginger beer", measure: "12 cl" }
-      ]
-    },
-    {
-      id: "fb-5", name: "Margarita", category: "Classique", alcoholic: "Alcoholic", glass: "Verre à cocktail",
-      thumb: "https://www.thecocktaildb.com/images/media/drink/5noda61589575158.jpg",
-      instructions: "Frapper tous les ingrédients au shaker avec des glaçons et filtrer dans un verre givré au sel.",
-      ingredients: [
-        { key: "tequila", rawName: "Tequila", name: "Tequila", measure: "5 cl" },
-        { key: "triple sec", rawName: "Triple sec", name: "Triple sec", measure: "2 cl" },
-        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2 cl" }
-      ]
-    },
-    {
-      id: "fb-6", name: "Aperol Spritz", category: "Apéritif", alcoholic: "Alcoholic", glass: "Verre ballon",
-      thumb: "
+      border-radius:

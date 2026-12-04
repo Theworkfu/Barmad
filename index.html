@@ -185,21 +185,19 @@
     .ing-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
     .ing-list.grid-view .ing-left { flex-direction: column; gap: 0.35rem; width: 100%; }
 
-    .ing-illus {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
+    .ing-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
       background: #111116;
       border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 8px;
+      padding: 3px;
       flex-shrink: 0;
     }
 
-    .ing-list.grid-view .ing-illus { width: 54px; height: 54px; }
-    .ing-item.active .ing-illus { border-color: var(--accent); }
-    .ing-illus svg { width: 32px; height: 32px; display: block; }
+    .ing-list.grid-view .ing-thumb { width: 52px; height: 52px; }
+    .ing-item.active .ing-thumb { border-color: var(--accent); }
 
     .ing-name-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ing-list.grid-view .ing-name-text { white-space: normal; font-size: 0.75rem; line-height: 1.2; }
@@ -301,7 +299,7 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
-    .ing-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .ing-chip img { width: 16px; height: 16px; object-fit: contain; }
     .ing-chip.have { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.35); }
     .ing-chip.missing { background: var(--amber-bg); color: var(--accent); border-color: rgba(245, 158, 11, 0.35); }
 
@@ -364,7 +362,7 @@
     }
 
     .modal-ing-left { display: flex; align-items: center; gap: 0.5rem; }
-    .modal-ing-left svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .modal-ing-left img { width: 24px; height: 24px; object-fit: contain; }
 
     .btn-lbvd {
       display: inline-block;
@@ -481,17 +479,24 @@
     '</svg>'
   );
 
+  const ING_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">' +
+    '<rect width="48" height="48" rx="10" fill="#111116"/>' +
+    '<circle cx="24" cy="24" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' +
+    '</svg>'
+  );
+
   const FALLBACK_COCKTAILS = [
     {
       id: "fb-1", name: "Mojito", category: "Cocktail", alcoholic: "Alcoholic", glass: "Verre Highball",
       thumb: "https://www.thecocktaildb.com/images/media/drink/metwgh1606770327.jpg",
       instructions: "Écraser délicatement la menthe avec le sucre et le jus de citron vert. Ajouter des glaçons, le rhum blanc et compléter à l'eau gazeuse.",
       ingredients: [
-        { key: "light rum", name: "Rhum blanc", measure: "5 cl" },
-        { key: "lime juice", name: "Jus de citron vert", measure: "2.5 cl" },
-        { key: "mint", name: "Menthe fraîche", measure: "8 feuilles" },
-        { key: "sugar", name: "Sucre", measure: "2 c. à café" },
-        { key: "soda water", name: "Eau gazeuse", measure: "Compléter" }
+        { key: "light rum", rawName: "Light rum", name: "Rhum blanc", measure: "5 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2.5 cl" },
+        { key: "mint", rawName: "Mint", name: "Menthe fraîche", measure: "8 feuilles" },
+        { key: "sugar", rawName: "Sugar", name: "Sucre", measure: "2 c. à café" },
+        { key: "soda water", rawName: "Soda water", name: "Eau gazeuse", measure: "Compléter" }
       ]
     },
     {
@@ -499,6 +504,41 @@
       thumb: "https://www.thecocktaildb.com/images/media/drink/qcgz0t1643821443.jpg",
       instructions: "Remplir un grand verre de glaçons, verser le gin, compléter avec le tonic bien frais et ajouter une rondelle de citron.",
       ingredients: [
-        { key: "gin", name: "Gin", measure: "5 cl" },
-        { key: "tonic water", name: "Tonic", measure: "12 cl" },
-        {
+        { key: "gin", rawName: "Gin", name: "Gin", measure: "5 cl" },
+        { key: "tonic water", rawName: "Tonic water", name: "Tonic", measure: "12 cl" },
+        { key: "lime", rawName: "Lime", name: "Citron vert", measure: "1 rondelle" }
+      ]
+    },
+    {
+      id: "fb-3", name: "Negroni", category: "Classique", alcoholic: "Alcoholic", glass: "Verre Old Fashioned",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/qgdu971561574065.jpg",
+      instructions: "Mélanger tous les ingrédients directement dans un verre rempli de gros glaçons et garnir d'un zeste d'orange.",
+      ingredients: [
+        { key: "gin", rawName: "Gin", name: "Gin", measure: "3 cl" },
+        { key: "campari", rawName: "Campari", name: "Campari", measure: "3 cl" },
+        { key: "sweet vermouth", rawName: "Sweet Vermouth", name: "Vermouth rouge", measure: "3 cl" }
+      ]
+    },
+    {
+      id: "fb-4", name: "Moscow Mule", category: "Cocktail", alcoholic: "Alcoholic", glass: "Tasse en cuivre",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/3pylqc1504370988.jpg",
+      instructions: "Verser la vodka et le jus de citron vert sur des glaçons, puis compléter avec la ginger beer.",
+      ingredients: [
+        { key: "vodka", rawName: "Vodka", name: "Vodka", measure: "5 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "1.5 cl" },
+        { key: "ginger beer", rawName: "Ginger beer", name: "Ginger beer", measure: "12 cl" }
+      ]
+    },
+    {
+      id: "fb-5", name: "Margarita", category: "Classique", alcoholic: "Alcoholic", glass: "Verre à cocktail",
+      thumb: "https://www.thecocktaildb.com/images/media/drink/5noda61589575158.jpg",
+      instructions: "Frapper tous les ingrédients au shaker avec des glaçons et filtrer dans un verre givré au sel.",
+      ingredients: [
+        { key: "tequila", rawName: "Tequila", name: "Tequila", measure: "5 cl" },
+        { key: "triple sec", rawName: "Triple sec", name: "Triple sec", measure: "2 cl" },
+        { key: "lime juice", rawName: "Lime juice", name: "Jus de citron vert", measure: "2 cl" }
+      ]
+    },
+    {
+      id: "fb-6", name: "Aperol Spritz", category: "Apéritif", alcoholic: "Alcoholic", glass: "Verre ballon",
+      thumb: "
